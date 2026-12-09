@@ -1,0 +1,431 @@
+$begin 'InterrogationCache'
+	Version=1
+	$begin 'ValidationStatus'
+		$begin 'Options'
+			EntityCheckLevel='Strict'
+			IgnoreUnclassifiedObjects=false
+			SkipIntersectionChecks=false
+		$end 'Options'
+		Status=false
+	$end 'ValidationStatus'
+	$begin 'BodyCaches'
+		$begin '6'
+			$begin 'Properties'
+				Volume='0'
+				Area='1790.7568999313944'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -23.874999999999996, -23.875, 0]
+				High[3: 23.875, 23.875, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '6'
+		$begin '11'
+			$begin 'Properties'
+				Volume='0'
+				Area='50.265482457436704'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -4.0000000000000009, -4.0000000000000018, 0]
+				High[3: 4.0000000000000009, 4, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '11'
+		$begin '16'
+			$begin 'Properties'
+				Volume='0'
+				Area='3631.6811075498017'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -34, -34, 0]
+				High[3: 34, 34, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '16'
+		$begin '29'
+			$begin 'Properties'
+				Volume='0'
+				Area='444.7788339136099'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -34, -34, 0]
+				High[3: 34, 34, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '29'
+		$begin '34'
+			$begin 'Properties'
+				Volume='0'
+				Area='494.49088555520729'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -28.94526988303987, 10.055308399248547, 0]
+				High[3: 28.94526988303987, 31.850000000000001, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '34'
+		$begin '46'
+			$begin 'Properties'
+				Volume='0'
+				Area='494.49088555520729'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -28.94526988303987, -31.850000000000001, 0]
+				High[3: 28.94526988303987, -10.055308399248547, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '46'
+		$begin '57'
+			$begin 'Properties'
+				Volume='0'
+				Area='972.39913377536323'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -23.649999999999999, -23.649999999999999, 0]
+				High[3: 23.649999999999999, 23.649999999999999, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '57'
+		$begin '517'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263261'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 13.105273360134584, 2.1415793556199612, 0]
+				High[3: 17.311356240163317, 6.008531982256442, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '517'
+		$begin '529'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263256'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 8.8027745197354648, 8.802774519735463, 0]
+				High[3: 13.463743742686033, 13.463743742686029, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '529'
+		$begin '540'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263256'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 2.1415793556199634, 13.105273360134586, 0]
+				High[3: 6.0085319822564456, 17.311356240163313, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '540'
+		$begin '551'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263263'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -6.008531982256442, 13.105273360134584, 0]
+				High[3: -2.1415793556199612, 17.311356240163317, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '551'
+		$begin '562'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263256'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -13.463743742686027, 8.8027745197354648, 0]
+				High[3: -8.802774519735463, 13.463743742686033, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '562'
+		$begin '573'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263261'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -17.31135624016331, 2.1415793556199669, 0]
+				High[3: -13.105273360134584, 6.00853198225645, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '573'
+		$begin '584'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263261'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -17.311356240163317, -6.0085319822564403, 0]
+				High[3: -13.105273360134584, -2.1415793556199603, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '584'
+		$begin '595'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263258'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -13.463743742686034, -13.463743742686027, 0]
+				High[3: -8.8027745197354683, -8.8027745197354594, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '595'
+		$begin '606'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263258'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -6.0085319822564527, -17.311356240163313, 0]
+				High[3: -2.1415793556199674, -13.105273360134586, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '606'
+		$begin '617'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263261'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 2.1415793556199594, -17.311356240163317, 0]
+				High[3: 6.0085319822564394, -13.105273360134584, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '617'
+		$begin '628'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263261'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 8.8027745197354559, -13.46374374268604, 0]
+				High[3: 13.46374374268602, -8.8027745197354736, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '628'
+		$begin '639'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263256'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 13.105273360134584, -6.0085319822564545, 0]
+				High[3: 17.31135624016331, -2.1415793556199687, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '639'
+		$begin '650'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263254'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -21.580270556496782, 3.2854314992391718, 0]
+				High[3: -17.374187676468054, 7.1523841258756544, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '650'
+		$begin '662'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263263'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -21.580270556496785, -7.1523841258756544, 0]
+				High[3: -17.374187676468058, -3.2854314992391731, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '662'
+		$begin '673'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263261'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -16.58880591540029, -16.58880591540029, 0]
+				High[3: -11.927836692449727, -11.927836692449722, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '673'
+		$begin '684'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263254'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -7.1523841258756562, -21.580270556496782, 0]
+				High[3: -3.2854314992391731, -17.374187676468054, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '684'
+		$begin '695'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263252'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 3.2854314992391704, -21.580270556496782, 0]
+				High[3: 7.1523841258756518, -17.374187676468054, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '695'
+		$begin '706'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263256'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 11.92783669244972, -16.588805915400297, 0]
+				High[3: 16.588805915400286, -11.927836692449727, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '706'
+		$begin '717'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263256'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 17.374187676468054, -7.1523841258756571, 0]
+				High[3: 21.580270556496782, -3.2854314992391749, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '717'
+		$begin '728'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263244'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 17.374187676468061, 3.2854314992391691, 0]
+				High[3: 21.580270556496782, 7.1523841258756491, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '728'
+		$begin '739'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263265'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 11.927836692449731, 11.92783669244972, 0]
+				High[3: 16.588805915400297, 16.588805915400286, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '739'
+		$begin '750'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263256'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: 3.2854314992391762, 17.374187676468054, 0]
+				High[3: 7.1523841258756589, 21.580270556496782, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '750'
+		$begin '761'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263252'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -7.1523841258756411, 17.374187676468061, 0]
+				High[3: -3.2854314992391607, 21.580270556496789, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '761'
+		$begin '772'
+			$begin 'Properties'
+				Volume='0'
+				Area='10.804812384263254'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -16.588805915400282, 11.927836692449732, 0]
+				High[3: -11.927836692449716, 16.588805915400297, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '772'
+		$begin '783'
+			$begin 'Properties'
+				Volume='0'
+				Area='1757.1634569874766'
+				Valid=true
+			$end 'Properties'
+			$begin 'BoundingBox'
+				Low[3: -23.649999999999999, -23.649999999999999, 0]
+				High[3: 23.649999999999999, 23.649999999999999, 0]
+				Exact=true
+				Valid=true
+			$end 'BoundingBox'
+		$end '783'
+	$end 'BodyCaches'
+	$begin 'IntersectionCaches'
+	$end 'IntersectionCaches'
+$end 'InterrogationCache'

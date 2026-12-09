@@ -1,0 +1,71 @@
+$begin '$base_index$'
+  $begin 'properties'
+    all_levels=000000000000
+    time(year=000000002023, month=000000000011, day=000000000005, hour=000000000016, min=000000000046, sec=000000000017)
+    version=000000000000
+  $end 'properties'
+  $begin '$base_index$'
+    $index$(pos=000000001780, lin=000000000052, lvl=000000000000)
+  $end '$base_index$'
+$end '$base_index$'
+$begin 'SolutionBlock12'
+	ProductName=''
+	CircuitName='RMxprtDesign1'
+	VersionID=84
+	PostProcess=false
+	LossLess=true
+	NextUniqueID=150
+	MoveBackwards=false
+	$begin 'VariationIDs'
+		Map(V='', ID=24)
+	$end 'VariationIDs'
+	$begin 'LinkedDataList'
+	$end 'LinkedDataList'
+$end 'SolutionBlock12'
+$begin 'BlockMapName'
+	FileHeader='SolutionBlock12'
+	'SolutionKey(SimSetup=85, Instance=\'SetupDefinition\', Solution=-1, VersionID=0)'='SolutionBlock11'
+	'SolutionKey(SimSetup=85, Instance=\'SolutionDefinition\', Solution=86, VersionID=0)'='SolutionBlock10'
+$end 'BlockMapName'
+$begin 'SolutionBlock10'
+	SolutionName='Performance'
+	SolutionID=86
+	V=0
+	$begin 'States'
+		F(VID=24, Ver=0)
+	$end 'States'
+	$begin 'Definition'
+		SamplingInterpolation=false
+		Frequencies()
+		SolutionType=1
+		CenterFreq=0
+	$end 'Definition'
+	$begin 'SolutionDataFiles'
+		MSolutionData(VID=24, Ver=0, Dir='DV24_SOL86_V0.MSolutionData/')
+	$end 'SolutionDataFiles'
+	$begin 'SolverDataFiles'
+		MSolverData(VID=24, Ver=0, File='DV24_SOL86_V0.MSolverData')
+	$end 'SolverDataFiles'
+	$begin 'ExportDataFiles'
+		MExportData(VID=24, Ver=0, Dir='DV24_SOL86_V0.MExportData/')
+	$end 'ExportDataFiles'
+	$begin 'CurvesDataFiles'
+		MCurvesData(VID=24, Ver=0, Dir='DV24_SOL86_V0.MCurvesData/')
+	$end 'CurvesDataFiles'
+$end 'SolutionBlock10'
+$begin 'SolutionBlock11'
+	SimSetupID=85
+	SimSetupName='Setup1'
+	VersionID=0
+	SolveSetupID=1
+$end 'SolutionBlock11'
+$begin '$index$'
+	$begin '$index$'
+		BlockMapName(pos=661, lin=15, lvl=0)
+		SolutionBlock10(pos=940, lin=20, lvl=0)
+		SolutionBlock11(pos=1665, lin=46, lvl=0)
+		SolutionBlock12(pos=370, lin=1, lvl=0)
+		$base_index$(pos=0, lin=1, lvl=0)
+		$index$(pos=1780, lin=52, lvl=0)
+	$end '$index$'
+$end '$index$'
