@@ -1,0 +1,1289 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step01_UAV_Planar_Dynamics</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="step01_uav_planar_dynamics">无人机平面动力学（Step01_UAV_Planar_Dynamics）：把索力变成机体运动</h1>
+<p>对应模型：<code>Arresting_Advanced_Control.slx</code>；层级：<code>Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics</code>。中文名称、配图和模块连接说明于2026-11-18同步更新，参数值已与当前模型核对。本页原参数快照依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Arresting_Advanced_Control_2.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>先合成纵向索力、滚阻和速度阻尼，再乘1/m得到ax；纵向速度积分器下限为0，速度再积分成位置。横向先减横向阻尼再除以质量，得到横向速度（vy）和横向位置（y）。偏航力矩扣除偏航阻尼后除以惯量，依次得到偏航角速度和角度。</p>
+<pre><code class="language-text">m·ax=Fx−μmg·1(vx&gt;释放门限)−bvx；m·ay=Fy−by·vy；Jz·rDot=Mz−br·r。积分器输出是状态，不是把力原样送到下一块。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="_1">本模块与上层其他部件的实际连接</h2>
+<p>下面按父层模型中的实际连线列出接口，端口编号用于和模型核对。</p>
+<table>
+<thead>
+<tr>
+<th>来源部件</th>
+<th align="right">输出口</th>
+<th>接收部件</th>
+<th align="right">输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>索力与偏航力矩合成</td>
+<td align="right">1</td>
+<td>无人机平面动力学</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>索力与偏航力矩合成</td>
+<td align="right">3</td>
+<td>无人机平面动力学</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>索力与测试扰动力合成</td>
+<td align="right">1</td>
+<td>无人机平面动力学</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">1</td>
+<td>拦阻行程</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">1</td>
+<td>尾钩与双侧索路几何</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">1</td>
+<td>传感器滤波与采样</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">2</td>
+<td>发送横向位置</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">2</td>
+<td>传感器滤波与采样</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">2</td>
+<td>尾钩与双侧索路几何</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">3</td>
+<td>发送纵向速度</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">3</td>
+<td>传感器滤波与采样</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">3</td>
+<td>尾钩与双侧索路几何</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">4</td>
+<td>发送横向速度</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">4</td>
+<td>尾钩与双侧索路几何</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">4</td>
+<td>传感器滤波与采样</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">5</td>
+<td>发送偏航角</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">5</td>
+<td>尾钩与双侧索路几何</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">5</td>
+<td>传感器滤波与采样</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">6</td>
+<td>尾钩与双侧索路几何</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">6</td>
+<td>传感器滤波与采样</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">6</td>
+<td>发送偏航角速度</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">7</td>
+<td>发送纵向加速度</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">8</td>
+<td>未用输出端接</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>无人机平面动力学</td>
+<td align="right">9</td>
+<td>未用输出端接</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>索纵向力（cableForceX_N）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>索横向力（cableForceY_N）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">3</td>
+<td>偏航力矩（yawMoment_Nm）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>纵向位置（x_m）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">2</td>
+<td>横向位置（y_m）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">3</td>
+<td>纵向速度（vx_mps）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">4</td>
+<td>横向速度（vy_mps）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">5</td>
+<td>偏航角（psi_rad）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">6</td>
+<td>偏航角速度（yawRate_radps）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">7</td>
+<td>纵向加速度（ax_mps2）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">8</td>
+<td>横向加速度（ay_mps2）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">9</td>
+<td>偏航角加速度（yawAccel_radps2）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.gravity_mps2</code></td>
+<td>9.80665</td>
+<td>重力加速度，单位m/s²；用于滚阻和以g为单位的指标换算。</td>
+</tr>
+<tr>
+<td><code>P.initialCGX_m</code></td>
+<td>0.5991777208527442</td>
+<td>根据初始偏航与尾钩力臂确定质心纵向初位置，使尾钩位于接索横跨线。</td>
+</tr>
+<tr>
+<td><code>P.initialLateralPosition_m</code></td>
+<td>0.5</td>
+<td>初始横向偏差，单位m；向左为正，用于偏心拦阻与镜像检查。</td>
+</tr>
+<tr>
+<td><code>P.initialLateralSpeed_mps</code></td>
+<td>0</td>
+<td>初始横向速度，单位m/s。</td>
+</tr>
+<tr>
+<td><code>P.initialSpeed_mps</code></td>
+<td>20</td>
+<td>接索初始纵向速度，单位m/s；决定初始动能和参考停车轨迹。</td>
+</tr>
+<tr>
+<td><code>P.initialYawRate_radps</code></td>
+<td>0</td>
+<td>初始偏航角速度，单位rad/s。</td>
+</tr>
+<tr>
+<td><code>P.initialYaw_rad</code></td>
+<td>0.05235987755982989</td>
+<td>初始偏航角，单位rad；正号表示机头向左。</td>
+</tr>
+<tr>
+<td><code>P.lateralDamping_Nspm</code></td>
+<td>0.8</td>
+<td>横向速度阻尼系数，单位N·s/m；当前为待辨识的轮地侧向近似。</td>
+</tr>
+<tr>
+<td><code>P.longitudinalViscous_Nspm</code></td>
+<td>0.02</td>
+<td>纵向速度阻尼系数，单位N·s/m；产生与纵向速度相反的阻力。</td>
+</tr>
+<tr>
+<td><code>P.mass_kg</code></td>
+<td>20</td>
+<td>无人机质量，单位kg；在动力学中把合力换算为加速度。</td>
+</tr>
+<tr>
+<td><code>P.rollingResistanceCoeff</code></td>
+<td>0.012</td>
+<td>无量纲滚动阻力系数；当前为待滑行试验辨识的工程假设。</td>
+</tr>
+<tr>
+<td><code>P.stopSpeedThreshold_mps</code></td>
+<td>0.05</td>
+<td>低速释放及滚阻使能门限，单位m/s；03/05在纵向速度（vx）大于此值时施加滚阻，与0.10m/s停车统计阈值不同。</td>
+</tr>
+<tr>
+<td><code>P.yawDamping_NmspRad</code></td>
+<td>0.25</td>
+<td>偏航角速度阻尼，单位N·m·s/rad；限制偏航振荡。</td>
+</tr>
+<tr>
+<td><code>P.yawInertia_kgm2</code></td>
+<td>1.8</td>
+<td>无人机绕质心的偏航惯量，单位kg·m²；当前需由CAD或试验确认。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Step01_UAV_Planar_Dynamics_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-cableforcex_nsid-294">01. 索纵向力（cableForceX_N）（SID 294）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：索纵向力（cableForceX_N） [out:1] → 纵向合力（Sum_Longitudinal_Forces） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-cableforcey_nsid-295">02. 索横向力（cableForceY_N）（SID 295）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：索横向力（cableForceY_N） [out:1] → 横向合力（Sum_Lateral_Forces） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-yawmoment_nmsid-296">03. 偏航力矩（yawMoment_Nm）（SID 296）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 3；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：偏航力矩（yawMoment_Nm） [out:1] → 偏航净力矩（Sum_Yaw_Moments） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-aircraft_movingsid-298">04. 飞机运动判定（Aircraft_Moving）（SID 298）</h3>
+<p>类型：库引用块（<code>Reference</code>）。库链接块 ；比较阈值/关系等掩码参数见下表，不把它当成自定义控制算法。</p>
+<p>输入来源：纵向速度（vx） [out:1] → 飞机运动判定（Aircraft_Moving） [in:1]</p>
+<p>输出去向：飞机运动判定（Aircraft_Moving） [out:1] → 运动时施加滚阻（Apply_Rolling_Only_While_Moving） [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>const</td>
+<td>P.stopSpeedThreshold_mps</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>relop</td>
+<td>&gt;</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-apply_rolling_only_while_movingsid-299">05. 运动时施加滚阻（Apply_Rolling_Only_While_Moving）（SID 299）</h3>
+<p>类型：乘除运算（<code>Product</code>）。按规则 2 对输入逐项乘/除；用于投影、功率或使能门控，注意乘法与除法端口顺序。</p>
+<p>输入来源：飞机运动判定（Aircraft_Moving） [out:1] → 运动时施加滚阻（Apply_Rolling_Only_While_Moving） [in:2]；滚动阻力（Rolling_Force） [out:1] → 运动时施加滚阻（Apply_Rolling_Only_While_Moving） [in:1]</p>
+<p>输出去向：运动时施加滚阻（Apply_Rolling_Only_While_Moving） [out:1] → 纵向合力（Sum_Longitudinal_Forces） [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-inverse_mass_xsid-302">06. 纵向质量倒数（Inverse_Mass_X）（SID 302）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 1/P.mass_kg。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：纵向合力（Sum_Longitudinal_Forces） [out:1] → 纵向质量倒数（Inverse_Mass_X） [in:1]</p>
+<p>输出去向：纵向质量倒数（Inverse_Mass_X） [out:1] → 纵向速度（vx） [in:1]；纵向质量倒数（Inverse_Mass_X） [out:1] → 纵向加速度（ax_mps2） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.mass_kg</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-inverse_mass_ysid-307">07. 横向质量倒数（Inverse_Mass_Y）（SID 307）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 1/P.mass_kg。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：横向合力（Sum_Lateral_Forces） [out:1] → 横向质量倒数（Inverse_Mass_Y） [in:1]</p>
+<p>输出去向：横向质量倒数（Inverse_Mass_Y） [out:1] → 横向加速度（ay_mps2） [in:1]；横向质量倒数（Inverse_Mass_Y） [out:1] → 横向速度（vy） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.mass_kg</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-inverse_yaw_inertiasid-312">08. 偏航惯量倒数（Inverse_Yaw_Inertia）（SID 312）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 1/P.yawInertia_kgm2。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：偏航净力矩（Sum_Yaw_Moments） [out:1] → 偏航惯量倒数（Inverse_Yaw_Inertia） [in:1]</p>
+<p>输出去向：偏航惯量倒数（Inverse_Yaw_Inertia） [out:1] → 偏航角速度（yawRate） [in:1]；偏航惯量倒数（Inverse_Yaw_Inertia） [out:1] → 偏航角加速度（yawAccel_radps2） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.yawInertia_kgm2</td>
+<td>0.5555555555555556</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-lateral_dampingsid-305">09. 横向阻尼力（Lateral_Damping）（SID 305）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 P.lateralDamping_Nspm。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：横向速度（vy） [out:1] → 横向阻尼力（Lateral_Damping） [in:1]</p>
+<p>输出去向：横向阻尼力（Lateral_Damping） [out:1] → 横向合力（Sum_Lateral_Forces） [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.lateralDamping_Nspm</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-longitudinal_dragsid-300">10. 纵向速度阻力（Longitudinal_Drag）（SID 300）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 P.longitudinalViscous_Nspm。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：纵向速度（vx） [out:1] → 纵向速度阻力（Longitudinal_Drag） [in:1]</p>
+<p>输出去向：纵向速度阻力（Longitudinal_Drag） [out:1] → 纵向合力（Sum_Longitudinal_Forces） [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.longitudinalViscous_Nspm</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-rolling_forcesid-297">11. 滚动阻力（Rolling_Force）（SID 297）</h3>
+<p>类型：常量（<code>Constant</code>）。持续输出 -P.rollingResistanceCoeff<em>P.mass_kg</em>P.gravity_mps2；若表达式引用P，应修改参数函数并刷新本阶段START，而不是误改基础工作区。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：滚动阻力（Rolling_Force） [out:1] → 运动时施加滚阻（Apply_Rolling_Only_While_Moving） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>-P.rollingResistanceCoeff<em>P.mass_kg</em>P.gravity_mps2</td>
+<td>-2.3535959999999996</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-sum_lateral_forcessid-306">12. 横向合力（Sum_Lateral_Forces）（SID 306）</h3>
+<p>类型：求和或求差（<code>Sum</code>）。按输入端口顺序执行 +-；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：索横向力（cableForceY_N） [out:1] → 横向合力（Sum_Lateral_Forces） [in:1]；横向阻尼力（Lateral_Damping） [out:1] → 横向合力（Sum_Lateral_Forces） [in:2]</p>
+<p>输出去向：横向合力（Sum_Lateral_Forces） [out:1] → 横向质量倒数（Inverse_Mass_Y） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+-</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-sum_longitudinal_forcessid-301">13. 纵向合力（Sum_Longitudinal_Forces）（SID 301）</h3>
+<p>类型：求和或求差（<code>Sum</code>）。按输入端口顺序执行 ++-；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：索纵向力（cableForceX_N） [out:1] → 纵向合力（Sum_Longitudinal_Forces） [in:1]；运动时施加滚阻（Apply_Rolling_Only_While_Moving） [out:1] → 纵向合力（Sum_Longitudinal_Forces） [in:2]；纵向速度阻力（Longitudinal_Drag） [out:1] → 纵向合力（Sum_Longitudinal_Forces） [in:3]</p>
+<p>输出去向：纵向合力（Sum_Longitudinal_Forces） [out:1] → 纵向质量倒数（Inverse_Mass_X） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>++-</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-sum_yaw_momentssid-311">14. 偏航净力矩（Sum_Yaw_Moments）（SID 311）</h3>
+<p>类型：求和或求差（<code>Sum</code>）。按输入端口顺序执行 +-；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：偏航阻尼力矩（Yaw_Damping） [out:1] → 偏航净力矩（Sum_Yaw_Moments） [in:2]；偏航力矩（yawMoment_Nm） [out:1] → 偏航净力矩（Sum_Yaw_Moments） [in:1]</p>
+<p>输出去向：偏航净力矩（Sum_Yaw_Moments） [out:1] → 偏航惯量倒数（Inverse_Yaw_Inertia） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+-</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-yaw_dampingsid-310">15. 偏航阻尼力矩（Yaw_Damping）（SID 310）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 P.yawDamping_NmspRad。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：偏航角速度（yawRate） [out:1] → 偏航阻尼力矩（Yaw_Damping） [in:1]</p>
+<p>输出去向：偏航阻尼力矩（Yaw_Damping） [out:1] → 偏航净力矩（Sum_Yaw_Moments） [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.yawDamping_NmspRad</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-psisid-314">16. 偏航角（psi）（SID 314）</h3>
+<p>类型：张力误差积分（<code>Integrator</code>）。把输入按时间积分为连续状态；初值=P.initialYaw_rad。积分下限/上限可能限制状态，不表示输入本身已经清零。</p>
+<p>输入来源：偏航角速度（yawRate） [out:1] → 偏航角（psi） [in:1]</p>
+<p>输出去向：偏航角（psi） [out:1] → 偏航角（psi_rad） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>P.initialYaw_rad</td>
+<td>0.05235987755982989</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>-inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>off</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-vxsid-303">17. 纵向速度（vx）（SID 303）</h3>
+<p>类型：张力误差积分（<code>Integrator</code>）。把输入按时间积分为连续状态；初值=P.initialSpeed_mps。积分下限/上限可能限制状态，不表示输入本身已经清零。</p>
+<p>输入来源：纵向质量倒数（Inverse_Mass_X） [out:1] → 纵向速度（vx） [in:1]</p>
+<p>输出去向：纵向速度（vx） [out:1] → 纵向速度阻力（Longitudinal_Drag） [in:1]；纵向速度（vx） [out:1] → 纵向位置（x） [in:1]；纵向速度（vx） [out:1] → 纵向速度（vx_mps） [in:1]；纵向速度（vx） [out:1] → 飞机运动判定（Aircraft_Moving） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>P.initialSpeed_mps</td>
+<td>20</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>on</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-vysid-308">18. 横向速度（vy）（SID 308）</h3>
+<p>类型：张力误差积分（<code>Integrator</code>）。把输入按时间积分为连续状态；初值=P.initialLateralSpeed_mps。积分下限/上限可能限制状态，不表示输入本身已经清零。</p>
+<p>输入来源：横向质量倒数（Inverse_Mass_Y） [out:1] → 横向速度（vy） [in:1]</p>
+<p>输出去向：横向速度（vy） [out:1] → 横向位置（y） [in:1]；横向速度（vy） [out:1] → 横向阻尼力（Lateral_Damping） [in:1]；横向速度（vy） [out:1] → 横向速度（vy_mps） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>P.initialLateralSpeed_mps</td>
+<td>0</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>-inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>off</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="19-xsid-304">19. 纵向位置（x）（SID 304）</h3>
+<p>类型：张力误差积分（<code>Integrator</code>）。把输入按时间积分为连续状态；初值=P.initialCGX_m。积分下限/上限可能限制状态，不表示输入本身已经清零。</p>
+<p>输入来源：纵向速度（vx） [out:1] → 纵向位置（x） [in:1]</p>
+<p>输出去向：纵向位置（x） [out:1] → 纵向位置（x_m） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>P.initialCGX_m</td>
+<td>0.5991777208527442</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>-inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>off</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="20-ysid-309">20. 横向位置（y）（SID 309）</h3>
+<p>类型：张力误差积分（<code>Integrator</code>）。把输入按时间积分为连续状态；初值=P.initialLateralPosition_m。积分下限/上限可能限制状态，不表示输入本身已经清零。</p>
+<p>输入来源：横向速度（vy） [out:1] → 横向位置（y） [in:1]</p>
+<p>输出去向：横向位置（y） [out:1] → 横向位置（y_m） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>P.initialLateralPosition_m</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>-inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>off</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-yawratesid-313">21. 偏航角速度（yawRate）（SID 313）</h3>
+<p>类型：张力误差积分（<code>Integrator</code>）。把输入按时间积分为连续状态；初值=P.initialYawRate_radps。积分下限/上限可能限制状态，不表示输入本身已经清零。</p>
+<p>输入来源：偏航惯量倒数（Inverse_Yaw_Inertia） [out:1] → 偏航角速度（yawRate） [in:1]</p>
+<p>输出去向：偏航角速度（yawRate） [out:1] → 偏航角（psi） [in:1]；偏航角速度（yawRate） [out:1] → 偏航阻尼力矩（Yaw_Damping） [in:1]；偏航角速度（yawRate） [out:1] → 偏航角速度（yawRate_radps） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>P.initialYawRate_radps</td>
+<td>0</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>-inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>off</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-x_msid-315">22. 纵向位置（x_m）（SID 315）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：纵向位置（x） [out:1] → 纵向位置（x_m） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-y_msid-316">23. 横向位置（y_m）（SID 316）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 2；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：横向位置（y） [out:1] → 横向位置（y_m） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-vx_mpssid-317">24. 纵向速度（vx_mps）（SID 317）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 3；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：纵向速度（vx） [out:1] → 纵向速度（vx_mps） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-vy_mpssid-318">25. 横向速度（vy_mps）（SID 318）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 4；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：横向速度（vy） [out:1] → 横向速度（vy_mps） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-psi_radsid-319">26. 偏航角（psi_rad）（SID 319）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 5；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：偏航角（psi） [out:1] → 偏航角（psi_rad） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="27-yawrate_radpssid-320">27. 偏航角速度（yawRate_radps）（SID 320）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 6；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：偏航角速度（yawRate） [out:1] → 偏航角速度（yawRate_radps） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="28-ax_mps2sid-321">28. 纵向加速度（ax_mps2）（SID 321）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 7；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：纵向质量倒数（Inverse_Mass_X） [out:1] → 纵向加速度（ax_mps2） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="29-ay_mps2sid-322">29. 横向加速度（ay_mps2）（SID 322）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 8；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：横向质量倒数（Inverse_Mass_Y） [out:1] → 横向加速度（ay_mps2） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="30-yawaccel_radps2sid-323">30. 偏航角加速度（yawAccel_radps2）（SID 323）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 9；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：偏航惯量倒数（Inverse_Yaw_Inertia） [out:1] → 偏航角加速度（yawAccel_radps2） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>9</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偏航角速度（yawRate） [out:1]</td>
+<td>偏航角（psi） [in:1]</td>
+</tr>
+<tr>
+<td>偏航角速度（yawRate） [out:1]</td>
+<td>偏航阻尼力矩（Yaw_Damping） [in:1]</td>
+</tr>
+<tr>
+<td>偏航角速度（yawRate） [out:1]</td>
+<td>偏航角速度（yawRate_radps） [in:1]</td>
+</tr>
+<tr>
+<td>偏航角（psi） [out:1]</td>
+<td>偏航角（psi_rad） [in:1]</td>
+</tr>
+<tr>
+<td>偏航阻尼力矩（Yaw_Damping） [out:1]</td>
+<td>偏航净力矩（Sum_Yaw_Moments） [in:2]</td>
+</tr>
+<tr>
+<td>纵向速度（vx） [out:1]</td>
+<td>纵向速度阻力（Longitudinal_Drag） [in:1]</td>
+</tr>
+<tr>
+<td>纵向速度（vx） [out:1]</td>
+<td>纵向位置（x） [in:1]</td>
+</tr>
+<tr>
+<td>纵向速度（vx） [out:1]</td>
+<td>纵向速度（vx_mps） [in:1]</td>
+</tr>
+<tr>
+<td>纵向速度（vx） [out:1]</td>
+<td>飞机运动判定（Aircraft_Moving） [in:1]</td>
+</tr>
+<tr>
+<td>飞机运动判定（Aircraft_Moving） [out:1]</td>
+<td>运动时施加滚阻（Apply_Rolling_Only_While_Moving） [in:2]</td>
+</tr>
+<tr>
+<td>滚动阻力（Rolling_Force） [out:1]</td>
+<td>运动时施加滚阻（Apply_Rolling_Only_While_Moving） [in:1]</td>
+</tr>
+<tr>
+<td>纵向合力（Sum_Longitudinal_Forces） [out:1]</td>
+<td>纵向质量倒数（Inverse_Mass_X） [in:1]</td>
+</tr>
+<tr>
+<td>横向合力（Sum_Lateral_Forces） [out:1]</td>
+<td>横向质量倒数（Inverse_Mass_Y） [in:1]</td>
+</tr>
+<tr>
+<td>偏航力矩（yawMoment_Nm） [out:1]</td>
+<td>偏航净力矩（Sum_Yaw_Moments） [in:1]</td>
+</tr>
+<tr>
+<td>横向速度（vy） [out:1]</td>
+<td>横向位置（y） [in:1]</td>
+</tr>
+<tr>
+<td>横向速度（vy） [out:1]</td>
+<td>横向阻尼力（Lateral_Damping） [in:1]</td>
+</tr>
+<tr>
+<td>横向速度（vy） [out:1]</td>
+<td>横向速度（vy_mps） [in:1]</td>
+</tr>
+<tr>
+<td>纵向质量倒数（Inverse_Mass_X） [out:1]</td>
+<td>纵向速度（vx） [in:1]</td>
+</tr>
+<tr>
+<td>纵向质量倒数（Inverse_Mass_X） [out:1]</td>
+<td>纵向加速度（ax_mps2） [in:1]</td>
+</tr>
+<tr>
+<td>纵向位置（x） [out:1]</td>
+<td>纵向位置（x_m） [in:1]</td>
+</tr>
+<tr>
+<td>横向位置（y） [out:1]</td>
+<td>横向位置（y_m） [in:1]</td>
+</tr>
+<tr>
+<td>索横向力（cableForceY_N） [out:1]</td>
+<td>横向合力（Sum_Lateral_Forces） [in:1]</td>
+</tr>
+<tr>
+<td>横向阻尼力（Lateral_Damping） [out:1]</td>
+<td>横向合力（Sum_Lateral_Forces） [in:2]</td>
+</tr>
+<tr>
+<td>偏航净力矩（Sum_Yaw_Moments） [out:1]</td>
+<td>偏航惯量倒数（Inverse_Yaw_Inertia） [in:1]</td>
+</tr>
+<tr>
+<td>索纵向力（cableForceX_N） [out:1]</td>
+<td>纵向合力（Sum_Longitudinal_Forces） [in:1]</td>
+</tr>
+<tr>
+<td>运动时施加滚阻（Apply_Rolling_Only_While_Moving） [out:1]</td>
+<td>纵向合力（Sum_Longitudinal_Forces） [in:2]</td>
+</tr>
+<tr>
+<td>纵向速度阻力（Longitudinal_Drag） [out:1]</td>
+<td>纵向合力（Sum_Longitudinal_Forces） [in:3]</td>
+</tr>
+<tr>
+<td>偏航惯量倒数（Inverse_Yaw_Inertia） [out:1]</td>
+<td>偏航角速度（yawRate） [in:1]</td>
+</tr>
+<tr>
+<td>偏航惯量倒数（Inverse_Yaw_Inertia） [out:1]</td>
+<td>偏航角加速度（yawAccel_radps2） [in:1]</td>
+</tr>
+<tr>
+<td>横向质量倒数（Inverse_Mass_Y） [out:1]</td>
+<td>横向加速度（ay_mps2） [in:1]</td>
+</tr>
+<tr>
+<td>横向质量倒数（Inverse_Mass_Y） [out:1]</td>
+<td>横向速度（vy） [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>同时看Fx、ax、纵向速度（vx）、纵向位置（x）；力变化应先体现在加速度，再影响速度和位移。停车后要分清积分下限与加速度原始输出。</p>
+<p>建议一次只在软件副本改变一个参数：只增大质量而保持力不变时，加速度幅值应减小；不要同时改变控制器参数来混淆原因。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

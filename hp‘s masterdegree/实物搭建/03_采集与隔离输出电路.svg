@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1263a5"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei","Segoe UI",sans-serif;fill:#163047;font-size:17px}.title{font-size:27px;font-weight:700}.small{font-size:15px}.label{font-size:19px;font-weight:600}</style>
+<rect width="1500" height="1020" fill="#f5f8fc"/>
+<text x="36" y="46" class="title">新增电子系统：张力采集与每侧隔离模拟输出</text>
+<text x="36" y="78" class="small">功能原理图：既有恒流控制器与制动器保留；所有端子名称需按实物说明书核对。</text>
+<rect x="35" y="115" width="1430" height="300" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="49" y="145" class="">A / 张力采集（左右各一套，同步ADC）</text>
+<rect x="60" y="195" width="275" height="105" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="74" y="225" class="">桥式传感器2 mV/V</text>
+<text x="74" y="250" class="">E+/E-：清洁3.3 V/AGND</text>
+<text x="74" y="275" class="">S+/S-：屏蔽差分双绞</text>
+<rect x="405" y="195" width="320" height="105" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="419" y="225" class="">INA333：3.3 V供电</text>
+<text x="419" y="250" class="">输入各100 Ω；RG=665 Ω</text>
+<text x="419" y="275" class="">REF=1.65 V缓冲；G≈151.38</text>
+<rect x="820" y="195" width="265" height="105" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="834" y="225" class="">输出1 kΩ / 220 nF</text>
+<text x="834" y="250" class="">截止约723 Hz</text>
+<text x="834" y="275" class="">模拟保护按ADC范围设计</text>
+<rect x="1175" y="195" width="260" height="105" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="1189" y="225" class="">STM32 ADC1/ADC2</text>
+<text x="1189" y="250" class="">10 kS/s/侧，DMA</text>
+<text x="1189" y="275" class="">5 ms周期控制与记录</text>
+<polyline points="335,245 405,245" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="725,245 820,245" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="1085,245 1175,245" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="65" y="345" class="small">200 N版本：90°索力约0.114 N/理想计数；500 N版本约0.285 N/理想计数。</text>
+<text x="65" y="375" class="small">整体砝码校准；传感器/轮架带宽限制保留。10 kS/s不是5 kHz动态测力精度保证。</text>
+<rect x="35" y="445" width="1430" height="335" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="49" y="475" class="">B / 0～5 V模拟输出（每侧独立隔离域）</text>
+<rect x="60" y="525" width="220" height="100" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="74" y="555" class="">MCU域：3.3 V</text>
+<text x="74" y="580" class="">SCK/MOSI/CS</text>
+<text x="74" y="605" class="">有效控制周期心跳</text>
+<rect x="350" y="525" width="230" height="100" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="364" y="555" class="">ISO7740F</text>
+<text x="364" y="580" class="">数字隔离</text>
+<text x="364" y="605" class="">不传递模拟地</text>
+<rect x="650" y="525" width="235" height="100" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="664" y="555" class="">DAC80502</text>
+<text x="664" y="580" class="">5 V供电，2.5 V参考</text>
+<text x="664" y="605" class="">内部增益1，上电零码</text>
+<rect x="955" y="525" width="220" height="100" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="969" y="555" class="">OPA2197：9 V</text>
+<text x="969" y="580" class="">同相×2</text>
+<text x="969" y="605" class="">Rf=Rg=10 kΩ</text>
+<rect x="1245" y="525" width="190" height="100" rx="9" fill="#edf0f3" stroke="#5b6672" stroke-width="2"/>
+<text x="1259" y="555" class="">原控制器AI</text>
+<text x="1259" y="580" class="">0～5 V</text>
+<text x="1259" y="605" class="">其AGND接GND_ISO</text>
+<polyline points="280,575 350,575" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="580,575 650,575" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="885,575 955,575" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="1175,575 1245,575" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="930" y="660" class="small">运放前：1 kΩ/47 nF；后：100 Ω</text>
+<text x="65" y="705" class="small">每侧：独立隔离DC/DC → 9 V → 5 V；两侧隔离地分别接各自原控制器模拟地。</text>
+<text x="65" y="740" class="small">心跳监督＋锁存＋输出门控；动作先在低能量原机构验证，禁止把失电0 V自动等同安全。</text>
+<rect x="35" y="815" width="700" height="130" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="49" y="845" class="">C / 电流、温度与编码器</text>
+<text x="49" y="870" class="">原电流监测口优先；分流测量需验证拓扑和隔离</text>
+<text x="49" y="895" class="">PT1000＋MAX31865；差分A/B → AM26LV32 → 定时器</text>
+<rect x="765" y="815" width="700" height="130" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="779" y="845" class="">D / 原控制与新增控制切换</text>
+<text x="779" y="870" class="">原电位器 / 新DAC停稳后择一连接，不可并联</text>
+<text x="779" y="895" class="">输出幅值按真实额定电流设置，不能固定假设4 V安全</text>
+<text x="38" y="990" class="small">未包含PCB封装/爬电距离/原端子号；制造前须完成原理图与布局审查。</text>
+</svg>

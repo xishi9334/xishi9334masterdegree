@@ -1,0 +1,45 @@
+            found: 0
+     settingsPath: ''
+          enabled: 0
+         dataRoot: ''
+         gatePass: 1
+      kgIndexPath: ''
+    librariesPath: ''
+       policyPath: ''
+             tier: ''
+
+[Autolayout] skip: model=ConstCurrent_Arrest_20kg, scope=root, empty_accumulated
+status: ok
+model: ConstCurrent_Arrest_20kg
+scope: root
+SCOPED_PARAMETERS_PASS ConstCurrent_Arrest_20kg
+[Autolayout] skip: model=EM_Arresting_PID, scope=root, empty_accumulated
+status: ok
+model: EM_Arresting_PID
+scope: root
+SCOPED_PARAMETERS_PASS EM_Arresting_PID
+[Autolayout] skip: model=EM_Arresting_Prelim, scope=root, empty_accumulated
+status: ok
+model: EM_Arresting_Prelim
+scope: root
+SCOPED_PARAMETERS_PASS EM_Arresting_Prelim
+[Autolayout] skip: model=Detailed_Dual_Brake_Arresting, scope=root, empty_accumulated
+status: ok
+model: Detailed_Dual_Brake_Arresting
+scope: root
+SCOPED_PARAMETERS_PASS Detailed_Dual_Brake_Arresting
+[Autolayout] skip: model=EM_Arresting_PID_20kg, scope=root, empty_accumulated
+status: ok
+model: EM_Arresting_PID_20kg
+scope: root
+SCOPED_PARAMETERS_PASS EM_Arresting_PID_20kg
+[Autolayout] skip: model=EM_Arresting_PI_20kg, scope=root, empty_accumulated
+status: ok
+model: EM_Arresting_PI_20kg
+scope: root
+SCOPED_PARAMETERS_PASS EM_Arresting_PI_20kg
+[Autolayout] skip: model=Arresting_Advanced_Control, scope=root, empty_accumulated
+status: ok
+model: Arresting_Advanced_Control
+scope: root
+SCOPED_PARAMETERS_PASS Arresting_Advanced_Control

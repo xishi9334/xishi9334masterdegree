@@ -1,0 +1,1094 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step16_Data_Logging：按固定通道保存仿真量</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="step16_data_logging">Step16_Data_Logging：按固定通道保存仿真量</h1>
+<p>对应模型：<code>Arresting_Advanced_Control.slx</code>；层级：<code>Arresting_Advanced_Control/Step16_Data_Logging</code>。本页依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Arresting_Advanced_Control_12.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>输入端口按固定顺序进入日志总线并送工作区；它记录信号，不参与物理反馈。需要从通道名/端口序号找到物理量，不能根据矩阵列号凭记忆猜测。</p>
+<pre><code class="language-text">sim_data保留28路定义；05另有16路controller_data，两个日志采样时间网格不同。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>travel_m</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>vx_mps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">3</td>
+<td>vRef_mps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">4</td>
+<td>ax_mps2</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">5</td>
+<td>y_m</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">6</td>
+<td>vy_mps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">7</td>
+<td>psi_rad</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">8</td>
+<td>yawRate_radps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">9</td>
+<td>tensionLeft_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">10</td>
+<td>tensionRight_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">11</td>
+<td>tensionRefLeft_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">12</td>
+<td>tensionRefRight_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">13</td>
+<td>currentLeft_A</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">14</td>
+<td>currentRight_A</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">15</td>
+<td>omegaLeft_radps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">16</td>
+<td>omegaRight_radps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">17</td>
+<td>tempLeft_degC</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">18</td>
+<td>tempRight_degC</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">19</td>
+<td>forceX_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">20</td>
+<td>forceY_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">21</td>
+<td>forceYRef_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">22</td>
+<td>faultCode</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">23</td>
+<td>engagementBlend</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">24</td>
+<td>allocationError_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">25</td>
+<td>voltageLeft_V</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">26</td>
+<td>voltageRight_V</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">27</td>
+<td>payoutLeft_m</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">28</td>
+<td>payoutRight_m</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本层未直接引用P/C</td>
+<td>—</td>
+<td>内部状态或数学常数见下节块参数；子系统参数见各自学习页</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Step16_Data_Logging_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-travel_msid-325">01. travel_m（SID 325）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：travel_m [out:1] → Pack_All_Channels [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-vx_mpssid-326">02. vx_mps（SID 326）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：vx_mps [out:1] → Pack_All_Channels [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-vref_mpssid-327">03. vRef_mps（SID 327）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 3；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：vRef_mps [out:1] → Pack_All_Channels [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-ax_mps2sid-328">04. ax_mps2（SID 328）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 4；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：ax_mps2 [out:1] → Pack_All_Channels [in:4]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-y_msid-329">05. y_m（SID 329）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 5；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：y_m [out:1] → Pack_All_Channels [in:5]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-vy_mpssid-330">06. vy_mps（SID 330）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 6；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：vy_mps [out:1] → Pack_All_Channels [in:6]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-psi_radsid-331">07. psi_rad（SID 331）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 7；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：psi_rad [out:1] → Pack_All_Channels [in:7]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-yawrate_radpssid-332">08. yawRate_radps（SID 332）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 8；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：yawRate_radps [out:1] → Pack_All_Channels [in:8]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-tensionleft_nsid-333">09. tensionLeft_N（SID 333）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 9；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：tensionLeft_N [out:1] → Pack_All_Channels [in:9]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>9</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-tensionright_nsid-334">10. tensionRight_N（SID 334）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 10；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：tensionRight_N [out:1] → Pack_All_Channels [in:10]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>10</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-tensionrefleft_nsid-335">11. tensionRefLeft_N（SID 335）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 11；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：tensionRefLeft_N [out:1] → Pack_All_Channels [in:11]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>11</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-tensionrefright_nsid-336">12. tensionRefRight_N（SID 336）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 12；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：tensionRefRight_N [out:1] → Pack_All_Channels [in:12]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>12</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-currentleft_asid-337">13. currentLeft_A（SID 337）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 13；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：currentLeft_A [out:1] → Pack_All_Channels [in:13]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>13</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-currentright_asid-338">14. currentRight_A（SID 338）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 14；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：currentRight_A [out:1] → Pack_All_Channels [in:14]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>14</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-omegaleft_radpssid-339">15. omegaLeft_radps（SID 339）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 15；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：omegaLeft_radps [out:1] → Pack_All_Channels [in:15]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>15</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-omegaright_radpssid-340">16. omegaRight_radps（SID 340）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 16；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：omegaRight_radps [out:1] → Pack_All_Channels [in:16]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>16</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-templeft_degcsid-341">17. tempLeft_degC（SID 341）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 17；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：tempLeft_degC [out:1] → Pack_All_Channels [in:17]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>17</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-tempright_degcsid-342">18. tempRight_degC（SID 342）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 18；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：tempRight_degC [out:1] → Pack_All_Channels [in:18]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>18</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="19-forcex_nsid-343">19. forceX_N（SID 343）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 19；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：forceX_N [out:1] → Pack_All_Channels [in:19]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>19</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="20-forcey_nsid-344">20. forceY_N（SID 344）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 20；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：forceY_N [out:1] → Pack_All_Channels [in:20]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>20</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-forceyref_nsid-345">21. forceYRef_N（SID 345）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 21；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：forceYRef_N [out:1] → Pack_All_Channels [in:21]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>21</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-faultcodesid-346">22. faultCode（SID 346）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 22；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：faultCode [out:1] → Pack_All_Channels [in:22]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>22</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-engagementblendsid-347">23. engagementBlend（SID 347）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 23；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：engagementBlend [out:1] → Pack_All_Channels [in:23]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>23</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-allocationerror_nsid-348">24. allocationError_N（SID 348）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 24；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：allocationError_N [out:1] → Pack_All_Channels [in:24]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>24</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-voltageleft_vsid-349">25. voltageLeft_V（SID 349）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 25；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：voltageLeft_V [out:1] → Pack_All_Channels [in:25]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>25</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-voltageright_vsid-350">26. voltageRight_V（SID 350）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 26；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：voltageRight_V [out:1] → Pack_All_Channels [in:26]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>26</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="27-payoutleft_msid-351">27. payoutLeft_m（SID 351）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 27；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：payoutLeft_m [out:1] → Pack_All_Channels [in:27]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>27</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="28-payoutright_msid-352">28. payoutRight_m（SID 352）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 28；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：payoutRight_m [out:1] → Pack_All_Channels [in:28]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>28</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="29-pack_all_channelssid-353">29. Pack_All_Channels（SID 353）</h3>
+<p>类型：<code>Mux</code>。按输入端口1、2、3…的顺序组成向量；后续函数u(k)与这个顺序逐项对应。</p>
+<p>输入来源：travel_m [out:1] → Pack_All_Channels [in:1]；vx_mps [out:1] → Pack_All_Channels [in:2]；vRef_mps [out:1] → Pack_All_Channels [in:3]；ax_mps2 [out:1] → Pack_All_Channels [in:4]；y_m [out:1] → Pack_All_Channels [in:5]；vy_mps [out:1] → Pack_All_Channels [in:6]；psi_rad [out:1] → Pack_All_Channels [in:7]；yawRate_radps [out:1] → Pack_All_Channels [in:8]；tensionLeft_N [out:1] → Pack_All_Channels [in:9]；tensionRight_N [out:1] → Pack_All_Channels [in:10]；tensionRefLeft_N [out:1] → Pack_All_Channels [in:11]；tensionRefRight_N [out:1] → Pack_All_Channels [in:12]；currentLeft_A [out:1] → Pack_All_Channels [in:13]；currentRight_A [out:1] → Pack_All_Channels [in:14]；omegaLeft_radps [out:1] → Pack_All_Channels [in:15]；omegaRight_radps [out:1] → Pack_All_Channels [in:16]；tempLeft_degC [out:1] → Pack_All_Channels [in:17]；tempRight_degC [out:1] → Pack_All_Channels [in:18]；forceX_N [out:1] → Pack_All_Channels [in:19]；forceY_N [out:1] → Pack_All_Channels [in:20]；forceYRef_N [out:1] → Pack_All_Channels [in:21]；faultCode [out:1] → Pack_All_Channels [in:22]；engagementBlend [out:1] → Pack_All_Channels [in:23]；allocationError_N [out:1] → Pack_All_Channels [in:24]；voltageLeft_V [out:1] → Pack_All_Channels [in:25]；voltageRight_V [out:1] → Pack_All_Channels [in:26]；payoutLeft_m [out:1] → Pack_All_Channels [in:27]；payoutRight_m [out:1] → Pack_All_Channels [in:28]</p>
+<p>输出去向：Pack_All_Channels [out:1] → sim_data [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>28</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="30-sim_datasid-354">30. sim_data（SID 354）</h3>
+<p>类型：<code>ToWorkspace</code>。按VariableName=sim_data 保存输入及时间；只记录，不反向影响物理对象。</p>
+<p>输入来源：Pack_All_Channels [out:1] → sim_data [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>VariableName</td>
+<td>sim_data</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SaveFormat</td>
+<td>Structure With Time</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>travel_m [out:1]</td>
+<td>Pack_All_Channels [in:1]</td>
+</tr>
+<tr>
+<td>vx_mps [out:1]</td>
+<td>Pack_All_Channels [in:2]</td>
+</tr>
+<tr>
+<td>vRef_mps [out:1]</td>
+<td>Pack_All_Channels [in:3]</td>
+</tr>
+<tr>
+<td>ax_mps2 [out:1]</td>
+<td>Pack_All_Channels [in:4]</td>
+</tr>
+<tr>
+<td>y_m [out:1]</td>
+<td>Pack_All_Channels [in:5]</td>
+</tr>
+<tr>
+<td>vy_mps [out:1]</td>
+<td>Pack_All_Channels [in:6]</td>
+</tr>
+<tr>
+<td>psi_rad [out:1]</td>
+<td>Pack_All_Channels [in:7]</td>
+</tr>
+<tr>
+<td>yawRate_radps [out:1]</td>
+<td>Pack_All_Channels [in:8]</td>
+</tr>
+<tr>
+<td>tensionLeft_N [out:1]</td>
+<td>Pack_All_Channels [in:9]</td>
+</tr>
+<tr>
+<td>tensionRight_N [out:1]</td>
+<td>Pack_All_Channels [in:10]</td>
+</tr>
+<tr>
+<td>tensionRefLeft_N [out:1]</td>
+<td>Pack_All_Channels [in:11]</td>
+</tr>
+<tr>
+<td>tensionRefRight_N [out:1]</td>
+<td>Pack_All_Channels [in:12]</td>
+</tr>
+<tr>
+<td>currentLeft_A [out:1]</td>
+<td>Pack_All_Channels [in:13]</td>
+</tr>
+<tr>
+<td>currentRight_A [out:1]</td>
+<td>Pack_All_Channels [in:14]</td>
+</tr>
+<tr>
+<td>omegaLeft_radps [out:1]</td>
+<td>Pack_All_Channels [in:15]</td>
+</tr>
+<tr>
+<td>omegaRight_radps [out:1]</td>
+<td>Pack_All_Channels [in:16]</td>
+</tr>
+<tr>
+<td>tempLeft_degC [out:1]</td>
+<td>Pack_All_Channels [in:17]</td>
+</tr>
+<tr>
+<td>tempRight_degC [out:1]</td>
+<td>Pack_All_Channels [in:18]</td>
+</tr>
+<tr>
+<td>forceX_N [out:1]</td>
+<td>Pack_All_Channels [in:19]</td>
+</tr>
+<tr>
+<td>forceY_N [out:1]</td>
+<td>Pack_All_Channels [in:20]</td>
+</tr>
+<tr>
+<td>forceYRef_N [out:1]</td>
+<td>Pack_All_Channels [in:21]</td>
+</tr>
+<tr>
+<td>faultCode [out:1]</td>
+<td>Pack_All_Channels [in:22]</td>
+</tr>
+<tr>
+<td>engagementBlend [out:1]</td>
+<td>Pack_All_Channels [in:23]</td>
+</tr>
+<tr>
+<td>allocationError_N [out:1]</td>
+<td>Pack_All_Channels [in:24]</td>
+</tr>
+<tr>
+<td>voltageLeft_V [out:1]</td>
+<td>Pack_All_Channels [in:25]</td>
+</tr>
+<tr>
+<td>voltageRight_V [out:1]</td>
+<td>Pack_All_Channels [in:26]</td>
+</tr>
+<tr>
+<td>payoutLeft_m [out:1]</td>
+<td>Pack_All_Channels [in:27]</td>
+</tr>
+<tr>
+<td>payoutRight_m [out:1]</td>
+<td>Pack_All_Channels [in:28]</td>
+</tr>
+<tr>
+<td>Pack_All_Channels [out:1]</td>
+<td>sim_data [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>检查时间数组长度、通道顺序和单位；27/28路是左右放索量，并不是伸长量。</p>
+<p>建议一次只在软件副本改变一个参数：从本页输入表任选一通道，追到上游物理块，再在MAT数据中找到相同通道。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

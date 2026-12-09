@@ -1,0 +1,175 @@
+{
+  "date": "2026-10-25",
+  "evidence_type": "design calculations and saved-model evidence; NOT new simulation or hardware test",
+  "confirmed_hardware": {
+    "mass_kg": 20.0,
+    "entry_speed_mps": 20.0,
+    "approx_drum_diameter_m": 0.2,
+    "approx_stop_distance_m": [
+      30,
+      40
+    ],
+    "speed_ratio_g": 1,
+    "payout_ratio_n": 1,
+    "command_range_V": [
+      0,
+      5
+    ],
+    "current_full_scale_A": null,
+    "brake_rated_torque_Nm": null
+  },
+  "force_examples": [
+    {
+      "distance_m": 30,
+      "energy_J": 4000.0,
+      "mean_total_longitudinal_force_N": 133.33333333333334,
+      "ideal_parallel_mean_tension_per_side_N": 66.66666666666667,
+      "ideal_direct_torque_per_side_Nm": 6.666666666666668,
+      "constant_deceleration_stop_time_s": 3.0,
+      "symmetric_mean_brake_power_W": 666.6666666666666,
+      "geometric_example_halfspan_m": 5.0,
+      "geometric_example_mu": 0.012,
+      "geometric_constant_tension_per_side_N": 77.30819798440301,
+      "geometric_torque_per_side_Nm": 7.730819798440301,
+      "geometric_payout_per_side_m": 25.4138126514911
+    },
+    {
+      "distance_m": 35,
+      "energy_J": 4000.0,
+      "mean_total_longitudinal_force_N": 114.28571428571429,
+      "ideal_parallel_mean_tension_per_side_N": 57.142857142857146,
+      "ideal_direct_torque_per_side_Nm": 5.714285714285715,
+      "constant_deceleration_stop_time_s": 3.5,
+      "symmetric_mean_brake_power_W": 571.4285714285714,
+      "geometric_example_halfspan_m": 5.0,
+      "geometric_example_mu": 0.012,
+      "geometric_constant_tension_per_side_N": 64.5294083578391,
+      "geometric_torque_per_side_Nm": 6.45294083578391,
+      "geometric_payout_per_side_m": 30.355339059327378
+    },
+    {
+      "distance_m": 40,
+      "energy_J": 4000.0,
+      "mean_total_longitudinal_force_N": 100.0,
+      "ideal_parallel_mean_tension_per_side_N": 50.0,
+      "ideal_direct_torque_per_side_Nm": 5.0,
+      "constant_deceleration_stop_time_s": 4.0,
+      "symmetric_mean_brake_power_W": 500.0,
+      "geometric_example_halfspan_m": 5.0,
+      "geometric_example_mu": 0.012,
+      "geometric_constant_tension_per_side_N": 55.30605507765566,
+      "geometric_torque_per_side_Nm": 5.530605507765566,
+      "geometric_payout_per_side_m": 35.311288741492746
+    },
+    {
+      "distance_m": 100,
+      "energy_J": 4000.0,
+      "mean_total_longitudinal_force_N": 40.0,
+      "ideal_parallel_mean_tension_per_side_N": 20.0,
+      "ideal_direct_torque_per_side_Nm": 2.0,
+      "constant_deceleration_stop_time_s": 10.0,
+      "symmetric_mean_brake_power_W": 200.0,
+      "geometric_example_halfspan_m": 5.0,
+      "geometric_example_mu": 0.012,
+      "geometric_constant_tension_per_side_N": 19.7878764152268,
+      "geometric_torque_per_side_Nm": 1.9787876415226802,
+      "geometric_payout_per_side_m": 95.12492197250393
+    }
+  ],
+  "sensor_examples": [
+    {
+      "force_rating_N": 50,
+      "gain": 151.37593984962405,
+      "rated_output_increment_V": 0.9990812030075187,
+      "rope_slope_V_per_N_at_90deg": 0.02825828374410521,
+      "ideal_rope_step_N_per_12bit_count": 0.028510721662919982,
+      "rope_limit_N_at_1p5_range_margin": 23.57022603955158
+    },
+    {
+      "force_rating_N": 200,
+      "gain": 151.37593984962405,
+      "rated_output_increment_V": 0.9990812030075187,
+      "rope_slope_V_per_N_at_90deg": 0.0070645709360263025,
+      "ideal_rope_step_N_per_12bit_count": 0.11404288665167993,
+      "rope_limit_N_at_1p5_range_margin": 94.28090415820633
+    },
+    {
+      "force_rating_N": 500,
+      "gain": 151.37593984962405,
+      "rated_output_increment_V": 0.9990812030075187,
+      "rope_slope_V_per_N_at_90deg": 0.002825828374410521,
+      "ideal_rope_step_N_per_12bit_count": 0.2851072166291998,
+      "rope_limit_N_at_1p5_range_margin": 235.70226039551582
+    }
+  ],
+  "speed_examples": [
+    {
+      "reference_rope_speed_mps": 2,
+      "direct_drum_rpm": 190.9859317102744,
+      "encoder_edges_per_s_1024ppr_x4": 13037.972938088067
+    },
+    {
+      "reference_rope_speed_mps": 20,
+      "direct_drum_rpm": 1909.8593171027442,
+      "encoder_edges_per_s_1024ppr_x4": 130379.72938088066
+    }
+  ],
+  "optional_buffer_example": {
+    "spring_N_per_m": 800,
+    "damper_Ns_per_m": 20,
+    "equivalent_rope_stiffness_N_per_m": 200,
+    "equivalent_rope_damping_Ns_per_m": 5,
+    "preload_rope_N": 2,
+    "carriage_stroke_m": 0.06,
+    "extra_rope_stroke_m": 0.12,
+    "carriage_travel_at_20N_m": 0.045,
+    "added_spring_energy_at_20N_J": 0.99
+  },
+  "saved_simulation_evidence": {
+    "nominal_fixed_PI_peak_N": 47.9915102480822,
+    "nominal_smooth_PI_peak_N": 41.866551569842,
+    "peak_reduction_percent": 12.76258789643937,
+    "variation_scenarios": [
+      "恒定横向扰动力",
+      "电流受限",
+      "质量与柔性参数变化",
+      "镜像偏心"
+    ],
+    "peaks_by_scenario": {
+      "恒定横向扰动力": {
+        "min_N": 41.7229531571986,
+        "max_N": 48.0132372162308
+      },
+      "电流受限": {
+        "min_N": 41.7332636956571,
+        "max_N": 44.6952891421518
+      },
+      "质量与柔性参数变化": {
+        "min_N": 65.7830311098884,
+        "max_N": 67.8058416248689
+      },
+      "镜像偏心": {
+        "min_N": 41.7332636956576,
+        "max_N": 47.9915102480865
+      }
+    },
+    "offline_SLX_top_subsystems": [
+      "Step01_UAV_Planar_Dynamics",
+      "Step02_Cable_Geometry",
+      "Step03_Sensors",
+      "Step04_Advanced_Controller",
+      "Step10_Safety_Limiter",
+      "Step11_Left_Brake_Actuator",
+      "Step12_Right_Brake_Actuator",
+      "Step13_Left_Cable_Drum",
+      "Step14_Right_Cable_Drum",
+      "Step15_Force_Resolution",
+      "Step16_Data_Logging"
+    ],
+    "model_sha256": "e4f6ba75a11e6894c32f3bbba3bffafe8ee43d53abdcd28ed7a89f2e1ab964bb"
+  },
+  "algebraic_checks": {
+    "geometric_work_balance": "passed",
+    "motion_ratio_power_identity": "passed"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "P": {
+    "gravity_mps2": 9.80665,
+    "initialCGX_m": 0.5991777208527442,
+    "initialLateralPosition_m": 0.5,
+    "initialLateralSpeed_mps": 0,
+    "initialSpeed_mps": 20,
+    "initialYawRate_radps": 0,
+    "initialYaw_rad": 0.05235987755982989,
+    "lateralDamping_Nspm": 0.8,
+    "longitudinalViscous_Nspm": 0.02,
+    "mass_kg": 20,
+    "rollingResistanceCoeff": 0.012,
+    "stopSpeedThreshold_mps": 0.05,
+    "yawDamping_NmspRad": 0.25,
+    "yawInertia_kgm2": 1.8
+  },
+  "C": {}
+}

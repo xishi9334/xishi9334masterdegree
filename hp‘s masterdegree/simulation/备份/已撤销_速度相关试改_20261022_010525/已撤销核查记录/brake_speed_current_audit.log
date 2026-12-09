@@ -1,0 +1,21 @@
+            found: 0
+     settingsPath: ''
+          enabled: 0
+         dataRoot: ''
+         gatePass: 1
+      kgIndexPath: ''
+    librariesPath: ''
+       policyPath: ''
+             tier: ''
+
+BRAKE_AUDIT stage=3 table=7x6 fixed_current_speed_variation=0 Nm
+    0.7500    0.7500    0.7500    0.7500    0.7500    0.7500
+    1.5000    1.5000    1.5000    1.5000    1.5000    1.5000
+    2.2500    2.2500    2.2500    2.2500    2.2500    2.2500
+
+BRAKE_AUDIT stage=5 table=7x6 fixed_current_speed_variation=0 Nm
+    0.7500    0.7500    0.7500    0.7500    0.7500    0.7500
+    1.5000    1.5000    1.5000    1.5000    1.5000    1.5000
+    2.2500    2.2500    2.2500    2.2500    2.2500    2.2500
+
+BRAKE_SPEED_CURRENT_AUDIT_COMPLETE

@@ -1,0 +1,212 @@
+[
+  {
+    "method": "0",
+    "metric": "StopTime_s",
+    "absolute_difference": 0.0,
+    "tolerance": 9.900999999999999e-06,
+    "passed": true
+  },
+  {
+    "method": "0",
+    "metric": "StopDistance_m",
+    "absolute_difference": 0.0,
+    "tolerance": 0.000100389416179177,
+    "passed": true
+  },
+  {
+    "method": "0",
+    "metric": "PeakTension_N",
+    "absolute_difference": 0.0,
+    "tolerance": 4.79915102480822e-05,
+    "passed": true
+  },
+  {
+    "method": "0",
+    "metric": "StopLateral_m",
+    "absolute_difference": 0.0,
+    "tolerance": 1e-07,
+    "passed": true
+  },
+  {
+    "method": "0",
+    "metric": "MaxAbsYaw_deg",
+    "absolute_difference": 0.0,
+    "tolerance": 6.37338861815818e-06,
+    "passed": true
+  },
+  {
+    "method": "1",
+    "metric": "StopTime_s",
+    "absolute_difference": 0.0,
+    "tolerance": 9.913999999999999e-06,
+    "passed": true
+  },
+  {
+    "method": "1",
+    "metric": "StopDistance_m",
+    "absolute_difference": 0.0,
+    "tolerance": 0.000100315523009752,
+    "passed": true
+  },
+  {
+    "method": "1",
+    "metric": "PeakTension_N",
+    "absolute_difference": 0.0,
+    "tolerance": 4.1866551569842e-05,
+    "passed": true
+  },
+  {
+    "method": "1",
+    "metric": "StopLateral_m",
+    "absolute_difference": 0.0,
+    "tolerance": 1e-07,
+    "passed": true
+  },
+  {
+    "method": "1",
+    "metric": "MaxAbsYaw_deg",
+    "absolute_difference": 0.0,
+    "tolerance": 6.37716398469177e-06,
+    "passed": true
+  },
+  {
+    "method": "2",
+    "metric": "StopTime_s",
+    "absolute_difference": 0.0,
+    "tolerance": 9.903e-06,
+    "passed": true
+  },
+  {
+    "method": "2",
+    "metric": "StopDistance_m",
+    "absolute_difference": 0.0,
+    "tolerance": 0.000100377374276664,
+    "passed": true
+  },
+  {
+    "method": "2",
+    "metric": "PeakTension_N",
+    "absolute_difference": 0.0,
+    "tolerance": 4.20150805812788e-05,
+    "passed": true
+  },
+  {
+    "method": "2",
+    "metric": "StopLateral_m",
+    "absolute_difference": 0.0,
+    "tolerance": 1e-07,
+    "passed": true
+  },
+  {
+    "method": "2",
+    "metric": "MaxAbsYaw_deg",
+    "absolute_difference": 0.0,
+    "tolerance": 6.34197886745713e-06,
+    "passed": true
+  },
+  {
+    "method": "3",
+    "metric": "StopTime_s",
+    "absolute_difference": 0.0,
+    "tolerance": 9.900999999999999e-06,
+    "passed": true
+  },
+  {
+    "method": "3",
+    "metric": "StopDistance_m",
+    "absolute_difference": 0.0,
+    "tolerance": 0.0001003826533576,
+    "passed": true
+  },
+  {
+    "method": "3",
+    "metric": "PeakTension_N",
+    "absolute_difference": 0.0,
+    "tolerance": 4.20150805812788e-05,
+    "passed": true
+  },
+  {
+    "method": "3",
+    "metric": "StopLateral_m",
+    "absolute_difference": 0.0,
+    "tolerance": 1e-07,
+    "passed": true
+  },
+  {
+    "method": "3",
+    "metric": "MaxAbsYaw_deg",
+    "absolute_difference": 0.0,
+    "tolerance": 8.330143089291458e-06,
+    "passed": true
+  },
+  {
+    "method": "4",
+    "metric": "StopTime_s",
+    "absolute_difference": 0.0,
+    "tolerance": 9.898999999999998e-06,
+    "passed": true
+  },
+  {
+    "method": "4",
+    "metric": "StopDistance_m",
+    "absolute_difference": 0.0,
+    "tolerance": 0.000100386390187875,
+    "passed": true
+  },
+  {
+    "method": "4",
+    "metric": "PeakTension_N",
+    "absolute_difference": 0.0,
+    "tolerance": 4.20150805812788e-05,
+    "passed": true
+  },
+  {
+    "method": "4",
+    "metric": "StopLateral_m",
+    "absolute_difference": 0.0,
+    "tolerance": 1e-07,
+    "passed": true
+  },
+  {
+    "method": "4",
+    "metric": "MaxAbsYaw_deg",
+    "absolute_difference": 0.0,
+    "tolerance": 1.01944966882589e-05,
+    "passed": true
+  },
+  {
+    "method": "5",
+    "metric": "StopTime_s",
+    "absolute_difference": 0.0,
+    "tolerance": 1.0888e-05,
+    "passed": true
+  },
+  {
+    "method": "5",
+    "metric": "StopDistance_m",
+    "absolute_difference": 0.0,
+    "tolerance": 0.00010065051158848399,
+    "passed": true
+  },
+  {
+    "method": "5",
+    "metric": "PeakTension_N",
+    "absolute_difference": 0.0,
+    "tolerance": 4.17332636956571e-05,
+    "passed": true
+  },
+  {
+    "method": "5",
+    "metric": "StopLateral_m",
+    "absolute_difference": 0.0,
+    "tolerance": 1e-07,
+    "passed": true
+  },
+  {
+    "method": "5",
+    "metric": "MaxAbsYaw_deg",
+    "absolute_difference": 0.0,
+    "tolerance": 5.54835213711796e-06,
+    "passed": true
+  }
+]

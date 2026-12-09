@@ -1,0 +1,164 @@
+[
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\arresting_model_init.m",
+    "id": "FVAL",
+    "line": 20,
+    "message": "通常不需要使用 'feval' 来调用函数。请直接调用函数。"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\arresting_model_init.m",
+    "id": "NOCOMMA",
+    "line": 35,
+    "message": "不必要的额外逗号。"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\arresting_model_init.m",
+    "id": "FVAL",
+    "line": 20,
+    "message": "通常不需要使用 'feval' 来调用函数。请直接调用函数。"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\arresting_model_init.m",
+    "id": "NOCOMMA",
+    "line": 35,
+    "message": "不必要的额外逗号。"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arresting_model_init.m",
+    "id": "FVAL",
+    "line": 20,
+    "message": "通常不需要使用 'feval' 来调用函数。请直接调用函数。"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arresting_model_init.m",
+    "id": "NOCOMMA",
+    "line": 35,
+    "message": "不必要的额外逗号。"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\arresting_model_init.m",
+    "id": "FVAL",
+    "line": 20,
+    "message": "通常不需要使用 'feval' 来调用函数。请直接调用函数。"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\arresting_model_init.m",
+    "id": "NOCOMMA",
+    "line": 35,
+    "message": "不必要的额外逗号。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arresting_model_init.m",
+    "id": "FVAL",
+    "line": 20,
+    "message": "通常不需要使用 'feval' 来调用函数。请直接调用函数。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arresting_model_init.m",
+    "id": "NOCOMMA",
+    "line": 35,
+    "message": "不必要的额外逗号。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "id": "AGROW",
+    "line": 25,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "id": "AGROW",
+    "line": 40,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "id": "AGROW",
+    "line": 42,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "id": "AGROW",
+    "line": 49,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "id": "AGROW",
+    "line": 84,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "id": "AGROW",
+    "line": 85,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "id": "MSNU",
+    "line": 104,
+    "message": "此处之前隐藏了一条代码分析器消息，但该消息不再产生。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\organize_advanced_wiring.m",
+    "id": "NASGU",
+    "line": 37,
+    "message": "赋给变量的值可能未使用。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\organize_advanced_wiring.m",
+    "id": "ALIGN",
+    "line": 38,
+    "message": "此关键字可能未与其在第 44 行上的匹配 END 对齐。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\organize_advanced_wiring.m",
+    "id": "AGROW",
+    "line": 41,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\organize_advanced_wiring.m",
+    "id": "AGROW",
+    "line": 43,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\organize_advanced_wiring.m",
+    "id": "AGROW",
+    "line": 46,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\organize_advanced_wiring.m",
+    "id": "AGROW",
+    "line": 47,
+    "message": "变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\plot_advanced_results.m",
+    "id": "ALIGN",
+    "line": 21,
+    "message": "此关键字可能未与其在第 24 行上的匹配 END 对齐。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\run_mpc_additional_checks.m",
+    "id": "ALIGN",
+    "line": 8,
+    "message": "此关键字可能未与其在第 10 行上的匹配 END 对齐。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\validate_advanced_controls.m",
+    "id": "AND2",
+    "line": 12,
+    "message": "当两个参数均为数值标量时，考虑用 && 替换 & 以提高性能。"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\write_advanced_report.m",
+    "id": "MSNU",
+    "line": 89,
+    "message": "此处之前隐藏了一条代码分析器消息，但该消息不再产生。"
+  }
+]

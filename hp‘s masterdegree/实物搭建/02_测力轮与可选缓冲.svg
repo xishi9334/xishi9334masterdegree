@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1263a5"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei","Segoe UI",sans-serif;fill:#163047;font-size:17px}.title{font-size:27px;font-weight:700}.small{font-size:15px}.label{font-size:19px;font-weight:600}</style>
+<rect width="1440" height="940" fill="#f5f8fc"/>
+<text x="36" y="46" class="title">滑轮测力的推荐结构与可选缓冲</text>
+<text x="36" y="78" class="small">推荐：原入口导向后固定90°测力轮；可选缓冲仅在记录证明需要时增加。</text>
+<rect x="35" y="110" width="670" height="730" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="49" y="140" class="">A / 固定90°测力轮（推荐加装）</text>
+<circle cx="335" cy="335" r="60" fill="white" stroke="#1263a5" stroke-width="3"/>
+<path d="M90 275 H335 A60 60 0 0 1 395 335 V580" fill="none" stroke="#5b6672" stroke-width="5"/>
+<text x="85" y="235" class="small">从原入口导向轮来索</text>
+<text x="420" y="535" class="small">去原卷筒</text>
+<polyline points="335,335 215,455" fill="none" stroke="#1263a5" stroke-width="2.5"/>
+<rect x="95" y="460" width="220" height="70" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="109" y="490" class="">合力方向安装传感器</text>
+<text x="109" y="515" class="">经关节连接固定机架</text>
+<polyline points="205,530 145,590" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<polyline points="85,590 235,590" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<text x="70" y="640" class="">90°：F_sensor = √2 × T_local</text>
+<text x="70" y="665" class="">180°：F_sensor = 2 × T_local</text>
+<text x="70" y="690" class="">轮架不得被其他刚性支承旁路承力</text>
+<text x="70" y="715" class="">过载挡块留正常间隙；接触后测量失效</text>
+<text x="70" y="740" class="">固定转向轮不改变现有n=1倍率</text>
+<rect x="735" y="110" width="670" height="730" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="749" y="140" class="">B / 动滑轮弹簧阻尼缓冲（备选）</text>
+<circle cx="1065" cy="395" r="55" fill="white" stroke="#1263a5" stroke-width="3"/>
+<path d="M1010 215 V395 A55 55 0 0 0 1120 395 V215" fill="none" stroke="#5b6672" stroke-width="5"/>
+<text x="855" y="195" class="small">固定端</text>
+<text x="1135" y="195" class="small">原索路/卷筒端</text>
+<polyline points="975,215 1045,215" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<polyline points="1065,395 1065,500" fill="none" stroke="#1263a5" stroke-width="2.5"/>
+<rect x="890" y="505" width="350" height="85" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="904" y="535" class="">轮架 → 弹簧与阻尼 → 机架</text>
+<text x="904" y="560" class="">滑动导向、行程限位、位移测量</text>
+<text x="775" y="640" class="">两股索承载：F_s=2T；e=2z</text>
+<text x="775" y="665" class="">k_eq=k_s/4；c_eq=c_s/4</text>
+<text x="775" y="690" class="">示例：k_s=800 N/m，c_s=20 N·s/m</text>
+<text x="775" y="715" class="">z有效60 mm → e有效120 mm</text>
+<text x="775" y="740" class="">弹簧只暂存能量，阻尼/制动器才耗能</text>
+<text x="38" y="884" class="small">A测力模块的节径与槽形匹配原索；500 N为轮架合力额定值，不是索张力额定值。</text>
+<text x="38" y="912" class="small">B示意的2股索局部缓冲，不等于为整机新设省力倍率；与原模型连接时须重新推导等效参数。</text>
+</svg>

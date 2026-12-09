@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1263a5"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei","Segoe UI",sans-serif;fill:#163047;font-size:17px}.title{font-size:27px;font-weight:700}.small{font-size:15px}.label{font-size:19px;font-weight:600}</style>
+<rect width="1440" height="920" fill="#f5f8fc"/>
+<text x="36" y="46" class="title">现有拦阻装置：新增测点与控制结构</text>
+<text x="36" y="78" class="small">已确认：20 kg / 20 m/s / 30～40 m；卷筒约Ø200 mm，n=g=1；灰色为现有机构，蓝色为新增件</text>
+<rect x="550" y="120" width="320" height="85" rx="9" fill="#edf0f3" stroke="#5b6672" stroke-width="2"/>
+<text x="564" y="150" class="">原小车 / 尾部承力点</text>
+<text x="564" y="175" class="">左右支路须能独立承力</text>
+<rect x="55" y="280" width="290" height="80" rx="9" fill="#edf0f3" stroke="#5b6672" stroke-width="2"/>
+<text x="69" y="310" class="">原左导向轮 / 索路</text>
+<text x="69" y="335" class="">固定绳段内设置测力点</text>
+<rect x="1095" y="280" width="290" height="80" rx="9" fill="#edf0f3" stroke="#5b6672" stroke-width="2"/>
+<text x="1109" y="310" class="">原右导向轮 / 索路</text>
+<text x="1109" y="335" class="">现有固定轮不增加倍率</text>
+<polyline points="590,205 200,280" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<polyline points="830,205 1240,280" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<rect x="55" y="400" width="290" height="85" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="69" y="430" class="">左固定包角测力轮</text>
+<text x="69" y="455" class="">合力传感器：500 N级候选</text>
+<rect x="1095" y="400" width="290" height="85" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="1109" y="430" class="">右固定包角测力轮</text>
+<text x="1109" y="455" class="">按实测峰值冻结量程</text>
+<polyline points="200,360 200,400" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<polyline points="1240,360 1240,400" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<rect x="55" y="530" width="290" height="90" rx="9" fill="#edf0f3" stroke="#5b6672" stroke-width="2"/>
+<text x="69" y="560" class="">原卷筒 → 原制动器L</text>
+<text x="69" y="585" class="">独立轴承支承；加编码器</text>
+<rect x="1095" y="530" width="290" height="90" rx="9" fill="#edf0f3" stroke="#5b6672" stroke-width="2"/>
+<text x="1109" y="560" class="">原卷筒 → 原制动器R</text>
+<text x="1109" y="585" class="">实际电流、温度监测</text>
+<polyline points="200,485 200,530" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<polyline points="1240,485 1240,530" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<rect x="525" y="400" width="390" height="115" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="539" y="430" class="">STM32G474固定端控制器</text>
+<text x="539" y="455" class="">同步ADC → 左右张力PI → 限幅</text>
+<text x="539" y="480" class="">5 ms周期；日志与故障状态</text>
+<polyline points="345,442 525,442" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="1095,442 915,442" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="395" y="575" width="270" height="90" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="409" y="605" class="">左独立隔离DAC板</text>
+<text x="409" y="630" class="">0～5 V → 原恒流控制器</text>
+<rect x="775" y="575" width="270" height="90" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="789" y="605" class="">右独立隔离DAC板</text>
+<text x="789" y="630" class="">0～5 V → 原恒流控制器</text>
+<polyline points="625,515 530,575" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="815,515 910,575" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="395,620 345,620" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="1045,620 1095,620" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="525" y="260" width="390" height="85" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="539" y="290" class="">后续：视觉位置 / 车载IMU</text>
+<text x="539" y="315" class="">先离线评价，时延验证后启用纠偏</text>
+<polyline points="720,345 720,400" fill="none" stroke="#1263a5" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="55" y="720" width="620" height="120" rx="9" fill="#edf0f3" stroke="#5b6672" stroke-width="2"/>
+<text x="69" y="750" class="">原控制方式保留：先记录恒励磁拦阻基线</text>
+<text x="69" y="775" class="">新旧模拟输出停稳后切换，不并联</text>
+<text x="69" y="800" class="">首轮不更换制动器、机架和整套滑轮组</text>
+<rect x="765" y="720" width="620" height="120" rx="9" fill="#e7f2fc" stroke="#1263a5" stroke-width="2"/>
+<text x="779" y="750" class="">独立故障监督与原被动捕获 / 末端缓冲</text>
+<text x="779" y="775" class="">失励磁不一定安全；先确认原装置失电行为</text>
+<text x="779" y="800" class="">全行程视觉需分区覆盖，不能默认单相机足够</text>
+<text x="38" y="888" class="small">示意图用于接口讨论；实际孔位、索路、传感器量程与故障动作需按原装置冻结。</text>
+</svg>

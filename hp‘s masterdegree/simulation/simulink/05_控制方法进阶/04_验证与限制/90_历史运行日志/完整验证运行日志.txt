@@ -1,0 +1,45 @@
+ALGORITHM_CHECKS_OK 19/19
+RUN_METHOD 0 固定前馈PI
+DONE 0 stop=9.9010 distance=100.389 peak=47.992 y=-0.0068 failures=0
+RUN_METHOD 1 平滑参考PI
+DONE 1 stop=9.9140 distance=100.316 peak=41.867 y=-0.0118 failures=0
+RUN_METHOD 2 增益调度PI
+DONE 2 stop=9.9030 distance=100.377 peak=42.015 y=-0.0109 failures=0
+RUN_METHOD 3 调度LQR纠偏
+DONE 3 stop=9.9010 distance=100.383 peak=42.015 y=-0.0027 failures=0
+RUN_METHOD 4 调度LQI纠偏
+DONE 4 stop=9.8990 distance=100.386 peak=42.015 y=-0.0171 failures=0
+RUN_METHOD 5 约束MPC
+DONE 5 stop=10.8880 distance=100.651 peak=41.733 y=0.0227 failures=0
+       Label        Stopped    StopDistance_m    PeakTension_N    StopLateral_m    MpcFailures
+    ____________    _______    ______________    _____________    _____________    ___________
+
+    "固定前馈PI"      true          100.39           47.992         -0.0068232           0     
+    "平滑参考PI"      true          100.32           41.867          -0.011842           0     
+    "增益调度PI"      true          100.38           42.015          -0.010946           0     
+    "调度LQR纠偏"     true          100.38           42.015         -0.0027385           0     
+    "调度LQI纠偏"     true          100.39           42.015          -0.017115           0     
+    "约束MPC"        true          100.65           41.733           0.022698           0     
+
+ALGORITHM_CHECKS_OK 19/19
+VALIDATION 镜像偏心 method=0
+VALIDATION 镜像偏心 method=1
+VALIDATION 镜像偏心 method=2
+VALIDATION 镜像偏心 method=3
+VALIDATION 镜像偏心 method=4
+VALIDATION 镜像偏心 method=5
+VALIDATION 质量与柔性参数变化 method=0
+VALIDATION 质量与柔性参数变化 method=1
+VALIDATION 质量与柔性参数变化 method=2
+VALIDATION 质量与柔性参数变化 method=3
+VALIDATION 质量与柔性参数变化 method=4
+VALIDATION 质量与柔性参数变化 method=5
+VALIDATION 恒定横向扰动力 method=0
+VALIDATION 恒定横向扰动力 method=1
+VALIDATION 恒定横向扰动力 method=2
+VALIDATION 恒定横向扰动力 method=3
+VALIDATION 恒定横向扰动力 method=4
+VALIDATION 恒定横向扰动力 method=5
+VALIDATION 电流受限 method=0
+VALIDATION 电流受限 method=5
+ADVANCED_VALIDATION_OK: 19 algorithm checks, 20 changed scenarios, 6 step-refined runs

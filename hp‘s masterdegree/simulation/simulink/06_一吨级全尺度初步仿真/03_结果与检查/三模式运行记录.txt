@@ -1,0 +1,9 @@
+MODE_OK 0 stop=9.440000 distance=93.090765 peak=3060.572980 fault=1
+MODE_OK 1 stop=9.897000 distance=100.401069 peak=2395.689415 fault=0
+MODE_OK 2 stop=9.897000 distance=100.401237 peak=2395.724276 fault=0
+RUN_COMPLETE
+[警告: 无法关闭模型 'FullScale_Arresting_1t'，因为它已更改。要保存更改，请使用 close_system('FullScale_Arresting_1t',1)。要放弃更改，请使用
+close_system('FullScale_Arresting_1t',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 

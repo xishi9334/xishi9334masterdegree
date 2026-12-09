@@ -1,0 +1,75 @@
+DIRECTORY_CODE_PASS 63 files
+
+当前学习阶段：01_恒流动力学入门
+参数入口：const_current_arrest_params.m
+说明：D:\ai\coedx\masterdegree\organized_learning_20261021\01_恒流动力学入门\01_原理与操作说明\00_本阶段学习步骤.md
+已重新载入本阶段参数P。修改参数文件后，请再次运行本阶段START入口。
+各模型使用独立参数工作区；修改参数文件后请再次运行本阶段START入口刷新。
+DIRECTORY_ENTRY_PASS 1
+
+当前学习阶段：02_论文PI与PID对比
+参数入口：em_arresting_params.m
+说明：D:\ai\coedx\masterdegree\organized_learning_20261021\02_论文PI与PID对比\01_原理与操作说明\00_本阶段学习步骤.md
+已重新载入本阶段参数P。修改参数文件后，请再次运行本阶段START入口。
+各模型使用独立参数工作区；修改参数文件后请再次运行本阶段START入口刷新。
+DIRECTORY_ENTRY_PASS 2
+
+当前学习阶段：03_双侧张力与纠偏
+参数入口：detailed_arresting_params.m
+说明：D:\ai\coedx\masterdegree\organized_learning_20261021\03_双侧张力与纠偏\01_原理与操作说明\00_本阶段学习步骤.md
+已重新载入本阶段参数P。修改参数文件后，请再次运行本阶段START入口。
+各模型使用独立参数工作区；修改参数文件后请再次运行本阶段START入口刷新。
+DIRECTORY_ENTRY_PASS 3
+
+当前学习阶段：04_20kg_PI与PID对比
+参数入口：em_arresting_20kg_params.m
+说明：D:\ai\coedx\masterdegree\organized_learning_20261021\04_20kg_PI与PID对比\01_原理与操作说明\00_本阶段学习步骤.md
+已重新载入本阶段参数P。修改参数文件后，请再次运行本阶段START入口。
+各模型使用独立参数工作区；修改参数文件后请再次运行本阶段START入口刷新。
+DIRECTORY_ENTRY_PASS 4
+Control method 2: 增益调度PI
+DIRECTORY_ENTRY_PASS 5
+DIRECTORY_SIM_PASS ConstCurrent_Arrest_20kg
+DIRECTORY_SIM_PASS EM_Arresting_Prelim
+DIRECTORY_SIM_PASS EM_Arresting_PID
+DIRECTORY_SIM_PASS Detailed_Dual_Brake_Arresting
+DIRECTORY_SIM_PASS EM_Arresting_PI_20kg
+DIRECTORY_SIM_PASS EM_Arresting_PID_20kg
+DIRECTORY_SIM_PASS Arresting_Advanced_Control
+DIRECTORY_CACHE_PASS
+DIRECTORY_ALL_PASS
+[警告: 无法关闭模型 'ConstCurrent_Arrest_20kg'，因为它已更改。要保存更改，请使用 close_system('ConstCurrent_Arrest_20kg',1)。要放弃更改，请使用
+close_system('ConstCurrent_Arrest_20kg',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 
+[警告: 无法关闭模型 'EM_Arresting_Prelim'，因为它已更改。要保存更改，请使用 close_system('EM_Arresting_Prelim',1)。要放弃更改，请使用
+close_system('EM_Arresting_Prelim',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 
+[警告: 无法关闭模型 'EM_Arresting_PID'，因为它已更改。要保存更改，请使用 close_system('EM_Arresting_PID',1)。要放弃更改，请使用
+close_system('EM_Arresting_PID',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 
+[警告: 无法关闭模型 'Detailed_Dual_Brake_Arresting'，因为它已更改。要保存更改，请使用 close_system('Detailed_Dual_Brake_Arresting',1)。要放弃更改，请使
+用 close_system('Detailed_Dual_Brake_Arresting',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 
+[警告: 无法关闭模型 'EM_Arresting_PI_20kg'，因为它已更改。要保存更改，请使用 close_system('EM_Arresting_PI_20kg',1)。要放弃更改，请使用
+close_system('EM_Arresting_PI_20kg',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 
+[警告: 无法关闭模型 'EM_Arresting_PID_20kg'，因为它已更改。要保存更改，请使用 close_system('EM_Arresting_PID_20kg',1)。要放弃更改，请使用
+close_system('EM_Arresting_PID_20kg',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 
+[警告: 无法关闭模型 'Arresting_Advanced_Control'，因为它已更改。要保存更改，请使用 close_system('Arresting_Advanced_Control',1)。要放弃更改，请使用
+close_system('Arresting_Advanced_Control',0)。] 
+[警告: 关闭前是否保存模型工作区的内容?
+
+模型工作区的数据源是文件 ""。] 

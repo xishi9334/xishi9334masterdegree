@@ -1,0 +1,48 @@
+{
+  "本地Markdown链接": "全部目标存在",
+  "模型文件数": 8,
+  "模型校验值": {
+    "01_恒流动力学入门\\02_模型与参数\\ConstCurrent_Arrest_20kg.slx": "66bd7134fb11265062d86a348951bf1642552097ffc66df319efcc93793db3cd",
+    "02_论文PI与PID对比\\02_模型与参数\\EM_Arresting_PID.slx": "de042cf189b9ee53c528d3d763a9d8835c85ecd448a822439eb2058084b18464",
+    "02_论文PI与PID对比\\02_模型与参数\\EM_Arresting_Prelim.slx": "752c27cfb38d7f0407f7e76b1b1baddde5520bb5eead0cfa63293ef7cf4bc7b9",
+    "03_双侧张力与纠偏\\02_模型与参数\\Detailed_Dual_Brake_Arresting.slx": "f87d3d4bf526f61bc60047943f61322b57a466aa5d01390b61735942363a8f13",
+    "04_20kg_PI与PID对比\\02_模型与参数\\EM_Arresting_PID_20kg.slx": "b8bc2777ebe72b2e5025380e0ee3e984ae139e27fba693bedfb263a23a5f7e5f",
+    "04_20kg_PI与PID对比\\02_模型与参数\\EM_Arresting_PI_20kg.slx": "41f1b7485d22b69a26287ca02dda6c4eba08c9ef840abd11202e40082d6925c5",
+    "05_控制方法进阶\\02_模型与程序\\Arresting_Advanced_Control.slx": "619cd77511a074e52118061f08036e4c27c00eee51162fa1f9699dfa554ae8d4",
+    "05_控制方法进阶\\02_模型与程序\\构建来源\\Detailed_Dual_Brake_Arresting.slx": "d82c4301d8679431795e0fc85feb29113b9a524a0d703379ed0250a7db711e77"
+  },
+  "模型修改": "本次模型文件校验值均保持原值",
+  "代码变更": [
+    {
+      "file": "01_恒流动力学入门\\02_模型与参数\\run_const_current_arrest_20kg.m",
+      "scope": "仅教学注释；有效代码一致"
+    },
+    {
+      "file": "03_双侧张力与纠偏\\02_模型与参数\\detailed_arresting_params.m",
+      "scope": "仅教学注释；有效代码一致"
+    },
+    {
+      "file": "03_双侧张力与纠偏\\02_模型与参数\\run_detailed_arresting_comparison.m",
+      "scope": "仅教学注释；有效代码一致"
+    },
+    {
+      "file": "05_控制方法进阶\\02_模型与程序\\detailed_arresting_params.m",
+      "scope": "仅教学注释；有效代码一致"
+    },
+    {
+      "file": "05_控制方法进阶\\02_模型与程序\\write_advanced_report.m",
+      "scope": "仅报告生成说明"
+    }
+  ],
+  "静态建议计数": {
+    "FVAL": 5,
+    "NOCOMMA": 5,
+    "AGROW": 10,
+    "MSNU": 2,
+    "NASGU": 1,
+    "ALIGN": 3,
+    "AND2": 1
+  },
+  "独立公式验算数": 28,
+  "完整仿真数": 43
+}

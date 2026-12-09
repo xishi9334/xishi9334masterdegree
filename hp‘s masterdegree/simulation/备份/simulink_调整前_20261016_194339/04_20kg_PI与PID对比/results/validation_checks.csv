@@ -1,0 +1,10 @@
+Check,Passed
+Mass20kg,1
+InitialSpeed20mps,1
+BothActuallyStopped,1
+StopTime9to11s,1
+StopDistance90to110m,1
+PassiveTorqueBounds,1
+NonnegativeTension,1
+NoSpeedIncrease,1
+SimulatedFull12s,1

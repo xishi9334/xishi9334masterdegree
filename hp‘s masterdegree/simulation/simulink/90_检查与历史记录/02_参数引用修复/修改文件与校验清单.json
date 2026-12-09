@@ -1,0 +1,132 @@
+[
+  {
+    "file": "start_arresting_demo.m",
+    "original_sha256": "201a0583ed2967bef8ad20e399c054115fb84aba8c804b06f1f1a169a55e5086",
+    "candidate_sha256": "88dac66f962995fe3d2cae0525e62f297be86d03b2be7a36d338402a66f5ab73"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\arresting_model_init.m",
+    "original_sha256": null,
+    "candidate_sha256": "2071733356f881513c2b87cf3d0ae5f4f3c92aedc042614124e206fbe1ca4f90"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\build_const_current_arrest_20kg.m",
+    "original_sha256": "f9de8e20622d02dbc30728552000b5ddc2067626b4682776430d86702ec00736",
+    "candidate_sha256": "9a86663816937cc683c8ab393c90672b23afc458e548edc2f54949a85e7b2b0e"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\ConstCurrent_Arrest_20kg.slx",
+    "original_sha256": "7c0a9a2a5bc4bc4f964809684e72b10ea2cd5e6f80c92bf5b9fa094091e26854",
+    "candidate_sha256": "b1e896cd75b16c3a3b4757c6246db62e8b1a8d4750454e5cd7a9cb017ca68392"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\run_const_current_arrest_20kg.m",
+    "original_sha256": "4ca5483b5e8c0e87c32d78eb85278ac30418075976ce9697d49e2092ddb0c9ba",
+    "candidate_sha256": "a2aa17a2f6131947ec5f070340e8dc285f66762ddc7a9cb006702a2b13d20312"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\arresting_model_init.m",
+    "original_sha256": null,
+    "candidate_sha256": "2071733356f881513c2b87cf3d0ae5f4f3c92aedc042614124e206fbe1ca4f90"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\EM_Arresting_PID.slx",
+    "original_sha256": "07410ad8a51c7a4174d392b4e11f0440926ece33a344d963d71c5922e49d0465",
+    "candidate_sha256": "de042cf189b9ee53c528d3d763a9d8835c85ecd448a822439eb2058084b18464"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\EM_Arresting_Prelim.slx",
+    "original_sha256": "d93e6a683313d181f6aab90855d1fbcaf73e42bc5139fb9ee71134766602a45b",
+    "candidate_sha256": "752c27cfb38d7f0407f7e76b1b1baddde5520bb5eead0cfa63293ef7cf4bc7b9"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\run_compare_pi_pid.m",
+    "original_sha256": "390b4abcb57e63a8e4016b3cee8b3e8a046b23e705216d50cf18b3f8a7bf4891",
+    "candidate_sha256": "857ed39b7d75f183a1fd4adf4677540a7525e2bba35720da0d00f21b59829fcb"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\run_em_arresting.m",
+    "original_sha256": "6e41c85a7b8cf0f8b6c8b49414f6d1d1eff720ca6c074cefc3bedd02682eb019",
+    "candidate_sha256": "229820aa0a0ff1e2d58eeaaad2ad1be401c695505c70be51cd9291c9beb269de"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arresting_model_data.m",
+    "original_sha256": null,
+    "candidate_sha256": "71ac8fb0c17b92d91308aac692d35c6dcf621b6731b0fbbc5961d99fad834375"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arresting_model_init.m",
+    "original_sha256": null,
+    "candidate_sha256": "2071733356f881513c2b87cf3d0ae5f4f3c92aedc042614124e206fbe1ca4f90"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\build_detailed_dual_arresting_model.m",
+    "original_sha256": "77693ed1c73b0c76067fd4ccfb7e92c9c32d2029b58d1c0d35f452f1cc82695e",
+    "candidate_sha256": "269857558247d04201a8818a07db3ddaa5bb6db62d57ec1275bda5a45ec97f84"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\Detailed_Dual_Brake_Arresting.slx",
+    "original_sha256": "d82c4301d8679431795e0fc85feb29113b9a524a0d703379ed0250a7db711e77",
+    "candidate_sha256": "f87d3d4bf526f61bc60047943f61322b57a466aa5d01390b61735942363a8f13"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\run_detailed_arresting_comparison.m",
+    "original_sha256": "874d75221f6ecb29a236978481e5c0e343d9b62ca4ffcb5f5e7c129979f9cc2e",
+    "candidate_sha256": "bd171a1db96ed3f69a1b9703cd0d9086efe3568f0432b4468bb87ce57d8a3022"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\arresting_model_init.m",
+    "original_sha256": null,
+    "candidate_sha256": "2071733356f881513c2b87cf3d0ae5f4f3c92aedc042614124e206fbe1ca4f90"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\EM_Arresting_PID_20kg.slx",
+    "original_sha256": "07410ad8a51c7a4174d392b4e11f0440926ece33a344d963d71c5922e49d0465",
+    "candidate_sha256": "b8bc2777ebe72b2e5025380e0ee3e984ae139e27fba693bedfb263a23a5f7e5f"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\EM_Arresting_PI_20kg.slx",
+    "original_sha256": "d93e6a683313d181f6aab90855d1fbcaf73e42bc5139fb9ee71134766602a45b",
+    "candidate_sha256": "41f1b7485d22b69a26287ca02dda6c4eba08c9ef840abd11202e40082d6925c5"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\simulate_pi_pid_20kg.m",
+    "original_sha256": "f28201b9497f2ddcca2e04efc778f8cc6b85baffdf73beedd88766ce908ffdb3",
+    "candidate_sha256": "e07651f4d849575b83759685f50d548a633ac30e992c98e43ac0e7f06ade6733"
+  },
+  {
+    "file": "05_控制方法进阶\\start_advanced_control.m",
+    "original_sha256": "50d03009426983fe02eba08e3c95fadbc74acc43e37c275bd8d6d8381bd92409",
+    "candidate_sha256": "4be405a6419daced9e45ee5f70fc441ffa50b1769739b2139e38c96d4f02dbf4"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_initialize.m",
+    "original_sha256": "c6a7fbb7296ae67b46b67f88c24f8353675724429da69106bd9ccbfc15b61c63",
+    "candidate_sha256": "f9aba2386abcd9e0cf8d1f65a3f5712ddfc4bfd70cf5e669cd0c4d5274fb86c6"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\Arresting_Advanced_Control.slx",
+    "original_sha256": "e4f6ba75a11e6894c32f3bbba3bffafe8ee43d53abdcd28ed7a89f2e1ab964bb",
+    "candidate_sha256": "619cd77511a074e52118061f08036e4c27c00eee51162fa1f9699dfa554ae8d4"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arresting_model_data.m",
+    "original_sha256": null,
+    "candidate_sha256": "71ac8fb0c17b92d91308aac692d35c6dcf621b6731b0fbbc5961d99fad834375"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arresting_model_init.m",
+    "original_sha256": null,
+    "candidate_sha256": "2071733356f881513c2b87cf3d0ae5f4f3c92aedc042614124e206fbe1ca4f90"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "original_sha256": "c20ffcbea9522426f1280a65833ce818b21ce5a7907d622720045ccb2338f6e6",
+    "candidate_sha256": "7264ed81a70f4c697671c35fbc2864d10212f26dd4cf44c0a86ad1611712de9c"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\simulate_advanced_control.m",
+    "original_sha256": "87cb53e7521e92681354b603139c7a1a90c1a3c5d2849a127a7ef3114a54cb28",
+    "candidate_sha256": "a03b2f6023b68f0708d1ad169dfbe39d0a191ac7c9cc6030b8e8d7a8ade1a705"
+  }
+]

@@ -1,0 +1,651 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step10_Safety_Limiter</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="step10_safety_limiter">执行器保护限幅（Step10_Safety_Limiter）：用实测状态限制最终命令</h1>
+<p>对应模型：<code>Arresting_Advanced_Control.slx</code>；层级：<code>Arresting_Advanced_Control/Step10_Safety_Limiter</code>。中文名称、配图和模块连接说明于2026-11-18同步更新，参数值已与当前模型核对。本页原参数快照依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Arresting_Advanced_Control_6.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>先约束输入电流，再检查真实张力、卷筒角速度和温度。不同故障用位掩码组合，保留已发生的其他故障。保护动作限制或改变送往执行器的命令，但无法撤回已经发生的接索峰值。</p>
+<pre><code class="language-text">故障位通常按1=过张力、2=超速、4=过温组合；精确动作以arrest_safety_limiter源码及当前阈值为准。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="_1">本模块与上层其他部件的实际连接</h2>
+<p>下面按父层模型中的实际连线列出接口，端口编号用于和模型核对。</p>
+<table>
+<thead>
+<tr>
+<th>来源部件</th>
+<th align="right">输出口</th>
+<th>接收部件</th>
+<th align="right">输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>执行器保护限幅</td>
+<td align="right">3</td>
+<td>发送保护故障码</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>接收左侧制动器温度</td>
+<td align="right">1</td>
+<td>执行器保护限幅</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>接收左侧卷筒角速度</td>
+<td align="right">1</td>
+<td>执行器保护限幅</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>接收左侧索张力</td>
+<td align="right">1</td>
+<td>执行器保护限幅</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>接收右侧制动器温度</td>
+<td align="right">1</td>
+<td>执行器保护限幅</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>接收右侧卷筒角速度</td>
+<td align="right">1</td>
+<td>执行器保护限幅</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>接收右侧索张力</td>
+<td align="right">1</td>
+<td>执行器保护限幅</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>拆分命令和参考</td>
+<td align="right">1</td>
+<td>执行器保护限幅</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>拆分命令和参考</td>
+<td align="right">2</td>
+<td>执行器保护限幅</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>执行器保护限幅</td>
+<td align="right">1</td>
+<td>左侧制动执行器</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>执行器保护限幅</td>
+<td align="right">2</td>
+<td>右侧制动执行器</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>左侧待保护电流命令（currentLeft_A）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>右侧待保护电流命令（currentRight_A）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">3</td>
+<td>左侧张力（tensionLeft_N）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">4</td>
+<td>右侧张力（tensionRight_N）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">5</td>
+<td>左卷筒角速度（omegaLeft_radps）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">6</td>
+<td>右卷筒角速度（omegaRight_radps）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">7</td>
+<td>左侧温度（tempLeft_degC）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">8</td>
+<td>右侧温度（tempRight_degC）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>左侧保护后电流（safeCurrentLeft_A）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">2</td>
+<td>右侧保护后电流（safeCurrentRight_A）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">3</td>
+<td>保护故障码（faultCode）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.brakeTripTemperature_degC</code></td>
+<td>90</td>
+<td>触发过温保护的温度，单位°C。</td>
+</tr>
+<tr>
+<td><code>P.currentCommandMax_A</code></td>
+<td>0.4</td>
+<td>每侧电流命令下限或上限，单位A；不直接等同于驱动器绝对额定能力。</td>
+</tr>
+<tr>
+<td><code>P.overspeedTrip_radps</code></td>
+<td>1256.6370614359173</td>
+<td>卷筒超速软件保护阈值，单位rad/s。</td>
+</tr>
+<tr>
+<td><code>P.safeFallbackCurrent_A</code></td>
+<td>0.18</td>
+<td>保护触发后允许保留的对称制动电流上限，单位A；实物失效安全策略仍需独立论证。</td>
+</tr>
+<tr>
+<td><code>P.tensionTrip_N</code></td>
+<td>55</td>
+<td>真实索张力触发软件保护的阈值，单位N；无法撤回已经发生的瞬间冲击。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Step10_Safety_Limiter_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-currentleft_asid-172">01. 左侧待保护电流命令（currentLeft_A）（SID 172）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：左侧待保护电流命令（currentLeft_A） [out:1] → 按端口打包输入（Pack） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-currentright_asid-173">02. 右侧待保护电流命令（currentRight_A）（SID 173）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：右侧待保护电流命令（currentRight_A） [out:1] → 按端口打包输入（Pack） [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-tensionleft_nsid-174">03. 左侧张力（tensionLeft_N）（SID 174）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 3；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：左侧张力（tensionLeft_N） [out:1] → 按端口打包输入（Pack） [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-tensionright_nsid-175">04. 右侧张力（tensionRight_N）（SID 175）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 4；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：右侧张力（tensionRight_N） [out:1] → 按端口打包输入（Pack） [in:4]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-omegaleft_radpssid-176">05. 左卷筒角速度（omegaLeft_radps）（SID 176）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 5；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：左卷筒角速度（omegaLeft_radps） [out:1] → 按端口打包输入（Pack） [in:5]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-omegaright_radpssid-177">06. 右卷筒角速度（omegaRight_radps）（SID 177）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 6；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：右卷筒角速度（omegaRight_radps） [out:1] → 按端口打包输入（Pack） [in:6]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-templeft_degcsid-178">07. 左侧温度（tempLeft_degC）（SID 178）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 7；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：左侧温度（tempLeft_degC） [out:1] → 按端口打包输入（Pack） [in:7]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-tempright_degcsid-179">08. 右侧温度（tempRight_degC）（SID 179）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 8；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：右侧温度（tempRight_degC） [out:1] → 按端口打包输入（Pack） [in:8]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-limit_and_fault_logicsid-181">09. 电流限制和故障逻辑（Limit_and_Fault_Logic）（SID 181）</h3>
+<p>类型：调用MATLAB函数（<code>MATLABFcn</code>）。执行 arrest_safety_limiter(u,arresting_model_data('进阶控制对比模型（Arresting_Advanced_Control）'))；方块不是空壳，实际几何/分配/保护逻辑位于对应.m文件，见本页函数展开。</p>
+<p>输入来源：按端口打包输入（Pack） [out:1] → 电流限制和故障逻辑（Limit_and_Fault_Logic） [in:1]</p>
+<p>输出去向：电流限制和故障逻辑（Limit_and_Fault_Logic） [out:1] → 拆分信号（Unpack） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>MATLABFcn</td>
+<td>arrest_safety_limiter(u,arresting_model_data('进阶控制对比模型（Arresting_Advanced_Control）'))</td>
+<td>运行时表达式，输入到来后才计算</td>
+</tr>
+<tr>
+<td>OutputDimensions</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-packsid-180">10. 按端口打包输入（Pack）（SID 180）</h3>
+<p>类型：信号打包（<code>Mux</code>）。按输入端口1、2、3…的顺序组成向量；后续函数u(k)与这个顺序逐项对应。</p>
+<p>输入来源：右侧张力（tensionRight_N） [out:1] → 按端口打包输入（Pack） [in:4]；右侧温度（tempRight_degC） [out:1] → 按端口打包输入（Pack） [in:8]；左侧张力（tensionLeft_N） [out:1] → 按端口打包输入（Pack） [in:3]；左侧温度（tempLeft_degC） [out:1] → 按端口打包输入（Pack） [in:7]；右侧待保护电流命令（currentRight_A） [out:1] → 按端口打包输入（Pack） [in:2]；右卷筒角速度（omegaRight_radps） [out:1] → 按端口打包输入（Pack） [in:6]；左侧待保护电流命令（currentLeft_A） [out:1] → 按端口打包输入（Pack） [in:1]；左卷筒角速度（omegaLeft_radps） [out:1] → 按端口打包输入（Pack） [in:5]</p>
+<p>输出去向：按端口打包输入（Pack） [out:1] → 电流限制和故障逻辑（Limit_and_Fault_Logic） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-unpacksid-182">11. 拆分信号（Unpack）（SID 182）</h3>
+<p>类型：信号拆分（<code>Demux</code>）。按Outputs=3 将向量拆分为端口；顺序错位会把不同单位的信号接错。</p>
+<p>输入来源：电流限制和故障逻辑（Limit_and_Fault_Logic） [out:1] → 拆分信号（Unpack） [in:1]</p>
+<p>输出去向：拆分信号（Unpack） [out:2] → 右侧保护后电流（safeCurrentRight_A） [in:1]；拆分信号（Unpack） [out:1] → 左侧保护后电流（safeCurrentLeft_A） [in:1]；拆分信号（Unpack） [out:3] → 保护故障码（faultCode） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outputs</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-safecurrentleft_asid-183">12. 左侧保护后电流（safeCurrentLeft_A）（SID 183）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：拆分信号（Unpack） [out:1] → 左侧保护后电流（safeCurrentLeft_A） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-safecurrentright_asid-184">13. 右侧保护后电流（safeCurrentRight_A）（SID 184）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 2；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：拆分信号（Unpack） [out:2] → 右侧保护后电流（safeCurrentRight_A） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-faultcodesid-185">14. 保护故障码（faultCode）（SID 185）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 3；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：拆分信号（Unpack） [out:3] → 保护故障码（faultCode） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>右侧张力（tensionRight_N） [out:1]</td>
+<td>按端口打包输入（Pack） [in:4]</td>
+</tr>
+<tr>
+<td>右侧温度（tempRight_degC） [out:1]</td>
+<td>按端口打包输入（Pack） [in:8]</td>
+</tr>
+<tr>
+<td>左侧张力（tensionLeft_N） [out:1]</td>
+<td>按端口打包输入（Pack） [in:3]</td>
+</tr>
+<tr>
+<td>左侧温度（tempLeft_degC） [out:1]</td>
+<td>按端口打包输入（Pack） [in:7]</td>
+</tr>
+<tr>
+<td>右侧待保护电流命令（currentRight_A） [out:1]</td>
+<td>按端口打包输入（Pack） [in:2]</td>
+</tr>
+<tr>
+<td>右卷筒角速度（omegaRight_radps） [out:1]</td>
+<td>按端口打包输入（Pack） [in:6]</td>
+</tr>
+<tr>
+<td>左侧待保护电流命令（currentLeft_A） [out:1]</td>
+<td>按端口打包输入（Pack） [in:1]</td>
+</tr>
+<tr>
+<td>左卷筒角速度（omegaLeft_radps） [out:1]</td>
+<td>按端口打包输入（Pack） [in:5]</td>
+</tr>
+<tr>
+<td>拆分信号（Unpack） [out:2]</td>
+<td>右侧保护后电流（safeCurrentRight_A） [in:1]</td>
+</tr>
+<tr>
+<td>按端口打包输入（Pack） [out:1]</td>
+<td>电流限制和故障逻辑（Limit_and_Fault_Logic） [in:1]</td>
+</tr>
+<tr>
+<td>电流限制和故障逻辑（Limit_and_Fault_Logic） [out:1]</td>
+<td>拆分信号（Unpack） [in:1]</td>
+</tr>
+<tr>
+<td>拆分信号（Unpack） [out:1]</td>
+<td>左侧保护后电流（safeCurrentLeft_A） [in:1]</td>
+</tr>
+<tr>
+<td>拆分信号（Unpack） [out:3]</td>
+<td>保护故障码（faultCode） [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7">7. 函数内部展开</h2>
+<p>下列是当前配套源程序，行尾中文注释说明每步作用。u(k)等位置必须先对照上游Mux的端口顺序；P来自本模型工作区，不能拿别的阶段P来解释。</p>
+<h3 id="arrest_safety_limiterm">arrest_safety_limiter.m</h3>
+<p><a href="../../../02_模型与程序/arrest_safety_limiter.m">在程序目录打开源码</a></p>
+<pre><code class="language-matlab">function y = arrest_safety_limiter(u,P) % 限制电流命令，并在过张力、超速或过温时实施模型内的软件回退。
+%ARREST_SAFETY_LIMITER Software protection layer for MIL simulation.
+% u=[iL iR TL TR omegaL omegaR tempL tempR].
+iL = min(max(u(1),0),P.currentCommandMax_A); % 取最小值或施加上界，具体含义由当前指标或限幅上下文确定；结果保存为左侧电流命令，单位A。
+iR = min(max(u(2),0),P.currentCommandMax_A); % 取最小值或施加上界，具体含义由当前指标或限幅上下文确定；结果保存为右侧电流命令，单位A。
+fault = 0; % 计算或保存软件保护位掩码：1张力、2转速、4温度，可按位组合。
+if max(u(3),u(4)) &gt; P.tensionTrip_N % 判断“max(u(3),u(4)) &gt; P.tensionTrip_N”；只有条件成立才执行随后的这一分支，用于限制电流命令，并在过张力、超速或过温时实施模型内的软件回退。
+    fault = bitor(fault,1); % 将故障位1置位，表示张力超过软件阈值；bitor保留此前已置位的其他故障。
+end % 结束当前条件分支的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+if max(u(5),u(6)) &gt; P.overspeedTrip_radps % 判断“max(u(5),u(6)) &gt; P.overspeedTrip_radps”；只有条件成立才执行随后的这一分支，用于限制电流命令，并在过张力、超速或过温时实施模型内的软件回退。
+    fault = bitor(fault,2); % 将故障位2置位，表示卷筒超速；允许与过张力、过温同时存在。
+end % 结束当前条件分支的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+if max(u(7),u(8)) &gt; P.brakeTripTemperature_degC % 判断“max(u(7),u(8)) &gt; P.brakeTripTemperature_degC”；只有条件成立才执行随后的这一分支，用于限制电流命令，并在过张力、超速或过温时实施模型内的软件回退。
+    fault = bitor(fault,4); % 将故障位4置位，表示制动器过温；不覆盖已出现的其他保护状态。
+end % 结束当前条件分支的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+if fault ~= 0 % 保护位掩码非零表示至少一种阈值被触发，需要限制左右输出电流；判定条件为“fault ~= 0”。
+    % Symmetric bounded braking is a simulation fallback.  The physical
+    % fail-safe policy requires a separate hazard analysis.
+    iL = min(iL,P.safeFallbackCurrent_A); % 取最小值或施加上界，具体含义由当前指标或限幅上下文确定；结果保存为左侧电流命令，单位A。
+    iR = min(iR,P.safeFallbackCurrent_A); % 取最小值或施加上界，具体含义由当前指标或限幅上下文确定；结果保存为右侧电流命令，单位A。
+end % 结束当前条件分支的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+y = [iL iR double(fault)]; % 输出限幅及保护后的左右电流A，并把位掩码故障码转为double以适配Simulink向量接口。
+end % 结束当前限制电流命令，并在过张力、超速或过温时实施模型内的软件回退的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+</code></pre>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>同时看保护前命令、保护后命令、故障码和实际电流；保护后实际电流仍有执行器时间常数，不能立即跳变。</p>
+<p>建议一次只在软件副本改变一个参数：先在低能量软件副本验证某一阈值触发路径；软件故障码不等于实物急停方案。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

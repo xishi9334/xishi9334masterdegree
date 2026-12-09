@@ -1,0 +1,2639 @@
+[
+  {
+    "model": "ConstCurrent_Arrest_20kg",
+    "file": "D:\\masterdegree\\simulation\\simulink\\01_恒流动力学入门\\02_模型与参数\\ConstCurrent_Arrest_20kg.slx",
+    "init": "",
+    "postload": "",
+    "cleanOpen": "错误使用 audit_red_blocks (第 15 行)\n计算在模块图 'ConstCurrent_Arrest_20kg' 的 \"配置参数\" 对话框中指定的 'StopTime' 的表达式 'P.simulationStopTime_s' 时出错。\n原因:\n    错误使用 audit_red_blocks (第 15 行)\n    无法解析名称 'P.simulationStopTime_s'。",
+    "correctParameters": "PASS",
+    "blocks": [
+      {
+        "sid": "ConstCurrent_Arrest_20kg:13",
+        "path": "ConstCurrent_Arrest_20kg/Aircraft_Speed",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialSpeed_mps"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:1",
+        "path": "ConstCurrent_Arrest_20kg/Current_Left",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.constantCurrent_A"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:4",
+        "path": "ConstCurrent_Arrest_20kg/Current_Right",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.constantCurrent_A"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:15",
+        "path": "ConstCurrent_Arrest_20kg/Drum_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:12",
+        "path": "ConstCurrent_Arrest_20kg/ForceToAcceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "-1/P.mass_kg"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:2",
+        "path": "ConstCurrent_Arrest_20kg/Kt_Left",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.brakeTorqueConstant_NmPerA"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:5",
+        "path": "ConstCurrent_Arrest_20kg/Kt_Right",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.brakeTorqueConstant_NmPerA"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:8",
+        "path": "ConstCurrent_Arrest_20kg/Rolling_Resistance",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.rollingForce_N"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:3",
+        "path": "ConstCurrent_Arrest_20kg/TorqueToTension_Left",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.transmissionRatio*P.transmissionEfficiency/P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "ConstCurrent_Arrest_20kg:6",
+        "path": "ConstCurrent_Arrest_20kg/TorqueToTension_Right",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.transmissionRatio*P.transmissionEfficiency/P.drumRadius_m"
+        }
+      }
+    ],
+    "structure": "status: ok\nmodel: ConstCurrent_Arrest_20kg\nscope: root\ntoken_estimate: 1274\nblocks: \n  algorithm: \n    - id: blk_10\n      Name: Aircraft_Moving\n      BlockType: CompareToConstant\n      derived_info: \n        expression: \"y1 = (u1 > const) where u1=blk_13.y1, const=0\"\n      ReferenceBlock: simulink/Logic and Bit Operations/Compare To Constant\n    - id: blk_14\n      Name: Aircraft_Position\n      BlockType: Integrator\n      derived_info: \n        expression: y1 = ∫u1 dt where u1=blk_13.y1\n    - id: blk_13\n      Name: Aircraft_Speed\n      BlockType: Integrator\n      derived_info: \n        expression: y1 = ∫u1 dt where u1=blk_12.y1\n    - id: blk_11\n      Name: Apply_While_Moving\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_9.y1, u2=blk_10.y1\"\n    - id: blk_1\n      Name: Current_Left\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.constantCurrent_A\n    - id: blk_4\n      Name: Current_Right\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.constantCurrent_A\n    - id: blk_15\n      Name: Drum_Speed\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_13.y1, Gain=1/P.drumRadius_m\"\n    - id: blk_12\n      Name: ForceToAcceleration\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_11.y1, Gain=-1/P.mass_kg\"\n    - id: blk_2\n      Name: Kt_Left\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_1.y1, Gain=P.brakeTorqueConstant_NmPerA\"\n    - id: blk_5\n      Name: Kt_Right\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_4.y1, Gain=P.brakeTorqueConstant_NmPerA\"\n    - id: blk_19\n      Name: Log_accel_mps2\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_12.y1\n    - id: blk_22\n      Name: Log_brake_force_N\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_7.y1\n    - id: blk_23\n      Name: Log_current_left_A\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_1.y1\n    - id: blk_24\n      Name: Log_current_right_A\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_4.y1\n    - id: blk_25\n      Name: Log_drum_speed_radps\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_15.y1\n    - id: blk_18\n      Name: Log_position_m\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_14.y1\n    - id: blk_17\n      Name: Log_speed_mps\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_13.y1\n    - id: blk_20\n      Name: Log_tension_left_N\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_3.y1\n    - id: blk_21\n      Name: Log_tension_right_N\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_6.y1\n    - id: blk_16\n      Name: Main_Scope\n      BlockType: Scope\n      derived_info: \n        expression: \"Scope(u1, u2, u3, u4) where u1=blk_13.y1, u2=blk_14.y1, u3=blk_12.y1, u4=blk_7.y1\"\n    - id: blk_8\n      Name: Rolling_Resistance\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.rollingForce_N\n    - id: blk_7\n      Name: Sum_Cable_Tension\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 + u2 where u1=blk_3.y1, u2=blk_6.y1\"\n    - id: blk_9\n      Name: Sum_Resistance\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 + u2 where u1=blk_7.y1, u2=blk_8.y1\"\n    - id: blk_3\n      Name: TorqueToTension_Left\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_2.y1, Gain=P.transmissionRatio*P.transmissionEfficiency/P.drumRadius_m\"\n    - id: blk_6\n      Name: TorqueToTension_Right\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_5.y1, Gain=P.transmissionRatio*P.transmissionEfficiency/P.drumRadius_m\"\nconnections: \n  - id: \"blk_15.y1 -> blk_25.u1\"\n  - id: \"blk_10.y1 -> blk_11.u2\"\n  - id: \"blk_14.y1 -> blk_16.u2,blk_18.u1\"\n  - id: \"blk_9.y1 -> blk_11.u1\"\n  - id: \"blk_13.y1 -> blk_15.u1,blk_10.u1,blk_16.u1,blk_17.u1,blk_14.u1\"\n  - id: \"blk_7.y1 -> blk_16.u4,blk_9.u1,blk_22.u1\"\n  - id: \"blk_8.y1 -> blk_9.u2\"\n  - id: \"blk_3.y1 -> blk_7.u1,blk_20.u1\"\n  - id: \"blk_6.y1 -> blk_7.u2,blk_21.u1\"\n  - id: \"blk_2.y1 -> blk_3.u1\"\n  - id: \"blk_5.y1 -> blk_6.u1\"\n  - id: \"blk_12.y1 -> blk_19.u1,blk_16.u3,blk_13.u1\"\n  - id: \"blk_4.y1 -> blk_24.u1,blk_5.u1\"\n  - id: \"blk_11.y1 -> blk_12.u1\"\n  - id: \"blk_1.y1 -> blk_2.u1,blk_23.u1\"\nannotations: \n  - type: note\n    text: |\n      Preliminary constant-current model\n      Mass: 20 kg; initial speed: 20 m/s; target stop: 10 s\n      Two equal AHB-3 reference brakes; fixed drum radius: 0.10 m\n      Aerodynamics and cable geometry/compliance neglected\n\nblock_type_descriptions: \n  ToWorkspace: Write data to workspace variable\n  Scope: \"Display time-domain signals during simulation\"",
+    "check": "status: healthy\nvalidation_scope: root\nchecks_run: \n  - unconnected_ports\n  - unconnected_lines\n  - stateflow_lint"
+  },
+  {
+    "model": "EM_Arresting_PID",
+    "file": "D:\\masterdegree\\simulation\\simulink\\02_论文PI与PID对比\\02_模型与参数\\EM_Arresting_PID.slx",
+    "init": "",
+    "postload": "",
+    "cleanOpen": "错误使用 audit_red_blocks (第 15 行)\n计算在模块图 'EM_Arresting_PID' 的 \"配置参数\" 对话框中指定的 'StopTime' 的表达式 'P.stopTime' 时出错。\n原因:\n    错误使用 audit_red_blocks (第 15 行)\n    无法解析名称 'P.stopTime'。",
+    "correctParameters": "PASS",
+    "blocks": [
+      {
+        "sid": "EM_Arresting_PID:85",
+        "path": "EM_Arresting_PID/Arresting_Plant/Aircraft_Acceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.Ma"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:83",
+        "path": "EM_Arresting_PID/Arresting_Plant/Aircraft_Resultant_Force",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.FH"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:59",
+        "path": "EM_Arresting_PID/Arresting_Plant/Aircraft_Speed_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.V0",
+          "UpperSaturationLimit": "P.V0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:73",
+        "path": "EM_Arresting_PID/Arresting_Plant/Cable_Preload",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.tensionPreload"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:86",
+        "path": "EM_Arresting_PID/Arresting_Plant/Cable_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:72",
+        "path": "EM_Arresting_PID/Arresting_Plant/Damping_Tension",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableDamping"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:89",
+        "path": "EM_Arresting_PID/Arresting_Plant/Drum_Acceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.JDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:87",
+        "path": "EM_Arresting_PID/Arresting_Plant/Drum_Viscous_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "-P.BDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:68",
+        "path": "EM_Arresting_PID/Arresting_Plant/Drum_to_Payout_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:71",
+        "path": "EM_Arresting_PID/Arresting_Plant/Elastic_Tension",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableStiffness"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:66",
+        "path": "EM_Arresting_PID/Arresting_Plant/Geometric_Payout",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "sqrt(u^2+P.Lo^2)-P.Lo"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:65",
+        "path": "EM_Arresting_PID/Arresting_Plant/Geometry_Ratio",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u/sqrt(u^2+P.Lo^2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:62",
+        "path": "EM_Arresting_PID/Arresting_Plant/PI_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "UpperSaturationLimit": "P.integratorLimit",
+          "LowerSaturationLimit": "-P.integratorLimit"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:58",
+        "path": "EM_Arresting_PID/Arresting_Plant/Position_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.x0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:78",
+        "path": "EM_Arresting_PID/Arresting_Plant/Wave_Damping",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "2*P.waveDamping*P.waveOmega"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:77",
+        "path": "EM_Arresting_PID/Arresting_Plant/Wave_Stiffness",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.waveOmega^2"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:63",
+        "path": "EM_Arresting_PID/Arresting_Plant/Wave_Tension_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.tensionPreload"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:102",
+        "path": "EM_Arresting_PID/Reference_Controller/Filtered_Derivative_Torque",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Numerator": "[-P.pidKd*P.pidDerivativeFilter 0]",
+          "Denominator": "[1 P.pidDerivativeFilter]"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:41",
+        "path": "EM_Arresting_PID/Reference_Controller/Geometry_Ratio",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u/sqrt(u^2+P.Lo^2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:40",
+        "path": "EM_Arresting_PID/Reference_Controller/Initial_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.V0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:46",
+        "path": "EM_Arresting_PID/Reference_Controller/Integral_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.pidKi"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:98",
+        "path": "EM_Arresting_PID/Reference_Controller/Minimum_Braking_Gate",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.releaseMinimum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:37",
+        "path": "EM_Arresting_PID/Reference_Controller/Normalize_Distance",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.xFinal"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:52",
+        "path": "EM_Arresting_PID/Reference_Controller/Paper_Feedforward",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "0.5*(P.Ma*P.referenceAccel-P.FH)*sqrt(1+(P.Lo/u(1))^2)*P.rDrum+P.JDrum*u(2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:45",
+        "path": "EM_Arresting_PID/Reference_Controller/Proportional_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.pidKp"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:50",
+        "path": "EM_Arresting_PID/Reference_Controller/Reference_Drum_Accel",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:43",
+        "path": "EM_Arresting_PID/Reference_Controller/Reference_Drum_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:49",
+        "path": "EM_Arresting_PID/Reference_Controller/Reference_Payout_Accel",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u(1)/sqrt(u(1)^2+P.Lo^2)*P.referenceAccel+u(2)^2*P.Lo^2/(u(1)^2+P.Lo^2)^(3/2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:56",
+        "path": "EM_Arresting_PID/Reference_Controller/Regularize_Position",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "LowerLimit": "P.xRegularization"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:94",
+        "path": "EM_Arresting_PID/Reference_Controller/Release_Normalization",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.releaseDistance"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:97",
+        "path": "EM_Arresting_PID/Reference_Controller/Release_Range",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1-P.releaseMinimum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:93",
+        "path": "EM_Arresting_PID/Reference_Controller/Remaining_To_Stop",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "P.xFinal-u"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:100",
+        "path": "EM_Arresting_PID/Reference_Controller/Stop_Speed_Normalization",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.stopReleaseSpeed"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID:57",
+        "path": "EM_Arresting_PID/Reference_Controller/Torque_Limits",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.torqueMax",
+          "LowerLimit": "P.torqueMin"
+        }
+      }
+    ],
+    "structure": "status: ok\nmodel: EM_Arresting_PID\nscope: root\ntoken_estimate: 536\nblocks: \n  interface: \n    Outport: \n      - id: blk_27 #y1\n        Name: x_m\n      - id: blk_28 #y2\n        Name: Va_mps\n      - id: blk_29 #y3\n        Name: VaRef_mps\n      - id: blk_30 #y4\n        Name: Tension_N\n      - id: blk_31 #y5\n        Name: Accel_mps2\n      - id: blk_32 #y6\n        Name: Torque_Nm\n      - id: blk_33 #y7\n        Name: Omega_rps\n      - id: blk_34 #y8\n        Name: OmegaRef_rps\n      - id: blk_35 #y9\n        Name: Extension_m\n      - id: blk_90 #y10\n        Name: Payout_m\n      - id: blk_91 #y11\n        Name: FeedforwardTorque_Nm\n      - id: blk_92 #y12\n        Name: FeedbackTorque_Nm\n  algorithm: \n    - id: blk_14\n      Name: Arresting_Plant\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[x, Va, S, omega, xi, tension, accel, extension] = Arresting_Plant(Tcmd, xiDot) where Tcmd=blk_1.Tcmd, xiDot=blk_1.xiDot\"\n    - id: blk_1\n      Name: Reference_Controller\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[Tcmd, xiDot, VaRef, Tff, Tfb, omegaRef] = Reference_Controller(x, Va, omega, xi) where x=blk_14.x, Va=blk_14.Va, omega=blk_14.omega, xi=blk_14.xi\"\nconnections: \n  - id: \"blk_14.x -> blk_27.u1,blk_1.x\"\n    signal_name: aircraft_position\n  - id: \"blk_14.Va -> blk_28.u1,blk_1.Va\"\n    signal_name: aircraft_speed\n  - id: \"blk_14.omega -> blk_33.u1,blk_1.omega\"\n    signal_name: drum_speed\n  - id: \"blk_14.xi -> blk_1.xi\"\n  - id: \"blk_1.Tcmd -> blk_32.u1,blk_14.Tcmd\"\n    signal_name: motor_torque\n  - id: \"blk_1.xiDot -> blk_14.xiDot\"\n  - id: \"blk_1.VaRef -> blk_29.u1\"\n    signal_name: reference_speed\n  - id: \"blk_14.tension -> blk_30.u1\"\n    signal_name: cable_tension\n  - id: \"blk_14.accel -> blk_31.u1\"\n    signal_name: aircraft_accel\n  - id: \"blk_1.omegaRef -> blk_34.u1\"\n    signal_name: reference_drum_speed\n  - id: \"blk_14.extension -> blk_35.u1\"\n    signal_name: cable_extension\n  - id: \"blk_14.S -> blk_90.u1\"\n    signal_name: cable_payout\n  - id: \"blk_1.Tff -> blk_91.u1\"\n    signal_name: feedforward_torque\n  - id: \"blk_1.Tfb -> blk_92.u1\"\n    signal_name: feedback_torque\n\nblock_type_descriptions: \n  SubSystem: Group blocks into subsystem for model hierarchy",
+    "check": "status: healthy\nvalidation_scope: root\nchecks_run: \n  - unconnected_ports\n  - unconnected_lines\n  - stateflow_lint"
+  },
+  {
+    "model": "EM_Arresting_Prelim",
+    "file": "D:\\masterdegree\\simulation\\simulink\\02_论文PI与PID对比\\02_模型与参数\\EM_Arresting_Prelim.slx",
+    "init": "",
+    "postload": "",
+    "cleanOpen": "错误使用 audit_red_blocks (第 15 行)\n计算在模块图 'EM_Arresting_Prelim' 的 \"配置参数\" 对话框中指定的 'StopTime' 的表达式 'P.stopTime' 时出错。\n原因:\n    错误使用 audit_red_blocks (第 15 行)\n    无法解析名称 'P.stopTime'。",
+    "correctParameters": "PASS",
+    "blocks": [
+      {
+        "sid": "EM_Arresting_Prelim:85",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Aircraft_Acceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.Ma"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:83",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Aircraft_Resultant_Force",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.FH"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:59",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Aircraft_Speed_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.V0",
+          "UpperSaturationLimit": "P.V0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:73",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Cable_Preload",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.tensionPreload"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:86",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Cable_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:72",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Damping_Tension",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableDamping"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:89",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Drum_Acceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.JDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:87",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Drum_Viscous_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "-P.BDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:68",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Drum_to_Payout_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:71",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Elastic_Tension",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableStiffness"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:66",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Geometric_Payout",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "sqrt(u^2+P.Lo^2)-P.Lo"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:65",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Geometry_Ratio",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u/sqrt(u^2+P.Lo^2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:62",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/PI_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "UpperSaturationLimit": "P.integratorLimit",
+          "LowerSaturationLimit": "-P.integratorLimit"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:58",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Position_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.x0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:78",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Wave_Damping",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "2*P.waveDamping*P.waveOmega"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:77",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Wave_Stiffness",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.waveOmega^2"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:63",
+        "path": "EM_Arresting_Prelim/Arresting_Plant/Wave_Tension_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.tensionPreload"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:41",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Geometry_Ratio",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u/sqrt(u^2+P.Lo^2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:40",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Initial_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.V0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:46",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Integral_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.Ki"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:98",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Minimum_Braking_Gate",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.releaseMinimum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:37",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Normalize_Distance",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.xFinal"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:52",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Paper_Feedforward",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "0.5*(P.Ma*P.referenceAccel-P.FH)*sqrt(1+(P.Lo/u(1))^2)*P.rDrum+P.JDrum*u(2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:45",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Proportional_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.Kp"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:50",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Reference_Drum_Accel",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:43",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Reference_Drum_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:49",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Reference_Payout_Accel",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u(1)/sqrt(u(1)^2+P.Lo^2)*P.referenceAccel+u(2)^2*P.Lo^2/(u(1)^2+P.Lo^2)^(3/2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:56",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Regularize_Position",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "LowerLimit": "P.xRegularization"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:94",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Release_Normalization",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.releaseDistance"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:97",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Release_Range",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1-P.releaseMinimum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:93",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Remaining_To_Stop",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "P.xFinal-u"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:100",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Stop_Speed_Normalization",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.stopReleaseSpeed"
+        }
+      },
+      {
+        "sid": "EM_Arresting_Prelim:57",
+        "path": "EM_Arresting_Prelim/Reference_Controller/Torque_Limits",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.torqueMax",
+          "LowerLimit": "P.torqueMin"
+        }
+      }
+    ],
+    "structure": "status: ok\nmodel: EM_Arresting_Prelim\nscope: root\ntoken_estimate: 537\nblocks: \n  interface: \n    Outport: \n      - id: blk_27 #y1\n        Name: x_m\n      - id: blk_28 #y2\n        Name: Va_mps\n      - id: blk_29 #y3\n        Name: VaRef_mps\n      - id: blk_30 #y4\n        Name: Tension_N\n      - id: blk_31 #y5\n        Name: Accel_mps2\n      - id: blk_32 #y6\n        Name: Torque_Nm\n      - id: blk_33 #y7\n        Name: Omega_rps\n      - id: blk_34 #y8\n        Name: OmegaRef_rps\n      - id: blk_35 #y9\n        Name: Extension_m\n      - id: blk_90 #y10\n        Name: Payout_m\n      - id: blk_91 #y11\n        Name: FeedforwardTorque_Nm\n      - id: blk_92 #y12\n        Name: FeedbackTorque_Nm\n  algorithm: \n    - id: blk_14\n      Name: Arresting_Plant\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[x, Va, S, omega, xi, tension, accel, extension] = Arresting_Plant(Tcmd, xiDot) where Tcmd=blk_1.Tcmd, xiDot=blk_1.xiDot\"\n    - id: blk_1\n      Name: Reference_Controller\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[Tcmd, xiDot, VaRef, Tff, Tfb, omegaRef] = Reference_Controller(x, Va, omega, xi) where x=blk_14.x, Va=blk_14.Va, omega=blk_14.omega, xi=blk_14.xi\"\nconnections: \n  - id: \"blk_14.x -> blk_27.u1,blk_1.x\"\n    signal_name: aircraft_position\n  - id: \"blk_14.Va -> blk_28.u1,blk_1.Va\"\n    signal_name: aircraft_speed\n  - id: \"blk_14.omega -> blk_33.u1,blk_1.omega\"\n    signal_name: drum_speed\n  - id: \"blk_14.xi -> blk_1.xi\"\n  - id: \"blk_1.Tcmd -> blk_32.u1,blk_14.Tcmd\"\n    signal_name: motor_torque\n  - id: \"blk_1.xiDot -> blk_14.xiDot\"\n  - id: \"blk_1.VaRef -> blk_29.u1\"\n    signal_name: reference_speed\n  - id: \"blk_14.tension -> blk_30.u1\"\n    signal_name: cable_tension\n  - id: \"blk_14.accel -> blk_31.u1\"\n    signal_name: aircraft_accel\n  - id: \"blk_1.omegaRef -> blk_34.u1\"\n    signal_name: reference_drum_speed\n  - id: \"blk_14.extension -> blk_35.u1\"\n    signal_name: cable_extension\n  - id: \"blk_14.S -> blk_90.u1\"\n    signal_name: cable_payout\n  - id: \"blk_1.Tff -> blk_91.u1\"\n    signal_name: feedforward_torque\n  - id: \"blk_1.Tfb -> blk_92.u1\"\n    signal_name: feedback_torque\n\nblock_type_descriptions: \n  SubSystem: Group blocks into subsystem for model hierarchy",
+    "check": "status: healthy\nvalidation_scope: root\nchecks_run: \n  - unconnected_ports\n  - unconnected_lines\n  - stateflow_lint"
+  },
+  {
+    "model": "Detailed_Dual_Brake_Arresting",
+    "file": "D:\\masterdegree\\simulation\\simulink\\03_双侧张力与纠偏\\02_模型与参数\\Detailed_Dual_Brake_Arresting.slx",
+    "init": "if ~exist('P','var'), P=detailed_arresting_params(); end",
+    "postload": "",
+    "cleanOpen": "PASS",
+    "correctParameters": "PASS",
+    "blocks": [
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:49",
+        "path": "Detailed_Dual_Brake_Arresting/Control_Mode",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.controlMode"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:298",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/Aircraft_Moving",
+        "type": "SubSystem",
+        "foreground": "black",
+        "expressions": {
+          "const": "P.stopSpeedThreshold_mps"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:302",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/Inverse_Mass_X",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.mass_kg"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:307",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/Inverse_Mass_Y",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.mass_kg"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:312",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/Inverse_Yaw_Inertia",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.yawInertia_kgm2"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:305",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/Lateral_Damping",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.lateralDamping_Nspm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:300",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/Longitudinal_Drag",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.longitudinalViscous_Nspm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:297",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/Rolling_Force",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "-P.rollingResistanceCoeff*P.mass_kg*P.gravity_mps2"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:310",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/Yaw_Damping",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.yawDamping_NmspRad"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:314",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/psi",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialYaw_rad"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:303",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/vx",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialSpeed_mps"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:308",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/vy",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialLateralSpeed_mps"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:304",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/x",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialCGX_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:309",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/y",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialLateralPosition_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:313",
+        "path": "Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics/yawRate",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialYawRate_radps"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:80",
+        "path": "Detailed_Dual_Brake_Arresting/Step03_Sensors/Sample_State_3",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:81",
+        "path": "Detailed_Dual_Brake_Arresting/Step03_Sensors/Sample_State_4",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:82",
+        "path": "Detailed_Dual_Brake_Arresting/Step03_Sensors/Sample_State_5",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:83",
+        "path": "Detailed_Dual_Brake_Arresting/Step03_Sensors/Sample_State_6",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:84",
+        "path": "Detailed_Dual_Brake_Arresting/Step03_Sensors/Sample_State_7",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:85",
+        "path": "Detailed_Dual_Brake_Arresting/Step03_Sensors/Sample_State_8",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:78",
+        "path": "Detailed_Dual_Brake_Arresting/Step03_Sensors/Tension_LPF_1",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Denominator": "[P.tensionSensorTimeConstant_s 1]"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:79",
+        "path": "Detailed_Dual_Brake_Arresting/Step03_Sensors/Tension_LPF_2",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Denominator": "[P.tensionSensorTimeConstant_s 1]"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:111",
+        "path": "Detailed_Dual_Brake_Arresting/Step05_Lateral_Guidance/K_psi",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.yawAngleGain_NpRad"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:112",
+        "path": "Detailed_Dual_Brake_Arresting/Step05_Lateral_Guidance/K_r",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.yawRateGain_NspRad"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:110",
+        "path": "Detailed_Dual_Brake_Arresting/Step05_Lateral_Guidance/K_vy",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "-P.lateralVelocityGain_Nspm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:109",
+        "path": "Detailed_Dual_Brake_Arresting/Step05_Lateral_Guidance/K_y",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "-P.lateralPositionGain_Npm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:114",
+        "path": "Detailed_Dual_Brake_Arresting/Step05_Lateral_Guidance/Limit_Lateral_Force",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.lateralForceMax_N",
+          "LowerLimit": "-P.lateralForceMax_N"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:146",
+        "path": "Detailed_Dual_Brake_Arresting/Step07_Left_Tension_PI/Back_Calculation",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.tensionAntiWindupGain_pS"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:144",
+        "path": "Detailed_Dual_Brake_Arresting/Step07_Left_Tension_PI/Current_Saturation",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.currentCommandMax_A",
+          "LowerLimit": "P.currentCommandMin_A"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:139",
+        "path": "Detailed_Dual_Brake_Arresting/Step07_Left_Tension_PI/Integral_Gain",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.tensionKi_ApNs"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:142",
+        "path": "Detailed_Dual_Brake_Arresting/Step07_Left_Tension_PI/Integrator",
+        "type": "DiscreteIntegrator",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s",
+          "UpperSaturationLimit": "P.tensionIntegratorMax_A",
+          "LowerSaturationLimit": "P.tensionIntegratorMin_A"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:138",
+        "path": "Detailed_Dual_Brake_Arresting/Step07_Left_Tension_PI/Proportional",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.tensionKp_ApN"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:140",
+        "path": "Detailed_Dual_Brake_Arresting/Step07_Left_Tension_PI/Torque_Feedforward",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m/(P.brakeTorqueConstant_NmPerA*P.transmissionEfficiency)"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:160",
+        "path": "Detailed_Dual_Brake_Arresting/Step08_Right_Tension_PI/Back_Calculation",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.tensionAntiWindupGain_pS"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:158",
+        "path": "Detailed_Dual_Brake_Arresting/Step08_Right_Tension_PI/Current_Saturation",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.currentCommandMax_A",
+          "LowerLimit": "P.currentCommandMin_A"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:153",
+        "path": "Detailed_Dual_Brake_Arresting/Step08_Right_Tension_PI/Integral_Gain",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.tensionKi_ApNs"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:156",
+        "path": "Detailed_Dual_Brake_Arresting/Step08_Right_Tension_PI/Integrator",
+        "type": "DiscreteIntegrator",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s",
+          "UpperSaturationLimit": "P.tensionIntegratorMax_A",
+          "LowerSaturationLimit": "P.tensionIntegratorMin_A"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:152",
+        "path": "Detailed_Dual_Brake_Arresting/Step08_Right_Tension_PI/Proportional",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.tensionKp_ApN"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:154",
+        "path": "Detailed_Dual_Brake_Arresting/Step08_Right_Tension_PI/Torque_Feedforward",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m/(P.brakeTorqueConstant_NmPerA*P.transmissionEfficiency)"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:191",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Actual_Current_Limit",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.controllerRatedCurrent_A"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:197",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Ambient_Temperature",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.ambientTemperature_degC"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:202",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Brake_Temperature",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.brakeInitialTemperature_degC"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:189",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Command_Slew_Limit",
+        "type": "RateLimiter",
+        "foreground": "black",
+        "expressions": {
+          "RisingSlewLimit": "P.currentRiseRate_Aps",
+          "FallingSlewLimit": "P.currentFallRate_Aps"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:199",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Cooling_Conductance",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.brakeThermalResistance_KpW"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:190",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Current_Dynamics",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Denominator": "[P.currentActuatorTimeConstant_s 1]"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:203",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Current_to_0_5V",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.commandVoltageMax_V/P.controllerRatedCurrent_A"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:201",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Inverse_Thermal_Capacity",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.brakeThermalCapacity_JpK"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:193",
+        "path": "Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator/Torque_Map_2D",
+        "type": "Lookup_n-D",
+        "foreground": "black",
+        "expressions": {
+          "BreakpointsForDimension1": "P.currentBreakpoints_A",
+          "BreakpointsForDimension2": "P.speedBreakpoints_radps",
+          "Table": "P.brakeTorqueTable_Nm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:214",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Actual_Current_Limit",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.controllerRatedCurrent_A"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:220",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Ambient_Temperature",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.ambientTemperature_degC"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:225",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Brake_Temperature",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.brakeInitialTemperature_degC"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:212",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Command_Slew_Limit",
+        "type": "RateLimiter",
+        "foreground": "black",
+        "expressions": {
+          "RisingSlewLimit": "P.currentRiseRate_Aps",
+          "FallingSlewLimit": "P.currentFallRate_Aps"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:222",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Cooling_Conductance",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.brakeThermalResistance_KpW"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:213",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Current_Dynamics",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Denominator": "[P.currentActuatorTimeConstant_s 1]"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:226",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Current_to_0_5V",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.commandVoltageMax_V/P.controllerRatedCurrent_A"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:224",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Inverse_Thermal_Capacity",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.brakeThermalCapacity_JpK"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:216",
+        "path": "Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator/Torque_Map_2D",
+        "type": "Lookup_n-D",
+        "foreground": "black",
+        "expressions": {
+          "BreakpointsForDimension1": "P.currentBreakpoints_A",
+          "BreakpointsForDimension2": "P.speedBreakpoints_radps",
+          "Table": "P.brakeTorqueTable_Nm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:241",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Damping_Force",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableDamping_Nspm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:239",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Drum_Surface_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:238",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Elastic_Force",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableStiffness_Npm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:236",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Initial_Rest_Length",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.cableRestLeft_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:247",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Inverse_Drum_Inertia",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.drumInertia_kgm2"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:249",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Payout_Rate",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:243",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Tension_Only_Cable",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.cableTensionNumericalMax_N"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:244",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Tension_to_Drum_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:245",
+        "path": "Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum/Viscous_Drum_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumViscous_NmspRad"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:264",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Damping_Force",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableDamping_Nspm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:262",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Drum_Surface_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:261",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Elastic_Force",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableStiffness_Npm"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:259",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Initial_Rest_Length",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.cableRestRight_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:270",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Inverse_Drum_Inertia",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.drumInertia_kgm2"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:272",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Payout_Rate",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:266",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Tension_Only_Cable",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.cableTensionNumericalMax_N"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:267",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Tension_to_Drum_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Detailed_Dual_Brake_Arresting:268",
+        "path": "Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum/Viscous_Drum_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumViscous_NmspRad"
+        }
+      }
+    ],
+    "structure": "status: ok\nmodel: Detailed_Dual_Brake_Arresting\nscope: root\ntoken_estimate: 2975\nblocks: \n  algorithm: \n    - id: blk_49\n      Name: Control_Mode\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.controlMode\n    - id: blk_1\n      Name: Step01_UAV_Planar_Dynamics\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps, ax_mps2, ay_mps2, yawAccel_radps2] = Step01_UAV_Planar_Dynamics(cableForceX_N, cableForceY_N, yawMoment_Nm) where cableForceX_N=blk_43.forceX_N, cableForceY_N=blk_43.forceY_N, yawMoment_Nm=blk_43.yawMoment_Nm, ay_mps2=?, yawAccel_radps2=?\"\n    - id: blk_4\n      Name: Step02_Cable_Geometry\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[lengthLeft_m, lengthRight_m, lengthRateLeft_mps, lengthRateRight_mps, uLx, uLy, uRx, uRy, xHook_m, yHook_m] = Step02_Cable_Geometry(x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps) where x_m=blk_1.x_m, y_m=blk_1.y_m, vx_mps=blk_1.vx_mps, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps, yHook_m=?\"\n    - id: blk_7\n      Name: Step03_Sensors\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[measured_tensionLeft_N, measured_tensionRight_N, measured_x_m, measured_y_m, measured_vx_mps, measured_vy_mps, measured_psi_rad, measured_yawRate_radps] = Step03_Sensors(tensionLeft_N, tensionRight_N, x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps) where tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, x_m=blk_1.x_m, y_m=blk_1.y_m, vx_mps=blk_1.vx_mps, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps\"\n    - id: blk_10\n      Name: Step04_Longitudinal_Reference\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[speedReference_mps, longitudinalForceReference_N, travel_m] = Step04_Longitudinal_Reference(xMeasured_m, vxMeasured_mps) where xMeasured_m=blk_7.measured_x_m, vxMeasured_mps=blk_7.measured_vx_mps\"\n    - id: blk_13\n      Name: Step05_Lateral_Guidance\n      BlockType: SubSystem\n      derived_info: \n        expression: \"lateralForceReference_N = Step05_Lateral_Guidance(y_m, vy_mps, psi_rad, yawRate_radps, controlMode) where y_m=blk_7.measured_y_m, vy_mps=blk_7.measured_vy_mps, psi_rad=blk_7.measured_psi_rad, yawRate_radps=blk_7.measured_yawRate_radps, controlMode=blk_49.y1\"\n    - id: blk_16\n      Name: Step06_Tension_Allocator\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[tensionRefLeft_N, tensionRefRight_N, engagementBlend, allocationError_N] = Step06_Tension_Allocator(FxBrake_N, Fy_N, uLx, uLy, uRx, uRy, xHook_m, controlMode) where FxBrake_N=blk_10.longitudinalForceReference_N, Fy_N=blk_13.lateralForceReference_N, uLx=blk_4.uLx, uLy=blk_4.uLy, uRx=blk_4.uRx, uRy=blk_4.uRy, xHook_m=blk_4.xHook_m, controlMode=blk_49.y1\"\n    - id: blk_19\n      Name: Step07_Left_Tension_PI\n      BlockType: SubSystem\n      derived_info: \n        expression: \"currentCommand_A = Step07_Left_Tension_PI(tensionReference_N, tensionMeasured_N) where tensionReference_N=blk_16.tensionRefLeft_N, tensionMeasured_N=blk_7.measured_tensionLeft_N\"\n    - id: blk_22\n      Name: Step08_Right_Tension_PI\n      BlockType: SubSystem\n      derived_info: \n        expression: \"currentCommand_A = Step08_Right_Tension_PI(tensionReference_N, tensionMeasured_N) where tensionReference_N=blk_16.tensionRefRight_N, tensionMeasured_N=blk_7.measured_tensionRight_N\"\n    - id: blk_25\n      Name: Step09_Mode_Selector\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[selectedCurrentLeft_A, selectedCurrentRight_A] = Step09_Mode_Selector(controlMode, currentLeftPI_A, currentRightPI_A) where controlMode=blk_49.y1, currentLeftPI_A=blk_19.currentCommand_A, currentRightPI_A=blk_22.currentCommand_A\"\n    - id: blk_28\n      Name: Step10_Safety_Limiter\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[safeCurrentLeft_A, safeCurrentRight_A, faultCode] = Step10_Safety_Limiter(currentLeft_A, currentRight_A, tensionLeft_N, tensionRight_N, omegaLeft_radps, omegaRight_radps, tempLeft_degC, tempRight_degC) where currentLeft_A=blk_25.selectedCurrentLeft_A, currentRight_A=blk_25.selectedCurrentRight_A, tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, omegaLeft_radps=blk_37.drumSpeed_radps, omegaRight_radps=blk_40.drumSpeed_radps, tempLeft_degC=blk_31.temperature_degC, tempRight_degC=blk_34.temperature_degC\"\n    - id: blk_31\n      Name: Step11_Left_Brake_Actuator\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[actualCurrent_A, brakeTorque_Nm, temperature_degC, power_W, commandVoltage_V] = Step11_Left_Brake_Actuator(currentCommand_A, drumSpeed_radps) where currentCommand_A=blk_28.safeCurrentLeft_A, drumSpeed_radps=blk_37.drumSpeed_radps, power_W=?\"\n    - id: blk_34\n      Name: Step12_Right_Brake_Actuator\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[actualCurrent_A, brakeTorque_Nm, temperature_degC, power_W, commandVoltage_V] = Step12_Right_Brake_Actuator(currentCommand_A, drumSpeed_radps) where currentCommand_A=blk_28.safeCurrentRight_A, drumSpeed_radps=blk_40.drumSpeed_radps, power_W=?\"\n    - id: blk_37\n      Name: Step13_Left_Cable_Drum\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[tension_N, drumSpeed_radps, payout_m, extension_m] = Step13_Left_Cable_Drum(geometricLength_m, lengthRate_mps, brakeTorque_Nm) where geometricLength_m=blk_4.lengthLeft_m, lengthRate_mps=blk_4.lengthRateLeft_mps, brakeTorque_Nm=blk_31.brakeTorque_Nm, extension_m=?\"\n    - id: blk_40\n      Name: Step14_Right_Cable_Drum\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[tension_N, drumSpeed_radps, payout_m, extension_m] = Step14_Right_Cable_Drum(geometricLength_m, lengthRate_mps, brakeTorque_Nm) where geometricLength_m=blk_4.lengthRight_m, lengthRate_mps=blk_4.lengthRateRight_mps, brakeTorque_Nm=blk_34.brakeTorque_Nm, extension_m=?\"\n    - id: blk_43\n      Name: Step15_Force_Resolution\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[forceX_N, forceY_N, yawMoment_Nm, forceMagnitude_N] = Step15_Force_Resolution(tensionLeft_N, tensionRight_N, uLx, uLy, uRx, uRy, psi_rad) where tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, uLx=blk_4.uLx, uLy=blk_4.uLy, uRx=blk_4.uRx, uRy=blk_4.uRy, psi_rad=blk_1.psi_rad, forceMagnitude_N=?\"\n    - id: blk_46\n      Name: Step16_Data_Logging\n      BlockType: SubSystem\n      derived_info: \n        expression: \"Step16_Data_Logging(travel_m, vx_mps, vRef_mps, ax_mps2, y_m, vy_mps, psi_rad, yawRate_radps, tensionLeft_N, tensionRight_N, tensionRefLeft_N, tensionRefRight_N, currentLeft_A, currentRight_A, omegaLeft_radps, omegaRight_radps, tempLeft_degC, tempRight_degC, forceX_N, forceY_N, forceYRef_N, faultCode, engagementBlend, allocationError_N, voltageLeft_V, voltageRight_V, payoutLeft_m, payoutRight_m) where travel_m=blk_10.travel_m, vx_mps=blk_1.vx_mps, vRef_mps=blk_10.speedReference_mps, ax_mps2=blk_1.ax_mps2, y_m=blk_1.y_m, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps, tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, tensionRefLeft_N=blk_16.tensionRefLeft_N, tensionRefRight_N=blk_16.tensionRefRight_N, currentLeft_A=blk_31.actualCurrent_A, currentRight_A=blk_34.actualCurrent_A, omegaLeft_radps=blk_37.drumSpeed_radps, omegaRight_radps=blk_40.drumSpeed_radps, tempLeft_degC=blk_31.temperature_degC, tempRight_degC=blk_34.temperature_degC, forceX_N=blk_43.forceX_N, forceY_N=blk_43.forceY_N, forceYRef_N=blk_13.lateralForceReference_N, faultCode=blk_28.faultCode, engagementBlend=blk_16.engagementBlend, allocationError_N=blk_16.allocationError_N, voltageLeft_V=blk_31.commandVoltage_V, voltageRight_V=blk_34.commandVoltage_V, payoutLeft_m=blk_37.payout_m, payoutRight_m=blk_40.payout_m\"\nconnections: \n  - id: \"blk_34.commandVoltage_V -> blk_46.voltageRight_V\"\n  - id: \"blk_34.temperature_degC -> blk_28.tempRight_degC,blk_46.tempRight_degC\"\n  - id: \"blk_25.selectedCurrentRight_A -> blk_28.currentRight_A\"\n  - id: \"blk_25.selectedCurrentLeft_A -> blk_28.currentLeft_A\"\n  - id: \"blk_31.brakeTorque_Nm -> blk_37.brakeTorque_Nm\"\n  - id: \"blk_22.currentCommand_A -> blk_25.currentRightPI_A\"\n  - id: \"blk_19.currentCommand_A -> blk_25.currentLeftPI_A\"\n  - id: \"blk_16.engagementBlend -> blk_46.engagementBlend\"\n  - id: \"blk_28.faultCode -> blk_46.faultCode\"\n  - id: \"blk_16.tensionRefLeft_N -> blk_46.tensionRefLeft_N,blk_19.tensionReference_N\"\n  - id: \"blk_28.safeCurrentLeft_A -> blk_31.currentCommand_A\"\n  - id: \"blk_13.lateralForceReference_N -> blk_16.Fy_N,blk_46.forceYRef_N\"\n  - id: \"blk_10.speedReference_mps -> blk_46.vRef_mps\"\n  - id: \"blk_7.measured_yawRate_radps -> blk_13.yawRate_radps\"\n  - id: \"blk_7.measured_vy_mps -> blk_13.vy_mps\"\n  - id: \"blk_31.temperature_degC -> blk_28.tempLeft_degC,blk_46.tempLeft_degC\"\n  - id: \"blk_7.measured_y_m -> blk_13.y_m\"\n  - id: \"blk_7.measured_x_m -> blk_10.xMeasured_m\"\n  - id: \"blk_7.measured_tensionRight_N -> blk_22.tensionMeasured_N\"\n  - id: \"blk_40.payout_m -> blk_46.payoutRight_m\"\n  - id: \"blk_40.drumSpeed_radps -> blk_34.drumSpeed_radps,blk_46.omegaRight_radps,blk_28.omegaRight_radps\"\n  - id: \"blk_40.tension_N -> blk_43.tensionRight_N,blk_28.tensionRight_N,blk_46.tensionRight_N,blk_7.tensionRight_N\"\n  - id: \"blk_49.y1 -> blk_16.controlMode,blk_25.controlMode,blk_13.controlMode\"\n  - id: \"blk_37.payout_m -> blk_46.payoutLeft_m\"\n  - id: \"blk_37.drumSpeed_radps -> blk_28.omegaLeft_radps,blk_46.omegaLeft_radps,blk_31.drumSpeed_radps\"\n  - id: \"blk_4.uRy -> blk_43.uRy,blk_16.uRy\"\n  - id: \"blk_4.uRx -> blk_43.uRx,blk_16.uRx\"\n  - id: \"blk_28.safeCurrentRight_A -> blk_34.currentCommand_A\"\n  - id: \"blk_4.uLy -> blk_16.uLy,blk_43.uLy\"\n  - id: \"blk_37.tension_N -> blk_28.tensionLeft_N,blk_7.tensionLeft_N,blk_46.tensionLeft_N,blk_43.tensionLeft_N\"\n  - id: \"blk_16.tensionRefRight_N -> blk_46.tensionRefRight_N,blk_22.tensionReference_N\"\n  - id: \"blk_4.uLx -> blk_43.uLx,blk_16.uLx\"\n  - id: \"blk_7.measured_psi_rad -> blk_13.psi_rad\"\n  - id: \"blk_31.actualCurrent_A -> blk_46.currentLeft_A\"\n  - id: \"blk_4.lengthRateRight_mps -> blk_40.lengthRate_mps\"\n  - id: \"blk_7.measured_vx_mps -> blk_10.vxMeasured_mps\"\n  - id: \"blk_4.lengthRight_m -> blk_40.geometricLength_m\"\n  - id: \"blk_7.measured_tensionLeft_N -> blk_19.tensionMeasured_N\"\n  - id: \"blk_31.commandVoltage_V -> blk_46.voltageLeft_V\"\n  - id: \"blk_4.lengthLeft_m -> blk_37.geometricLength_m\"\n  - id: \"blk_4.xHook_m -> blk_16.xHook_m\"\n  - id: \"blk_16.allocationError_N -> blk_46.allocationError_N\"\n  - id: \"blk_1.yawRate_radps -> blk_7.yawRate_radps,blk_4.yawRate_radps,blk_46.yawRate_radps\"\n  - id: \"blk_1.y_m -> blk_46.y_m,blk_7.y_m,blk_4.y_m\"\n  - id: \"blk_1.vy_mps -> blk_46.vy_mps,blk_7.vy_mps,blk_4.vy_mps\"\n  - id: \"blk_1.x_m -> blk_4.x_m,blk_7.x_m\"\n  - id: \"blk_43.forceY_N -> blk_46.forceY_N,blk_1.cableForceY_N\"\n  - id: \"blk_1.ax_mps2 -> blk_46.ax_mps2\"\n  - id: \"blk_1.psi_rad -> blk_43.psi_rad,blk_46.psi_rad,blk_7.psi_rad,blk_4.psi_rad\"\n  - id: \"blk_4.lengthRateLeft_mps -> blk_37.lengthRate_mps\"\n  - id: \"blk_34.brakeTorque_Nm -> blk_40.brakeTorque_Nm\"\n  - id: \"blk_43.forceX_N -> blk_46.forceX_N,blk_1.cableForceX_N\"\n  - id: \"blk_43.yawMoment_Nm -> blk_1.yawMoment_Nm\"\n  - id: \"blk_10.longitudinalForceReference_N -> blk_16.FxBrake_N\"\n  - id: \"blk_34.actualCurrent_A -> blk_46.currentRight_A\"\n  - id: \"blk_1.vx_mps -> blk_46.vx_mps,blk_7.vx_mps,blk_4.vx_mps\"\n  - id: \"blk_10.travel_m -> blk_46.travel_m\"\nannotations: \n  - type: note\n    text: |\n      Detailed dual-brake arresting model\n      Mode 0: constant current | Mode 1: longitudinal tension control | Mode 2: active differential correction\n      Blue: physics  Yellow/orange: control  Magenta: electromagnetic brake  Red: safety\n      Change parameters only in detailed_arresting_params.m before editing individual blocks.\n\nblock_type_descriptions: \n  SubSystem: Group blocks into subsystem for model hierarchy",
+    "check": "status: warnings\ntotal_warnings: 8\nvalidation_scope: root\nchecks_run: \n  - unconnected_ports\n  - unconnected_lines\n  - stateflow_lint\n\nissues: \n  - severity: warning\n    type: unconnected_output\n    block: blk_1\n    blockName: Step01_UAV_Planar_Dynamics\n    blockPath: Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics\n    port: ay_mps2\n    port_type: output\n    message: \"Port 'ay_mps2' of block 'Step01_UAV_Planar_Dynamics' is not connected\"\n  - severity: warning\n    type: unconnected_output\n    block: blk_1\n    blockName: Step01_UAV_Planar_Dynamics\n    blockPath: Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics\n    port: yawAccel_radps2\n    port_type: output\n    message: \"Port 'yawAccel_radps2' of block 'Step01_UAV_Planar_Dynamics' is not connected\"\n  - severity: warning\n    type: unconnected_output\n    block: blk_4\n    blockName: Step02_Cable_Geometry\n    blockPath: Detailed_Dual_Brake_Arresting/Step02_Cable_Geometry\n    port: yHook_m\n    port_type: output\n    message: \"Port 'yHook_m' of block 'Step02_Cable_Geometry' is not connected\"\n  - severity: warning\n    type: unconnected_output\n    block: blk_31\n    blockName: Step11_Left_Brake_Actuator\n    blockPath: Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator\n    port: power_W\n    port_type: output\n    message: \"Port 'power_W' of block 'Step11_Left_Brake_Actuator' is not connected\"\n  - severity: warning\n    type: unconnected_output\n    block: blk_34\n    blockName: Step12_Right_Brake_Actuator\n    blockPath: Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator\n    port: power_W\n    port_type: output\n    message: \"Port 'power_W' of block 'Step12_Right_Brake_Actuator' is not connected\"\n  - severity: warning\n    type: unconnected_output\n    block: blk_37\n    blockName: Step13_Left_Cable_Drum\n    blockPath: Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum\n    port: extension_m\n    port_type: output\n    message: \"Port 'extension_m' of block 'Step13_Left_Cable_Drum' is not connected\"\n  - severity: warning\n    type: unconnected_output\n    block: blk_40\n    blockName: Step14_Right_Cable_Drum\n    blockPath: Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum\n    port: extension_m\n    port_type: output\n    message: \"Port 'extension_m' of block 'Step14_Right_Cable_Drum' is not connected\"\n  - severity: warning\n    type: unconnected_output\n    block: blk_43\n    blockName: Step15_Force_Resolution\n    blockPath: Detailed_Dual_Brake_Arresting/Step15_Force_Resolution\n    port: forceMagnitude_N\n    port_type: output\n    message: \"Port 'forceMagnitude_N' of block 'Step15_Force_Resolution' is not connected\""
+  },
+  {
+    "model": "EM_Arresting_PID_20kg",
+    "file": "D:\\masterdegree\\simulation\\simulink\\04_20kg_PI与PID对比\\02_模型与参数\\EM_Arresting_PID_20kg.slx",
+    "init": "",
+    "postload": "",
+    "cleanOpen": "错误使用 audit_red_blocks (第 15 行)\n计算在模块图 'EM_Arresting_PID_20kg' 的 \"配置参数\" 对话框中指定的 'StopTime' 的表达式 'P.stopTime' 时出错。\n原因:\n    错误使用 audit_red_blocks (第 15 行)\n    无法解析名称 'P.stopTime'。",
+    "correctParameters": "PASS",
+    "blocks": [
+      {
+        "sid": "EM_Arresting_PID_20kg:85",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Aircraft_Acceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.Ma"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:83",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Aircraft_Resultant_Force",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.FH"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:59",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Aircraft_Speed_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.V0",
+          "UpperSaturationLimit": "P.V0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:73",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Cable_Preload",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.tensionPreload"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:86",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Cable_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:72",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Damping_Tension",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableDamping"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:89",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Drum_Acceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.JDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:87",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Drum_Viscous_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "-P.BDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:68",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Drum_to_Payout_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:71",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Elastic_Tension",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableStiffness"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:66",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Geometric_Payout",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "sqrt(u^2+P.Lo^2)-P.Lo"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:65",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Geometry_Ratio",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u/sqrt(u^2+P.Lo^2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:62",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/PI_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "UpperSaturationLimit": "P.integratorLimit",
+          "LowerSaturationLimit": "-P.integratorLimit"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:58",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Position_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.x0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:78",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Wave_Damping",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "2*P.waveDamping*P.waveOmega"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:77",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Wave_Stiffness",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.waveOmega^2"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:63",
+        "path": "EM_Arresting_PID_20kg/Arresting_Plant/Wave_Tension_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.tensionPreload"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:102",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Filtered_Derivative_Torque",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Numerator": "[-P.pidKd*P.pidDerivativeFilter 0]",
+          "Denominator": "[1 P.pidDerivativeFilter]"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:41",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Geometry_Ratio",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u/sqrt(u^2+P.Lo^2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:40",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Initial_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.V0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:46",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Integral_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.pidKi"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:98",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Minimum_Braking_Gate",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.releaseMinimum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:37",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Normalize_Distance",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.xFinal"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:52",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Paper_Feedforward",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "0.5*(P.Ma*P.referenceAccel-P.FH)*sqrt(1+(P.Lo/u(1))^2)*P.rDrum+P.JDrum*u(2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:45",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Proportional_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.pidKp"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:50",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Reference_Drum_Accel",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:43",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Reference_Drum_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:49",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Reference_Payout_Accel",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u(1)/sqrt(u(1)^2+P.Lo^2)*P.referenceAccel+u(2)^2*P.Lo^2/(u(1)^2+P.Lo^2)^(3/2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:56",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Regularize_Position",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "LowerLimit": "P.xRegularization"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:94",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Release_Normalization",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.releaseDistance"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:97",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Release_Range",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1-P.releaseMinimum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:93",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Remaining_To_Stop",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "P.xFinal-u"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:100",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Stop_Speed_Normalization",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.stopReleaseSpeed"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PID_20kg:57",
+        "path": "EM_Arresting_PID_20kg/Reference_Controller/Torque_Limits",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.torqueMax",
+          "LowerLimit": "P.torqueMin"
+        }
+      }
+    ],
+    "structure": "status: ok\nmodel: EM_Arresting_PID_20kg\nscope: root\ntoken_estimate: 538\nblocks: \n  interface: \n    Outport: \n      - id: blk_27 #y1\n        Name: x_m\n      - id: blk_28 #y2\n        Name: Va_mps\n      - id: blk_29 #y3\n        Name: VaRef_mps\n      - id: blk_30 #y4\n        Name: Tension_N\n      - id: blk_31 #y5\n        Name: Accel_mps2\n      - id: blk_32 #y6\n        Name: Torque_Nm\n      - id: blk_33 #y7\n        Name: Omega_rps\n      - id: blk_34 #y8\n        Name: OmegaRef_rps\n      - id: blk_35 #y9\n        Name: Extension_m\n      - id: blk_90 #y10\n        Name: Payout_m\n      - id: blk_91 #y11\n        Name: FeedforwardTorque_Nm\n      - id: blk_92 #y12\n        Name: FeedbackTorque_Nm\n  algorithm: \n    - id: blk_14\n      Name: Arresting_Plant\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[x, Va, S, omega, xi, tension, accel, extension] = Arresting_Plant(Tcmd, xiDot) where Tcmd=blk_1.Tcmd, xiDot=blk_1.xiDot\"\n    - id: blk_1\n      Name: Reference_Controller\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[Tcmd, xiDot, VaRef, Tff, Tfb, omegaRef] = Reference_Controller(x, Va, omega, xi) where x=blk_14.x, Va=blk_14.Va, omega=blk_14.omega, xi=blk_14.xi\"\nconnections: \n  - id: \"blk_14.x -> blk_27.u1,blk_1.x\"\n    signal_name: aircraft_position\n  - id: \"blk_14.Va -> blk_28.u1,blk_1.Va\"\n    signal_name: aircraft_speed\n  - id: \"blk_14.omega -> blk_33.u1,blk_1.omega\"\n    signal_name: drum_speed\n  - id: \"blk_14.xi -> blk_1.xi\"\n  - id: \"blk_1.Tcmd -> blk_32.u1,blk_14.Tcmd\"\n    signal_name: motor_torque\n  - id: \"blk_1.xiDot -> blk_14.xiDot\"\n  - id: \"blk_1.VaRef -> blk_29.u1\"\n    signal_name: reference_speed\n  - id: \"blk_14.tension -> blk_30.u1\"\n    signal_name: cable_tension\n  - id: \"blk_14.accel -> blk_31.u1\"\n    signal_name: aircraft_accel\n  - id: \"blk_1.omegaRef -> blk_34.u1\"\n    signal_name: reference_drum_speed\n  - id: \"blk_14.extension -> blk_35.u1\"\n    signal_name: cable_extension\n  - id: \"blk_14.S -> blk_90.u1\"\n    signal_name: cable_payout\n  - id: \"blk_1.Tff -> blk_91.u1\"\n    signal_name: feedforward_torque\n  - id: \"blk_1.Tfb -> blk_92.u1\"\n    signal_name: feedback_torque\n\nblock_type_descriptions: \n  SubSystem: Group blocks into subsystem for model hierarchy",
+    "check": "status: healthy\nvalidation_scope: root\nchecks_run: \n  - unconnected_ports\n  - unconnected_lines\n  - stateflow_lint"
+  },
+  {
+    "model": "EM_Arresting_PI_20kg",
+    "file": "D:\\masterdegree\\simulation\\simulink\\04_20kg_PI与PID对比\\02_模型与参数\\EM_Arresting_PI_20kg.slx",
+    "init": "",
+    "postload": "",
+    "cleanOpen": "错误使用 audit_red_blocks (第 15 行)\n计算在模块图 'EM_Arresting_PI_20kg' 的 \"配置参数\" 对话框中指定的 'StopTime' 的表达式 'P.stopTime' 时出错。\n原因:\n    错误使用 audit_red_blocks (第 15 行)\n    无法解析名称 'P.stopTime'。",
+    "correctParameters": "PASS",
+    "blocks": [
+      {
+        "sid": "EM_Arresting_PI_20kg:85",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Aircraft_Acceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.Ma"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:83",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Aircraft_Resultant_Force",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.FH"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:59",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Aircraft_Speed_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.V0",
+          "UpperSaturationLimit": "P.V0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:73",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Cable_Preload",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.tensionPreload"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:86",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Cable_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:72",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Damping_Tension",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableDamping"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:89",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Drum_Acceleration",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.JDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:87",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Drum_Viscous_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "-P.BDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:68",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Drum_to_Payout_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:71",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Elastic_Tension",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableStiffness"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:66",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Geometric_Payout",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "sqrt(u^2+P.Lo^2)-P.Lo"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:65",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Geometry_Ratio",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u/sqrt(u^2+P.Lo^2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:62",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/PI_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "UpperSaturationLimit": "P.integratorLimit",
+          "LowerSaturationLimit": "-P.integratorLimit"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:58",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Position_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.x0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:78",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Wave_Damping",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "2*P.waveDamping*P.waveOmega"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:77",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Wave_Stiffness",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.waveOmega^2"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:63",
+        "path": "EM_Arresting_PI_20kg/Arresting_Plant/Wave_Tension_State",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.tensionPreload"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:41",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Geometry_Ratio",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u/sqrt(u^2+P.Lo^2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:40",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Initial_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.V0"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:46",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Integral_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.Ki"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:98",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Minimum_Braking_Gate",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.releaseMinimum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:37",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Normalize_Distance",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.xFinal"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:52",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Paper_Feedforward",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "0.5*(P.Ma*P.referenceAccel-P.FH)*sqrt(1+(P.Lo/u(1))^2)*P.rDrum+P.JDrum*u(2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:45",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Proportional_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.Kp"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:50",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Reference_Drum_Accel",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:43",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Reference_Drum_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.rDrum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:49",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Reference_Payout_Accel",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "u(1)/sqrt(u(1)^2+P.Lo^2)*P.referenceAccel+u(2)^2*P.Lo^2/(u(1)^2+P.Lo^2)^(3/2)"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:56",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Regularize_Position",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "LowerLimit": "P.xRegularization"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:94",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Release_Normalization",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.releaseDistance"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:97",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Release_Range",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1-P.releaseMinimum"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:93",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Remaining_To_Stop",
+        "type": "Fcn",
+        "foreground": "black",
+        "expressions": {
+          "Expr": "P.xFinal-u"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:100",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Stop_Speed_Normalization",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.stopReleaseSpeed"
+        }
+      },
+      {
+        "sid": "EM_Arresting_PI_20kg:57",
+        "path": "EM_Arresting_PI_20kg/Reference_Controller/Torque_Limits",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.torqueMax",
+          "LowerLimit": "P.torqueMin"
+        }
+      }
+    ],
+    "structure": "status: ok\nmodel: EM_Arresting_PI_20kg\nscope: root\ntoken_estimate: 537\nblocks: \n  interface: \n    Outport: \n      - id: blk_27 #y1\n        Name: x_m\n      - id: blk_28 #y2\n        Name: Va_mps\n      - id: blk_29 #y3\n        Name: VaRef_mps\n      - id: blk_30 #y4\n        Name: Tension_N\n      - id: blk_31 #y5\n        Name: Accel_mps2\n      - id: blk_32 #y6\n        Name: Torque_Nm\n      - id: blk_33 #y7\n        Name: Omega_rps\n      - id: blk_34 #y8\n        Name: OmegaRef_rps\n      - id: blk_35 #y9\n        Name: Extension_m\n      - id: blk_90 #y10\n        Name: Payout_m\n      - id: blk_91 #y11\n        Name: FeedforwardTorque_Nm\n      - id: blk_92 #y12\n        Name: FeedbackTorque_Nm\n  algorithm: \n    - id: blk_14\n      Name: Arresting_Plant\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[x, Va, S, omega, xi, tension, accel, extension] = Arresting_Plant(Tcmd, xiDot) where Tcmd=blk_1.Tcmd, xiDot=blk_1.xiDot\"\n    - id: blk_1\n      Name: Reference_Controller\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[Tcmd, xiDot, VaRef, Tff, Tfb, omegaRef] = Reference_Controller(x, Va, omega, xi) where x=blk_14.x, Va=blk_14.Va, omega=blk_14.omega, xi=blk_14.xi\"\nconnections: \n  - id: \"blk_14.x -> blk_27.u1,blk_1.x\"\n    signal_name: aircraft_position\n  - id: \"blk_14.Va -> blk_28.u1,blk_1.Va\"\n    signal_name: aircraft_speed\n  - id: \"blk_14.omega -> blk_33.u1,blk_1.omega\"\n    signal_name: drum_speed\n  - id: \"blk_14.xi -> blk_1.xi\"\n  - id: \"blk_1.Tcmd -> blk_32.u1,blk_14.Tcmd\"\n    signal_name: motor_torque\n  - id: \"blk_1.xiDot -> blk_14.xiDot\"\n  - id: \"blk_1.VaRef -> blk_29.u1\"\n    signal_name: reference_speed\n  - id: \"blk_14.tension -> blk_30.u1\"\n    signal_name: cable_tension\n  - id: \"blk_14.accel -> blk_31.u1\"\n    signal_name: aircraft_accel\n  - id: \"blk_1.omegaRef -> blk_34.u1\"\n    signal_name: reference_drum_speed\n  - id: \"blk_14.extension -> blk_35.u1\"\n    signal_name: cable_extension\n  - id: \"blk_14.S -> blk_90.u1\"\n    signal_name: cable_payout\n  - id: \"blk_1.Tff -> blk_91.u1\"\n    signal_name: feedforward_torque\n  - id: \"blk_1.Tfb -> blk_92.u1\"\n    signal_name: feedback_torque\n\nblock_type_descriptions: \n  SubSystem: Group blocks into subsystem for model hierarchy",
+    "check": "status: healthy\nvalidation_scope: root\nchecks_run: \n  - unconnected_ports\n  - unconnected_lines\n  - stateflow_lint"
+  },
+  {
+    "model": "Arresting_Advanced_Control",
+    "file": "D:\\masterdegree\\simulation\\simulink\\05_控制方法进阶\\02_模型与程序\\Arresting_Advanced_Control.slx",
+    "init": "[P,C]=advanced_initialize();",
+    "postload": "",
+    "cleanOpen": "PASS",
+    "correctParameters": "PASS",
+    "blocks": [
+      {
+        "sid": "Arresting_Advanced_Control:298",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/Aircraft_Moving",
+        "type": "SubSystem",
+        "foreground": "black",
+        "expressions": {
+          "const": "P.stopSpeedThreshold_mps"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:302",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/Inverse_Mass_X",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.mass_kg"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:307",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/Inverse_Mass_Y",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.mass_kg"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:312",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/Inverse_Yaw_Inertia",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.yawInertia_kgm2"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:305",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/Lateral_Damping",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.lateralDamping_Nspm"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:300",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/Longitudinal_Drag",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.longitudinalViscous_Nspm"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:297",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/Rolling_Force",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "-P.rollingResistanceCoeff*P.mass_kg*P.gravity_mps2"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:310",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/Yaw_Damping",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.yawDamping_NmspRad"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:314",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/psi",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialYaw_rad"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:303",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/vx",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialSpeed_mps"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:308",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/vy",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialLateralSpeed_mps"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:304",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/x",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialCGX_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:309",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/y",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialLateralPosition_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:313",
+        "path": "Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics/yawRate",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.initialYawRate_radps"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:80",
+        "path": "Arresting_Advanced_Control/Step03_Sensors/Sample_State_3",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:81",
+        "path": "Arresting_Advanced_Control/Step03_Sensors/Sample_State_4",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:82",
+        "path": "Arresting_Advanced_Control/Step03_Sensors/Sample_State_5",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:83",
+        "path": "Arresting_Advanced_Control/Step03_Sensors/Sample_State_6",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:84",
+        "path": "Arresting_Advanced_Control/Step03_Sensors/Sample_State_7",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:85",
+        "path": "Arresting_Advanced_Control/Step03_Sensors/Sample_State_8",
+        "type": "ZeroOrderHold",
+        "foreground": "black",
+        "expressions": {
+          "SampleTime": "P.controllerSampleTime_s"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:78",
+        "path": "Arresting_Advanced_Control/Step03_Sensors/Tension_LPF_1",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Denominator": "[P.tensionSensorTimeConstant_s 1]"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:79",
+        "path": "Arresting_Advanced_Control/Step03_Sensors/Tension_LPF_2",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Denominator": "[P.tensionSensorTimeConstant_s 1]"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:191",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Actual_Current_Limit",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.controllerRatedCurrent_A"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:197",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Ambient_Temperature",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.ambientTemperature_degC"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:202",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Brake_Temperature",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.brakeInitialTemperature_degC"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:189",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Command_Slew_Limit",
+        "type": "RateLimiter",
+        "foreground": "black",
+        "expressions": {
+          "RisingSlewLimit": "P.currentRiseRate_Aps",
+          "FallingSlewLimit": "P.currentFallRate_Aps"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:199",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Cooling_Conductance",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.brakeThermalResistance_KpW"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:190",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Current_Dynamics",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Denominator": "[P.currentActuatorTimeConstant_s 1]"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:203",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Current_to_0_5V",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.commandVoltageMax_V/P.controllerRatedCurrent_A"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:201",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Inverse_Thermal_Capacity",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.brakeThermalCapacity_JpK"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:193",
+        "path": "Arresting_Advanced_Control/Step11_Left_Brake_Actuator/Torque_Map_2D",
+        "type": "Lookup_n-D",
+        "foreground": "black",
+        "expressions": {
+          "BreakpointsForDimension1": "P.currentBreakpoints_A",
+          "BreakpointsForDimension2": "P.speedBreakpoints_radps",
+          "Table": "P.brakeTorqueTable_Nm"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:214",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Actual_Current_Limit",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.controllerRatedCurrent_A"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:220",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Ambient_Temperature",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.ambientTemperature_degC"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:225",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Brake_Temperature",
+        "type": "Integrator",
+        "foreground": "black",
+        "expressions": {
+          "InitialCondition": "P.brakeInitialTemperature_degC"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:212",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Command_Slew_Limit",
+        "type": "RateLimiter",
+        "foreground": "black",
+        "expressions": {
+          "RisingSlewLimit": "P.currentRiseRate_Aps",
+          "FallingSlewLimit": "P.currentFallRate_Aps"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:222",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Cooling_Conductance",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.brakeThermalResistance_KpW"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:213",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Current_Dynamics",
+        "type": "TransferFcn",
+        "foreground": "black",
+        "expressions": {
+          "Denominator": "[P.currentActuatorTimeConstant_s 1]"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:226",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Current_to_0_5V",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.commandVoltageMax_V/P.controllerRatedCurrent_A"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:224",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Inverse_Thermal_Capacity",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.brakeThermalCapacity_JpK"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:216",
+        "path": "Arresting_Advanced_Control/Step12_Right_Brake_Actuator/Torque_Map_2D",
+        "type": "Lookup_n-D",
+        "foreground": "black",
+        "expressions": {
+          "BreakpointsForDimension1": "P.currentBreakpoints_A",
+          "BreakpointsForDimension2": "P.speedBreakpoints_radps",
+          "Table": "P.brakeTorqueTable_Nm"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:241",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Damping_Force",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableDamping_Nspm"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:239",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Drum_Surface_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:238",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Elastic_Force",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableStiffness_Npm"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:236",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Initial_Rest_Length",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.cableRestLeft_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:247",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Inverse_Drum_Inertia",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.drumInertia_kgm2"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:249",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Payout_Rate",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:243",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Tension_Only_Cable",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.cableTensionNumericalMax_N"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:244",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Tension_to_Drum_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:245",
+        "path": "Arresting_Advanced_Control/Step13_Left_Cable_Drum/Viscous_Drum_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumViscous_NmspRad"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:264",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Damping_Force",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableDamping_Nspm"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:262",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Drum_Surface_Speed",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:261",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Elastic_Force",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.cableStiffness_Npm"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:259",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Initial_Rest_Length",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.cableRestRight_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:270",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Inverse_Drum_Inertia",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "1/P.drumInertia_kgm2"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:272",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Payout_Rate",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:266",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Tension_Only_Cable",
+        "type": "Saturate",
+        "foreground": "black",
+        "expressions": {
+          "UpperLimit": "P.cableTensionNumericalMax_N"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:267",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Tension_to_Drum_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumRadius_m"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:268",
+        "path": "Arresting_Advanced_Control/Step14_Right_Cable_Drum/Viscous_Drum_Torque",
+        "type": "Gain",
+        "foreground": "black",
+        "expressions": {
+          "Gain": "P.drumViscous_NmspRad"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:377",
+        "path": "Arresting_Advanced_Control/Test_Lateral_Disturbance",
+        "type": "Constant",
+        "foreground": "black",
+        "expressions": {
+          "Value": "P.externalLateralForce_N"
+        }
+      },
+      {
+        "sid": "Arresting_Advanced_Control:365",
+        "path": "Arresting_Advanced_Control/Travel_From_CG",
+        "type": "Bias",
+        "foreground": "black",
+        "expressions": {
+          "Bias": "-P.initialCGX_m"
+        }
+      }
+    ],
+    "structure": "status: ok\nmodel: Arresting_Advanced_Control\nscope: root\ntoken_estimate: 7050\nblocks: \n  algorithm: \n    - id: blk_378\n      Name: Cable_And_Test_Force\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 + u2 where u1=blk_43.forceY_N, u2=blk_380.y1\"\n    - id: blk_363\n      Name: Commands_And_References\n      BlockType: Demux\n      derived_info: \n        expression: \"[y1, y2, y3, y4, y5, y6, y7, y8, y9] = u1 where u1=blk_358.commandsAndReferences\"\n    - id: blk_364\n      Name: Controller_Diagnostics\n      BlockType: ToWorkspace\n      derived_info: \n        expression: ToWorkspace(u1) where u1=blk_358.commandsAndReferences\n    - id: blk_366\n      Name: Diagnostics_Observed\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_363.y9\n    - id: blk_357\n      Name: Measured_State\n      BlockType: Mux\n      derived_info: \n        expression: \"y1 = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12] where u1=blk_382.y1, u2=blk_384.y1, u3=blk_386.y1, u4=blk_388.y1, u5=blk_390.y1, u6=blk_392.y1, u7=blk_394.y1, u8=blk_396.y1, u9=blk_398.y1, u10=blk_400.y1, u11=blk_402.y1, u12=blk_404.y1\"\n    - id: blk_380\n      Name: Route_Cable_And_Test_Force_2\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_382\n      Name: Route_Measured_State_1\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_400\n      Name: Route_Measured_State_10\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_402\n      Name: Route_Measured_State_11\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_404\n      Name: Route_Measured_State_12\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_384\n      Name: Route_Measured_State_2\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_386\n      Name: Route_Measured_State_3\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_388\n      Name: Route_Measured_State_4\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_390\n      Name: Route_Measured_State_5\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_392\n      Name: Route_Measured_State_6\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_394\n      Name: Route_Measured_State_7\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_396\n      Name: Route_Measured_State_8\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_398\n      Name: Route_Measured_State_9\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_379\n      Name: Route_Source_1\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_377.y1\n    - id: blk_397\n      Name: Route_Source_10\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_37.drumSpeed_radps\n    - id: blk_399\n      Name: Route_Source_11\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_40.drumSpeed_radps\n    - id: blk_401\n      Name: Route_Source_12\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_31.temperature_degC\n    - id: blk_403\n      Name: Route_Source_13\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_34.temperature_degC\n    - id: blk_405\n      Name: Route_Source_14\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_37.tension_N\n    - id: blk_407\n      Name: Route_Source_15\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_40.tension_N\n    - id: blk_381\n      Name: Route_Source_2\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_7.measured_tensionLeft_N\n    - id: blk_415\n      Name: Route_Source_22\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_4.lengthLeft_m\n    - id: blk_417\n      Name: Route_Source_23\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_4.lengthRateLeft_mps\n    - id: blk_419\n      Name: Route_Source_24\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_4.lengthRight_m\n    - id: blk_421\n      Name: Route_Source_25\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_4.lengthRateRight_mps\n    - id: blk_423\n      Name: Route_Source_26\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_4.uLx\n    - id: blk_425\n      Name: Route_Source_27\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_4.uLy\n    - id: blk_427\n      Name: Route_Source_28\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_4.uRx\n    - id: blk_429\n      Name: Route_Source_29\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_4.uRy\n    - id: blk_383\n      Name: Route_Source_3\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_7.measured_tensionRight_N\n    - id: blk_431\n      Name: Route_Source_30\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_1.psi_rad\n    - id: blk_433\n      Name: Route_Source_31\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_365.y1\n    - id: blk_435\n      Name: Route_Source_32\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_1.vx_mps\n    - id: blk_437\n      Name: Route_Source_33\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_363.y5\n    - id: blk_439\n      Name: Route_Source_34\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_1.ax_mps2\n    - id: blk_441\n      Name: Route_Source_35\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_1.y_m\n    - id: blk_443\n      Name: Route_Source_36\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_1.vy_mps\n    - id: blk_446\n      Name: Route_Source_38\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_1.yawRate_radps\n    - id: blk_385\n      Name: Route_Source_4\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_7.measured_x_m\n    - id: blk_450\n      Name: Route_Source_41\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_363.y3\n    - id: blk_452\n      Name: Route_Source_42\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_363.y4\n    - id: blk_454\n      Name: Route_Source_43\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_31.actualCurrent_A\n    - id: blk_456\n      Name: Route_Source_44\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_34.actualCurrent_A\n    - id: blk_462\n      Name: Route_Source_49\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_43.forceX_N\n    - id: blk_387\n      Name: Route_Source_5\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_7.measured_y_m\n    - id: blk_464\n      Name: Route_Source_50\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_43.forceY_N\n    - id: blk_466\n      Name: Route_Source_51\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_363.y6\n    - id: blk_468\n      Name: Route_Source_52\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_28.faultCode\n    - id: blk_470\n      Name: Route_Source_53\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_363.y7\n    - id: blk_472\n      Name: Route_Source_54\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_363.y8\n    - id: blk_474\n      Name: Route_Source_55\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_31.commandVoltage_V\n    - id: blk_476\n      Name: Route_Source_56\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_34.commandVoltage_V\n    - id: blk_478\n      Name: Route_Source_57\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_37.payout_m\n    - id: blk_480\n      Name: Route_Source_58\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_40.payout_m\n    - id: blk_389\n      Name: Route_Source_6\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_7.measured_vx_mps\n    - id: blk_391\n      Name: Route_Source_7\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_7.measured_vy_mps\n    - id: blk_393\n      Name: Route_Source_8\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_7.measured_psi_rad\n    - id: blk_395\n      Name: Route_Source_9\n      BlockType: Goto\n      derived_info: \n        expression: Goto(u1) where u1=blk_7.measured_yawRate_radps\n    - id: blk_406\n      Name: Route_Step10_Safety_Limiter_3\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_408\n      Name: Route_Step10_Safety_Limiter_4\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_409\n      Name: Route_Step10_Safety_Limiter_5\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_410\n      Name: Route_Step10_Safety_Limiter_6\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_411\n      Name: Route_Step10_Safety_Limiter_7\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_412\n      Name: Route_Step10_Safety_Limiter_8\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_413\n      Name: Route_Step11_Left_Brake_Actuator_2\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_414\n      Name: Route_Step12_Right_Brake_Actuator_2\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_416\n      Name: Route_Step13_Left_Cable_Drum_1\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_418\n      Name: Route_Step13_Left_Cable_Drum_2\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_420\n      Name: Route_Step14_Right_Cable_Drum_1\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_422\n      Name: Route_Step14_Right_Cable_Drum_2\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_424\n      Name: Route_Step15_Force_Resolution_3\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_426\n      Name: Route_Step15_Force_Resolution_4\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_428\n      Name: Route_Step15_Force_Resolution_5\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_430\n      Name: Route_Step15_Force_Resolution_6\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_432\n      Name: Route_Step15_Force_Resolution_7\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_434\n      Name: Route_Step16_Data_Logging_1\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_449\n      Name: Route_Step16_Data_Logging_10\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_451\n      Name: Route_Step16_Data_Logging_11\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_453\n      Name: Route_Step16_Data_Logging_12\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_455\n      Name: Route_Step16_Data_Logging_13\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_457\n      Name: Route_Step16_Data_Logging_14\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_458\n      Name: Route_Step16_Data_Logging_15\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_459\n      Name: Route_Step16_Data_Logging_16\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_460\n      Name: Route_Step16_Data_Logging_17\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_461\n      Name: Route_Step16_Data_Logging_18\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_463\n      Name: Route_Step16_Data_Logging_19\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_436\n      Name: Route_Step16_Data_Logging_2\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_465\n      Name: Route_Step16_Data_Logging_20\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_467\n      Name: Route_Step16_Data_Logging_21\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_469\n      Name: Route_Step16_Data_Logging_22\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_471\n      Name: Route_Step16_Data_Logging_23\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_473\n      Name: Route_Step16_Data_Logging_24\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_475\n      Name: Route_Step16_Data_Logging_25\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_477\n      Name: Route_Step16_Data_Logging_26\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_479\n      Name: Route_Step16_Data_Logging_27\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_481\n      Name: Route_Step16_Data_Logging_28\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_438\n      Name: Route_Step16_Data_Logging_3\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_440\n      Name: Route_Step16_Data_Logging_4\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_442\n      Name: Route_Step16_Data_Logging_5\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_444\n      Name: Route_Step16_Data_Logging_6\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_445\n      Name: Route_Step16_Data_Logging_7\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_447\n      Name: Route_Step16_Data_Logging_8\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_448\n      Name: Route_Step16_Data_Logging_9\n      BlockType: From\n      derived_info: \n        expression: y1 = From()\n    - id: blk_1\n      Name: Step01_UAV_Planar_Dynamics\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps, ax_mps2, ay_mps2, yawAccel_radps2] = Step01_UAV_Planar_Dynamics(cableForceX_N, cableForceY_N, yawMoment_Nm) where cableForceX_N=blk_43.forceX_N, cableForceY_N=blk_378.y1, yawMoment_Nm=blk_43.yawMoment_Nm\"\n    - id: blk_4\n      Name: Step02_Cable_Geometry\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[lengthLeft_m, lengthRight_m, lengthRateLeft_mps, lengthRateRight_mps, uLx, uLy, uRx, uRy, xHook_m, yHook_m] = Step02_Cable_Geometry(x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps) where x_m=blk_1.x_m, y_m=blk_1.y_m, vx_mps=blk_1.vx_mps, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps\"\n    - id: blk_7\n      Name: Step03_Sensors\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[measured_tensionLeft_N, measured_tensionRight_N, measured_x_m, measured_y_m, measured_vx_mps, measured_vy_mps, measured_psi_rad, measured_yawRate_radps] = Step03_Sensors(tensionLeft_N, tensionRight_N, x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps) where tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, x_m=blk_1.x_m, y_m=blk_1.y_m, vx_mps=blk_1.vx_mps, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps\"\n    - id: blk_358\n      Name: Step04_Advanced_Controller\n      BlockType: SubSystem\n      derived_info: \n        expression: commandsAndReferences = Step04_Advanced_Controller(measuredState) where measuredState=blk_357.y1\n    - id: blk_28\n      Name: Step10_Safety_Limiter\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[safeCurrentLeft_A, safeCurrentRight_A, faultCode] = Step10_Safety_Limiter(currentLeft_A, currentRight_A, tensionLeft_N, tensionRight_N, omegaLeft_radps, omegaRight_radps, tempLeft_degC, tempRight_degC) where currentLeft_A=blk_363.y1, currentRight_A=blk_363.y2, tensionLeft_N=blk_406.y1, tensionRight_N=blk_408.y1, omegaLeft_radps=blk_409.y1, omegaRight_radps=blk_410.y1, tempLeft_degC=blk_411.y1, tempRight_degC=blk_412.y1\"\n    - id: blk_31\n      Name: Step11_Left_Brake_Actuator\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[actualCurrent_A, brakeTorque_Nm, temperature_degC, power_W, commandVoltage_V] = Step11_Left_Brake_Actuator(currentCommand_A, drumSpeed_radps) where currentCommand_A=blk_28.safeCurrentLeft_A, drumSpeed_radps=blk_413.y1\"\n    - id: blk_34\n      Name: Step12_Right_Brake_Actuator\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[actualCurrent_A, brakeTorque_Nm, temperature_degC, power_W, commandVoltage_V] = Step12_Right_Brake_Actuator(currentCommand_A, drumSpeed_radps) where currentCommand_A=blk_28.safeCurrentRight_A, drumSpeed_radps=blk_414.y1\"\n    - id: blk_37\n      Name: Step13_Left_Cable_Drum\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[tension_N, drumSpeed_radps, payout_m, extension_m] = Step13_Left_Cable_Drum(geometricLength_m, lengthRate_mps, brakeTorque_Nm) where geometricLength_m=blk_416.y1, lengthRate_mps=blk_418.y1, brakeTorque_Nm=blk_31.brakeTorque_Nm\"\n    - id: blk_40\n      Name: Step14_Right_Cable_Drum\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[tension_N, drumSpeed_radps, payout_m, extension_m] = Step14_Right_Cable_Drum(geometricLength_m, lengthRate_mps, brakeTorque_Nm) where geometricLength_m=blk_420.y1, lengthRate_mps=blk_422.y1, brakeTorque_Nm=blk_34.brakeTorque_Nm\"\n    - id: blk_43\n      Name: Step15_Force_Resolution\n      BlockType: SubSystem\n      derived_info: \n        expression: \"[forceX_N, forceY_N, yawMoment_Nm, forceMagnitude_N] = Step15_Force_Resolution(tensionLeft_N, tensionRight_N, uLx, uLy, uRx, uRy, psi_rad) where tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, uLx=blk_424.y1, uLy=blk_426.y1, uRx=blk_428.y1, uRy=blk_430.y1, psi_rad=blk_432.y1\"\n    - id: blk_46\n      Name: Step16_Data_Logging\n      BlockType: SubSystem\n      derived_info: \n        expression: \"Step16_Data_Logging(travel_m, vx_mps, vRef_mps, ax_mps2, y_m, vy_mps, psi_rad, yawRate_radps, tensionLeft_N, tensionRight_N, tensionRefLeft_N, tensionRefRight_N, currentLeft_A, currentRight_A, omegaLeft_radps, omegaRight_radps, tempLeft_degC, tempRight_degC, forceX_N, forceY_N, forceYRef_N, faultCode, engagementBlend, allocationError_N, voltageLeft_V, voltageRight_V, payoutLeft_m, payoutRight_m) where travel_m=blk_434.y1, vx_mps=blk_436.y1, vRef_mps=blk_438.y1, ax_mps2=blk_440.y1, y_m=blk_442.y1, vy_mps=blk_444.y1, psi_rad=blk_445.y1, yawRate_radps=blk_447.y1, tensionLeft_N=blk_448.y1, tensionRight_N=blk_449.y1, tensionRefLeft_N=blk_451.y1, tensionRefRight_N=blk_453.y1, currentLeft_A=blk_455.y1, currentRight_A=blk_457.y1, omegaLeft_radps=blk_458.y1, omegaRight_radps=blk_459.y1, tempLeft_degC=blk_460.y1, tempRight_degC=blk_461.y1, forceX_N=blk_463.y1, forceY_N=blk_465.y1, forceYRef_N=blk_467.y1, faultCode=blk_469.y1, engagementBlend=blk_471.y1, allocationError_N=blk_473.y1, voltageLeft_V=blk_475.y1, voltageRight_V=blk_477.y1, payoutLeft_m=blk_479.y1, payoutRight_m=blk_481.y1\"\n    - id: blk_377\n      Name: Test_Lateral_Disturbance\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.externalLateralForce_N\n    - id: blk_365\n      Name: Travel_From_CG\n      BlockType: Bias\n      derived_info: \n        expression: y1 = Bias(u1) where u1=blk_1.x_m\n    - id: blk_372\n      Name: unused_100_4\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_31.power_W\n    - id: blk_373\n      Name: unused_123_4\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_34.power_W\n    - id: blk_374\n      Name: unused_146_4\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_37.extension_m\n    - id: blk_375\n      Name: unused_169_4\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_40.extension_m\n    - id: blk_376\n      Name: unused_192_4\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_43.forceMagnitude_N\n    - id: blk_371\n      Name: unused_36_10\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_4.yHook_m\n    - id: blk_370\n      Name: unused_36_9\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_4.xHook_m\n    - id: blk_368\n      Name: unused_5_8\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_1.ay_mps2\n    - id: blk_369\n      Name: unused_5_9\n      BlockType: Terminator\n      derived_info: \n        expression: Terminator(u1) where u1=blk_1.yawAccel_radps2\nconnections: \n  - id: \"blk_4.xHook_m -> blk_370.u1\"\n  - id: \"blk_4.uLx -> blk_423.u1\"\n  - id: \"blk_4.lengthRateRight_mps -> blk_421.u1\"\n  - id: \"blk_4.lengthLeft_m -> blk_415.u1\"\n  - id: \"blk_7.measured_yawRate_radps -> blk_395.u1\"\n  - id: \"blk_7.measured_psi_rad -> blk_393.u1\"\n  - id: \"blk_7.measured_vy_mps -> blk_391.u1\"\n  - id: \"blk_7.measured_vx_mps -> blk_389.u1\"\n  - id: \"blk_7.measured_tensionRight_N -> blk_383.u1\"\n  - id: \"blk_365.y1 -> blk_433.u1\"\n  - id: \"blk_1.yawAccel_radps2 -> blk_369.u1\"\n  - id: \"blk_7.measured_y_m -> blk_387.u1\"\n  - id: \"blk_1.ay_mps2 -> blk_368.u1\"\n  - id: \"blk_1.ax_mps2 -> blk_439.u1\"\n  - id: \"blk_1.yawRate_radps -> blk_446.u1,blk_7.yawRate_radps,blk_4.yawRate_radps\"\n  - id: \"blk_1.psi_rad -> blk_7.psi_rad,blk_4.psi_rad,blk_431.u1\"\n  - id: \"blk_1.vy_mps -> blk_7.vy_mps,blk_4.vy_mps,blk_443.u1\"\n  - id: \"blk_1.vx_mps -> blk_4.vx_mps,blk_7.vx_mps,blk_435.u1\"\n  - id: \"blk_1.y_m -> blk_4.y_m,blk_7.y_m,blk_441.u1\"\n  - id: \"blk_1.x_m -> blk_7.x_m,blk_4.x_m,blk_365.u1\"\n  - id: \"blk_378.y1 -> blk_1.cableForceY_N\"\n  - id: \"blk_43.yawMoment_Nm -> blk_1.yawMoment_Nm\"\n  - id: \"blk_43.forceY_N -> blk_378.u1,blk_464.u1\"\n  - id: \"blk_380.y1 -> blk_378.u2\"\n  - id: \"blk_432.y1 -> blk_43.psi_rad\"\n  - id: \"blk_4.lengthRight_m -> blk_419.u1\"\n  - id: \"blk_430.y1 -> blk_43.uRy\"\n  - id: \"blk_4.uLy -> blk_425.u1\"\n  - id: \"blk_428.y1 -> blk_43.uRx\"\n  - id: \"blk_426.y1 -> blk_43.uLy\"\n  - id: \"blk_424.y1 -> blk_43.uLx\"\n  - id: \"blk_40.extension_m -> blk_375.u1\"\n  - id: \"blk_40.drumSpeed_radps -> blk_399.u1\"\n  - id: \"blk_40.tension_N -> blk_43.tensionRight_N,blk_7.tensionRight_N,blk_407.u1\"\n  - id: \"blk_37.extension_m -> blk_374.u1\"\n  - id: \"blk_37.payout_m -> blk_478.u1\"\n  - id: \"blk_37.drumSpeed_radps -> blk_397.u1\"\n  - id: \"blk_37.tension_N -> blk_43.tensionLeft_N,blk_405.u1,blk_7.tensionLeft_N\"\n  - id: \"blk_34.commandVoltage_V -> blk_476.u1\"\n  - id: \"blk_34.power_W -> blk_373.u1\"\n  - id: \"blk_34.brakeTorque_Nm -> blk_40.brakeTorque_Nm\"\n  - id: \"blk_31.commandVoltage_V -> blk_474.u1\"\n  - id: \"blk_31.brakeTorque_Nm -> blk_37.brakeTorque_Nm\"\n  - id: \"blk_4.uRy -> blk_429.u1\"\n  - id: \"blk_31.actualCurrent_A -> blk_454.u1\"\n  - id: \"blk_43.forceX_N -> blk_462.u1,blk_1.cableForceX_N\"\n  - id: \"blk_422.y1 -> blk_40.lengthRate_mps\"\n  - id: \"blk_420.y1 -> blk_40.geometricLength_m\"\n  - id: \"blk_418.y1 -> blk_37.lengthRate_mps\"\n  - id: \"blk_416.y1 -> blk_37.geometricLength_m\"\n  - id: \"blk_34.actualCurrent_A -> blk_456.u1\"\n  - id: \"blk_414.y1 -> blk_34.drumSpeed_radps\"\n  - id: \"blk_28.safeCurrentRight_A -> blk_34.currentCommand_A\"\n  - id: \"blk_28.safeCurrentLeft_A -> blk_31.currentCommand_A\"\n  - id: \"blk_363.y9 -> blk_366.u1\"\n  - id: \"blk_363.y8 -> blk_472.u1\"\n  - id: \"blk_363.y7 -> blk_470.u1\"\n  - id: \"blk_363.y6 -> blk_466.u1\"\n  - id: \"blk_363.y4 -> blk_452.u1\"\n  - id: \"blk_363.y3 -> blk_450.u1\"\n  - id: \"blk_43.forceMagnitude_N -> blk_376.u1\"\n  - id: \"blk_363.y2 -> blk_28.currentRight_A\"\n  - id: \"blk_363.y1 -> blk_28.currentLeft_A\"\n  - id: \"blk_363.y5 -> blk_437.u1\"\n  - id: \"blk_408.y1 -> blk_28.tensionRight_N\"\n  - id: \"blk_410.y1 -> blk_28.omegaRight_radps\"\n  - id: \"blk_412.y1 -> blk_28.tempRight_degC\"\n  - id: \"blk_406.y1 -> blk_28.tensionLeft_N\"\n  - id: \"blk_40.payout_m -> blk_480.u1\"\n  - id: \"blk_409.y1 -> blk_28.omegaLeft_radps\"\n  - id: \"blk_411.y1 -> blk_28.tempLeft_degC\"\n  - id: \"blk_413.y1 -> blk_31.drumSpeed_radps\"\n  - id: \"blk_358.commandsAndReferences -> blk_363.u1,blk_364.u1\"\n  - id: \"blk_357.y1 -> blk_358.measuredState\"\n  - id: \"blk_28.faultCode -> blk_468.u1\"\n  - id: \"blk_394.y1 -> blk_357.u7\"\n  - id: \"blk_31.temperature_degC -> blk_401.u1\"\n  - id: \"blk_398.y1 -> blk_357.u9\"\n  - id: \"blk_4.lengthRateLeft_mps -> blk_417.u1\"\n  - id: \"blk_392.y1 -> blk_357.u6\"\n  - id: \"blk_396.y1 -> blk_357.u8\"\n  - id: \"blk_4.uRx -> blk_427.u1\"\n  - id: \"blk_386.y1 -> blk_357.u3\"\n  - id: \"blk_390.y1 -> blk_357.u5\"\n  - id: \"blk_400.y1 -> blk_357.u10\"\n  - id: \"blk_404.y1 -> blk_357.u12\"\n  - id: \"blk_382.y1 -> blk_357.u1\"\n  - id: \"blk_34.temperature_degC -> blk_403.u1\"\n  - id: \"blk_384.y1 -> blk_357.u2\"\n  - id: \"blk_388.y1 -> blk_357.u4\"\n  - id: \"blk_402.y1 -> blk_357.u11\"\n  - id: \"blk_469.y1 -> blk_46.faultCode\"\n  - id: \"blk_473.y1 -> blk_46.allocationError_N\"\n  - id: \"blk_477.y1 -> blk_46.voltageRight_V\"\n  - id: \"blk_481.y1 -> blk_46.payoutRight_m\"\n  - id: \"blk_458.y1 -> blk_46.omegaLeft_radps\"\n  - id: \"blk_460.y1 -> blk_46.tempLeft_degC\"\n  - id: \"blk_463.y1 -> blk_46.forceX_N\"\n  - id: \"blk_465.y1 -> blk_46.forceY_N\"\n  - id: \"blk_449.y1 -> blk_46.tensionRight_N\"\n  - id: \"blk_31.power_W -> blk_372.u1\"\n  - id: \"blk_4.yHook_m -> blk_371.u1\"\n  - id: \"blk_453.y1 -> blk_46.tensionRefRight_N\"\n  - id: \"blk_457.y1 -> blk_46.currentRight_A\"\n  - id: \"blk_438.y1 -> blk_46.vRef_mps\"\n  - id: \"blk_471.y1 -> blk_46.engagementBlend\"\n  - id: \"blk_475.y1 -> blk_46.voltageLeft_V\"\n  - id: \"blk_479.y1 -> blk_46.payoutLeft_m\"\n  - id: \"blk_436.y1 -> blk_46.vx_mps\"\n  - id: \"blk_459.y1 -> blk_46.omegaRight_radps\"\n  - id: \"blk_461.y1 -> blk_46.tempRight_degC\"\n  - id: \"blk_467.y1 -> blk_46.forceYRef_N\"\n  - id: \"blk_434.y1 -> blk_46.travel_m\"\n  - id: \"blk_451.y1 -> blk_46.tensionRefLeft_N\"\n  - id: \"blk_455.y1 -> blk_46.currentLeft_A\"\n  - id: \"blk_440.y1 -> blk_46.ax_mps2\"\n  - id: \"blk_377.y1 -> blk_379.u1\"\n  - id: \"blk_447.y1 -> blk_46.yawRate_radps\"\n  - id: \"blk_7.measured_x_m -> blk_385.u1\"\n  - id: \"blk_442.y1 -> blk_46.y_m\"\n  - id: \"blk_448.y1 -> blk_46.tensionLeft_N\"\n  - id: \"blk_444.y1 -> blk_46.vy_mps\"\n  - id: \"blk_445.y1 -> blk_46.psi_rad\"\n  - id: \"blk_7.measured_tensionLeft_N -> blk_381.u1\"\nannotations: \n  - type: note\n    text: |\n      Advanced dual-brake arresting control comparison\n      C.method: 0 Fixed PI | 1 Smooth PI | 2 Scheduled PI | 3 LQR | 4 LQI | 5 Constrained MPC\n      Inner control 5 ms; MPC 50 ms; nonlinear physical plant inherited from stage03\n      Use START_05 or start_advanced_control. Parameters: advanced_params / advanced_control_config.\n\nblock_type_descriptions: \n  ToWorkspace: Write data to workspace variable\n  Terminator: Terminate unconnected output port\n  From: Accept signal from Goto block\n  Goto: Send signal to From blocks without connecting lines\n  SubSystem: Group blocks into subsystem for model hierarchy\n  Bias: Add constant bias to input signal",
+    "check": "status: healthy\nvalidation_scope: root\nchecks_run: \n  - unconnected_ports\n  - unconnected_lines\n  - stateflow_lint"
+  }
+]

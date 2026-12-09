@@ -1,0 +1,317 @@
+[
+  {
+    "file": "00_从这里开始.md",
+    "original_sha256": "75c34ae44f1a3d730d8846715352b9135b42c0ba3fa581969f2ef885f7183865",
+    "updated_sha256": "72d847c1279b28a5b77a7b624edb99c7dbfc81393d663ced875325d9b137626f"
+  },
+  {
+    "file": "00_参数与信号阅读指南.html",
+    "original_sha256": null,
+    "updated_sha256": "1713d179a862eae7273fd6073f3d5dcc786dce45f5941ec9f20f626762724551"
+  },
+  {
+    "file": "00_参数与信号阅读指南.md",
+    "original_sha256": null,
+    "updated_sha256": "10079212d67b9ba1d56887e23d8b344770afdb8562f883fee7a6b58676ed3942"
+  },
+  {
+    "file": "00_拦阻仿真阶段报告.html",
+    "original_sha256": "c0e014e8a99316fcc4c49d1e1dea66c186633ba6fa36c47408ca005f139fcd56",
+    "updated_sha256": "d965a23081c161617a3628722b85d51cfad2d2603b19e683d9806234dd352903"
+  },
+  {
+    "file": "00_拦阻仿真阶段报告.md",
+    "original_sha256": "937e76269a5325827c0e9bd054a8d42d5d5e6e92c3a53f1fc0ff6ae0185d21a8",
+    "updated_sha256": "99783e677ad0f04f1d61abf727ab3cc0d688b7b204009ca944a01d33892da90a"
+  },
+  {
+    "file": "00_逐行注释阅读说明.md",
+    "original_sha256": "850d0e4bdaf763d4606a1e087abb5abb8b621f6047e38220a8e5b1e54323256f",
+    "updated_sha256": "edb5557f586c09b8ad69ce8cc565a9e4442342189af7d15d162ce5dbfd6ec881"
+  },
+  {
+    "file": "00_教学更新与验算记录\\00_本次教学更新与验算总结.html",
+    "original_sha256": null,
+    "updated_sha256": "126a53bc87ee2cf45daae53d226857c45b3224cf524afb4c1a13d1e20f1c0781"
+  },
+  {
+    "file": "00_教学更新与验算记录\\00_本次教学更新与验算总结.md",
+    "original_sha256": null,
+    "updated_sha256": "6a27ec495908a5b24ab75fa28be5307c41011f28aadb510826e6bf30e5e82a69"
+  },
+  {
+    "file": "00_教学更新与验算记录\\teaching_equations_and_validation.log",
+    "original_sha256": null,
+    "updated_sha256": "086d2bd31a3938088f8258441186622565eb71b22a00807daecce3165be12081"
+  },
+  {
+    "file": "00_教学更新与验算记录\\teaching_review_simulations.log",
+    "original_sha256": null,
+    "updated_sha256": "d5e11d7315302a1d8632c0ff542d6883c5e0debdc0f152b860ac77183c2d4922"
+  },
+  {
+    "file": "00_教学更新与验算记录\\代码静态检查明细.json",
+    "original_sha256": null,
+    "updated_sha256": "0d7df3373e7640aadeac2bf02e4a4f6a47d80bd42c08f7145251c3fffc795135"
+  },
+  {
+    "file": "00_教学更新与验算记录\\内容与链接核对.json",
+    "original_sha256": null,
+    "updated_sha256": "719cd17b68cb083c81bcc9b0fb4809ce89a4baca3232d2a92098013b7c40bd05"
+  },
+  {
+    "file": "00_教学更新与验算记录\\独立公式验算.json",
+    "original_sha256": null,
+    "updated_sha256": "a78d5c6b8d1851625f92fcd5b7dbf94c374499c26ae27844a0595debc0c39240"
+  },
+  {
+    "file": "01_恒流动力学入门\\00_学习导航.md",
+    "original_sha256": "07be78aa5de31f5e1486a4819b63bc859c018e1e419825a52dd56bda9f63c5ad",
+    "updated_sha256": "8b253152486c5b5d82ffb2bc49a8816be6552ebd349837c9943376aeaa1adb5e"
+  },
+  {
+    "file": "01_恒流动力学入门\\01_原理与操作说明\\00_本阶段学习步骤.md",
+    "original_sha256": "c8d41a91ea2a37834db2bc1cfc3903d3f2815dcbec8c2c8e33b36993ee0cb270",
+    "updated_sha256": "da74fda500f358691075d696237ad7121587a958f77e3736cd3aada6482c46a5"
+  },
+  {
+    "file": "01_恒流动力学入门\\01_原理与操作说明\\01_恒流制动原理与20kg参数说明.md",
+    "original_sha256": "3db19b888fe9b5df7cc22a68d9508df0b0c9fa947f5f0b97d19abb615d81d8dc",
+    "updated_sha256": "843b6a7037ef138314d34dc9042d90530cf28cb770c12434a1a10b496176b56a"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\run_const_current_arrest_20kg.m",
+    "original_sha256": "a2aa17a2f6131947ec5f070340e8dc285f66762ddc7a9cb006702a2b13d20312",
+    "updated_sha256": "9d4c9b7ba777feaa586056dedfd31219c51b88e554ba3a393942b91609a298a1"
+  },
+  {
+    "file": "01_恒流动力学入门\\03_结果与分析\\constant_current_arrest_results.mat",
+    "original_sha256": "505180e0d7e25ded171b19597ce150d286a0f253f57701d008e06dd6bb6668e8",
+    "updated_sha256": "0ff39c06efb65e590b793bfaf8693a22522867cf9182d88a213f997736d36412"
+  },
+  {
+    "file": "01_恒流动力学入门\\03_结果与分析\\constant_current_arrest_results.png",
+    "original_sha256": "db85ae2c90cb0bee1b855f0a6a46b793fcf171633c8114eca47e77748f03bb58",
+    "updated_sha256": "40f344d695e97fa15a6412e1c286fdb1e45939803fe0e8908e71ad2cf9685904"
+  },
+  {
+    "file": "01_恒流动力学入门\\03_结果与分析\\constant_current_energy_balance.png",
+    "original_sha256": "61ab7fcbe682dc88d8528f7d15aa5e6d6891d1785f98845d252c6de8685d2066",
+    "updated_sha256": "d0988a4d243a789791d9d27a1efc51506529f1b1f6d5a21ffbb5dda238eb3622"
+  },
+  {
+    "file": "02_论文PI与PID对比\\00_学习导航.md",
+    "original_sha256": "4b242fe2d975991937b8abf4a44f9ddb7da166fa56afd54ebb72d973b4d8c74f",
+    "updated_sha256": "51c8f7f0f6dd306915bdfe21cb10497c2ddcc7a1f8711f1b3deba89c74e90977"
+  },
+  {
+    "file": "02_论文PI与PID对比\\01_原理与操作说明\\00_本阶段学习步骤.md",
+    "original_sha256": "ae4ba07ab3f95e6618c96cd9db94d555f5d6afe38c57e40f3c38589aae89f126",
+    "updated_sha256": "b3f0322d78e3b5ce5e3c517b318c7440a34f3e2d57fddca4dc852476dd118a65"
+  },
+  {
+    "file": "02_论文PI与PID对比\\01_原理与操作说明\\01_论文速度环模型与PI_PID对比说明.md",
+    "original_sha256": "7f75251c1ac12731b731792f252deb79f191cb48c4c03fbc424cce0b7a78de67",
+    "updated_sha256": "5170e17a536870815997fb1df8f14fc9c387b41a3e934ff62cbefbef3a3c6edb"
+  },
+  {
+    "file": "02_论文PI与PID对比\\03_结果与分析\\pi_pid_comparison.mat",
+    "original_sha256": "4e5b62948a8cb3247665e4a31853f53a44b0e5ae195390f7da9f2cf68a5d600c",
+    "updated_sha256": "68d80f5812271fe558f3ba566f8c4518fbb2a7d87ef50891f729d7f27d4360a6"
+  },
+  {
+    "file": "02_论文PI与PID对比\\03_结果与分析\\pi_pid_comparison.png",
+    "original_sha256": "cbe13a2a22e516cce46d4f64166691f0f68b3a9496620710fabac1fd88875ed8",
+    "updated_sha256": "d6e478f70ad05d969db41111b3c9c89c3b799ca749fa95debb00f865c7e43b8f"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\00_学习导航.md",
+    "original_sha256": "0c750f8cc113a69cd78a94bca2dab103bb3fdb9af5fba0078daf40bd4356b299",
+    "updated_sha256": "1568a90aab01927a002111c16336d6fd3b3d01cb4c0e0ec367eeeceb68b95be2"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\01_原理与操作说明\\00_本阶段学习步骤.md",
+    "original_sha256": "83fac6b90ad5dee7f646450ed5fcbf9e517622162946c91409af26d5770514c1",
+    "updated_sha256": "ed207cc3ddb4146e94a8a1bee67313035236f75463896afd8fd08d1b4a94d3d0"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\01_原理与操作说明\\01_双侧张力闭环与主动纠偏模型详解.md",
+    "original_sha256": "5eb29e89672c29cb05355ee63f4f6ebeb7181e91b2112cfaab012706f9e7b10c",
+    "updated_sha256": "267835de022a268cb388078a20505c7d4115d1722f8e029efce15023b91e04ad"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\detailed_arresting_params.m",
+    "original_sha256": "273f8b530b0a277d1316383b932acd34f9f6996d20486c31980071635344338a",
+    "updated_sha256": "6e716053848ce0228e8a0feca242bd9f9ef5efd1f909bcdec90c053726bb7acf"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\run_detailed_arresting_comparison.m",
+    "original_sha256": "bd171a1db96ed3f69a1b9703cd0d9086efe3568f0432b4468bb87ce57d8a3022",
+    "updated_sha256": "2151ce13e05f9d0983f7ab74a3b0beba51ebd029623faaeb972abb21e549337a"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\03_结果与分析\\active_correction_detail.png",
+    "original_sha256": "4adbf8271122cf0aa51305ac4624712914718a5939846edd751ad8c0e9f1922e",
+    "updated_sha256": "8c84c286c44599a2e1257cebfbc4f0ae8b0ec4d8304d666c85920e22ab6527c7"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\03_结果与分析\\detailed_comparison_results.mat",
+    "original_sha256": "06f24f27b2679ef3c4e1bd274c881d41b7cce5be390a7ad4d5f110a1c3ccb96f",
+    "updated_sha256": "d24c0b3aab6d2b73d7e1330d164660797b3ea7ef32b5e9029eb01c0b35edc1cd"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\03_结果与分析\\three_mode_comparison.png",
+    "original_sha256": "39748534fa3e64733bf898fc9229bf6d8933bf9db3b18769b9bf2472d2e1dca2",
+    "updated_sha256": "127ef550eefcee3c7c68c077a8197be066b331791c7e420c2a86300d8f0982e6"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\00_学习导航.md",
+    "original_sha256": "333810af220e1196d33d0ffbbadbe52673bc3bcc7aa122236b1c07f847af597d",
+    "updated_sha256": "0163fb5eccc2f110719a101b29795512455daa6238cd40f979dbe910c0882fb1"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\01_原理与操作说明\\00_本阶段学习步骤.md",
+    "original_sha256": "1c0ad80f820bcc0874e58d9d1cbe4ed378b026527ab43e6b4995fd894a8e55c1",
+    "updated_sha256": "a10d832867fece51a35bec0886505ffe2e4933196a17f33ebceb1257b8496a5f"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\01_原理与操作说明\\01_20kg适配参数与PI_PID性能分析.md",
+    "original_sha256": "f8cd88d4deb3ac2f53fcd77fabccc8e7a247881dffc5ea4f42f606362b1596f0",
+    "updated_sha256": "079952cbf073748f0e8d80d8850788442d4574ad20fefab175cc300d79c653c7"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\03_结果与分析\\pi_pid_20kg_comparison.png",
+    "original_sha256": "5d1270f230a49ebf072451d2cbb74de983ef3dec01b3b387dafa559f5d1b43b7",
+    "updated_sha256": "cb6676bb58d83117ba5266d9361de629662c4ba3c7786447c044abc18d04fa4d"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\03_结果与分析\\pi_pid_20kg_details.png",
+    "original_sha256": "a8e4c0a88ea29445551142da8a1e5f4fd6c8cc8a3cfd498ab62faa0b7ff6b363",
+    "updated_sha256": "20f5ff436da1b7a560dc4c34aac6c7de2cb90be85c86cf3f0e5b80a0475e22ae"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\03_结果与分析\\pi_pid_20kg_results.mat",
+    "original_sha256": "e08cf453c019aa7101363ad5039cd8165a280722c6eea090445f9fbc5a39b664",
+    "updated_sha256": "4e972a11c8ee33b879d19a6757b0c6530f039a42da4c52062491274bf8d9d31a"
+  },
+  {
+    "file": "05_控制方法进阶\\00_从这里开始.md",
+    "original_sha256": "4a14c5f150985f97c75657716350078d225045cb68e24103fb0ec54f42ec57cf",
+    "updated_sha256": "86c2cc141bdffefcc4ddbce5f6c46e9b0a63a2ada5c214b768495143ed0a04fd"
+  },
+  {
+    "file": "05_控制方法进阶\\01_方法原理\\01_六种控制方法与学习顺序.md",
+    "original_sha256": "b927f7c281b571c9a928d081d397070c36605baa2e3b31a05acef73c03bcdcd4",
+    "updated_sha256": "e6f1529cfff3f292517bdb92b975220e1238e0bc035bd01d5851bc329d2635be"
+  },
+  {
+    "file": "05_控制方法进阶\\01_方法原理\\02_参数调节与公平比较.md",
+    "original_sha256": "034d84fbf5d45563271e6cb9fb9b894dc8313596b9fac2149d5ada1be2331128",
+    "updated_sha256": "04ae68142330fa06f196f2bb4e854c7d2d72508d3857d904af0f90d096ee4213"
+  },
+  {
+    "file": "05_控制方法进阶\\01_方法原理\\03_信号通道与程序阅读索引.md",
+    "original_sha256": "f782527d447edf23e34d4c2da5d44dfbcc90328160275b98d895af359d0b99f7",
+    "updated_sha256": "2e93a61b644711e572b9746710eb485ff2dd9777e6c1124a7446d4f65acd6c58"
+  },
+  {
+    "file": "05_控制方法进阶\\01_方法原理\\docs\\specs\\algorithms\\advanced_arresting_control\\advanced_arresting_control-architecture.md",
+    "original_sha256": "1e2fe8474a4be8d183bed60bb5a25c508189b451a10c5004c349f6f1ee8a9cc5",
+    "updated_sha256": "8ab42e2cd2bb9f9933120d4628bd42cbd010137b8cea1c50e79f7ce713a03fc5"
+  },
+  {
+    "file": "05_控制方法进阶\\01_方法原理\\docs\\specs\\algorithms\\advanced_arresting_control\\advanced_arresting_control-implementation-plan.md",
+    "original_sha256": "571cc6b9408708acff852f1c08fcabf722e3f5a77527bb5cf43faef4b78f24ba",
+    "updated_sha256": "270c7bca8bdc76ea14ec870d43e6cac334d8cf5bc61c66d66613c346a03daa42"
+  },
+  {
+    "file": "05_控制方法进阶\\01_方法原理\\docs\\specs\\algorithms\\advanced_arresting_control\\advanced_arresting_control-system.md",
+    "original_sha256": "b535eaa86ff695cb1905143790b68a5354100bf9d96daaeb49b7a9410fb52a26",
+    "updated_sha256": "6bcf6ec040c57e1d619d32d6c27ce31b550273fa9c0715cbd5fad1b81c2b0aa0"
+  },
+  {
+    "file": "05_控制方法进阶\\01_方法原理\\docs\\specs\\algorithms\\advanced_arresting_control\\advanced_arresting_control-test-plan.md",
+    "original_sha256": "0e8ddab34a90f36a413e1f9c3dfd72ac9ca08d2f274475305b3f663d39ef8aa2",
+    "updated_sha256": "2635de7bc64bf036a705c458d4379117e250d71ec4ec44e05b3b33bd3bebdbde"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\detailed_arresting_params.m",
+    "original_sha256": "273f8b530b0a277d1316383b932acd34f9f6996d20486c31980071635344338a",
+    "updated_sha256": "6e716053848ce0228e8a0feca242bd9f9ef5efd1f909bcdec90c053726bb7acf"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\write_advanced_report.m",
+    "original_sha256": "7f1a6ecf60016592b5cf44a338e755e020f3ada6233e446ff39b4da704f29aa1",
+    "updated_sha256": "33f466c7b2bf6936acf198fdc17964e889e542b0de0f52439595c12bf5bb1887"
+  },
+  {
+    "file": "05_控制方法进阶\\03_对比结果\\00_控制方法对比报告.html",
+    "original_sha256": "7584273b13f2d250f9b3e53229e2dad15d7700d0e29482cdac910d35323494b0",
+    "updated_sha256": "06169f98e119dc6ac56dc61084c057ce20f586f2c10316e50da41f19a716b182"
+  },
+  {
+    "file": "05_控制方法进阶\\03_对比结果\\00_控制方法对比报告.md",
+    "original_sha256": "5f08fa8bcb26af92a0bfebd2acdc631a7044fa2a083d9e4cddb0b9d78a732769",
+    "updated_sha256": "9e2fa63f9b3b798bb3cfafff805e82b974ffc522aa89186578b9015e2f8e5efd"
+  },
+  {
+    "file": "05_控制方法进阶\\03_对比结果\\MPC求解与约束诊断.png",
+    "original_sha256": "2ddeee60cc55c10c2ac0564b845fa3cd5afdc41215fd3e54a5a8605d0c7dad19",
+    "updated_sha256": "40e15aa9ecc21651d5e12578b7c2c454fbfbf6512a71793ef16c07d5d43ae740"
+  },
+  {
+    "file": "05_控制方法进阶\\03_对比结果\\六方法全过程对比.png",
+    "original_sha256": "761778e35d1f4af3f93516c4b5215f52c59ff3aed60bbc05508f17285757b453",
+    "updated_sha256": "34935f0662af893683ffcc056cf2f9138722c0d137b802fed2edb4d5459f8b5e"
+  },
+  {
+    "file": "05_控制方法进阶\\03_对比结果\\六方法完整结果.mat",
+    "original_sha256": "7c8571fc3c38af14d27dddcc959dc1bc717ab7fab1edeff89b65dd1bd7ac8fd0",
+    "updated_sha256": "5eb15d83730cd6e3844a2d24d2e58e13dede5371217cde7b98093c42ca7aca07"
+  },
+  {
+    "file": "05_控制方法进阶\\03_对比结果\\六方法统一工况指标.csv",
+    "original_sha256": "b35265cd60a7b2a553d5ff56a7015d3e0d2725d2414bb2d1567ae4dbbe521d9b",
+    "updated_sha256": "bd74627e81d378cfc5566e5aab4dd2248a6e5ee7d117586efac8d3ee26bee387"
+  },
+  {
+    "file": "05_控制方法进阶\\03_对比结果\\接索与张力环细节.png",
+    "original_sha256": "f2f62439d431eb5f395879b301cd563d8aa44f9956a1c2db69b470834e0959ee",
+    "updated_sha256": "d4bafe24fd4bcf665f2d31f8c8c8ebdecf98f66d0307ddeb5d9f842a47d56ddc"
+  },
+  {
+    "file": "05_控制方法进阶\\04_验证与限制\\00_验证范围与尚未解决的问题.md",
+    "original_sha256": "19859c5533fb3de391fa6a87c75d12b77fecc71d8ade8817daedb780142fed7f",
+    "updated_sha256": "1e49fe1ed278e376877235add4ff37a93fcca76750fb399a71f2db9239a68ce0"
+  },
+  {
+    "file": "05_控制方法进阶\\04_验证与限制\\MPC附加检查完整结果.mat",
+    "original_sha256": "9f4c0f94eb411db5c578546495fe16dbbbf987225b0975e4e4a1d6811c8ce563",
+    "updated_sha256": "f88d7bf2223bbc52939cc5fbbbb5fa7c388a0ce5b57ae39ebb7f3077fbefaf10"
+  },
+  {
+    "file": "05_控制方法进阶\\04_验证与限制\\MPC预测误差与失败回退.csv",
+    "original_sha256": "1371b27802f5b7a7713d3f41f2ed87acbf025ec06c52686debe65274cb97c3d0",
+    "updated_sha256": "035062ebd1f277912b94e11428c33a56cea0aa209a36b10b545f000c1ffe797a"
+  },
+  {
+    "file": "05_控制方法进阶\\04_验证与限制\\参数变化与电流受限.png",
+    "original_sha256": "7821b7fedb1871411c54a0c91c1a9a437200e9c4e5f05f6ecba6f8e1405cb7cd",
+    "updated_sha256": "cf9379a7b6138f4088717be8421f258165dd76903196077f4084aeb1eba17456"
+  },
+  {
+    "file": "05_控制方法进阶\\04_验证与限制\\变化工况完整结果.mat",
+    "original_sha256": "ebd8cb9aad5cc3afa146f458a0337f7145c2e37f8ef018849505ef42258c2234",
+    "updated_sha256": "30c7be69b98418d6a6d2376f53460aa542b5142e0a5b24b53d309c7ad34f72c4"
+  },
+  {
+    "file": "05_控制方法进阶\\04_验证与限制\\工况变化与受限能力.csv",
+    "original_sha256": "d469e61fd52f459406f0f10f8cd61306460187077e25963a59f9cde98d61ba49",
+    "updated_sha256": "ca50452609988434b2efe2d955e43b8a0e125b1eb7970f2145dd5f14d32c187a"
+  },
+  {
+    "file": "05_控制方法进阶\\04_验证与限制\\恒定扰动下横偏与偏航.png",
+    "original_sha256": "944811c85d55819cb125793f9cfb4649a2d5013385b3d641d77beb273447a8bb",
+    "updated_sha256": "c4c6932ba38ae9a75e5272467f8fd4dad5d59e535804c9ef39a1a5f47b434f0d"
+  }
+]

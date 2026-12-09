@@ -1,0 +1,9 @@
+{
+  "P": {
+    "allocatorEngageDistance_m": 0.75,
+    "allocatorRegularization": 0.05,
+    "tensionReferenceMax_N": 30,
+    "tensionReferenceMin_N": 0
+  },
+  "C": {}
+}

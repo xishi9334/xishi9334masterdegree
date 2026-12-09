@@ -1,0 +1,754 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step02_Cable_Geometry：由质心状态重建尾钩与索路</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="step02_cable_geometry">Step02_Cable_Geometry：由质心状态重建尾钩与索路</h1>
+<p>对应模型：<code>Detailed_Dual_Brake_Arresting.slx</code>；层级：<code>Detailed_Dual_Brake_Arresting/Step02_Cable_Geometry</code>。本页依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Detailed_Dual_Brake_Arresting_3.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>将x、y、vx、vy、psi、r按接口顺序打包。挂钩相对质心力臂随psi旋转，挂钩速度还包含偏航转动项。由挂钩到左右固定导向点的向量求长度、单位方向，再用挂钩速度求长度变化率。解包端口顺序必须与函数输出顺序一致。</p>
+<pre><code class="language-text">rh=[−h cosψ,−h sinψ]；vh=[vx−r·rh_y,vy+r·rh_x]；ui=(pi−ph)/li；lDot_i=−ui·vh。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>x_m</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>y_m</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">3</td>
+<td>vx_mps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">4</td>
+<td>vy_mps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">5</td>
+<td>psi_rad</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">6</td>
+<td>yawRate_radps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>lengthLeft_m</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">2</td>
+<td>lengthRight_m</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">3</td>
+<td>lengthRateLeft_mps</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">4</td>
+<td>lengthRateRight_mps</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">5</td>
+<td>uLx</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">6</td>
+<td>uLy</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">7</td>
+<td>uRx</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">8</td>
+<td>uRy</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">9</td>
+<td>xHook_m</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">10</td>
+<td>yHook_m</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.anchorX_m</code></td>
+<td>0</td>
+<td>固定导向点的纵向坐标，单位m。</td>
+</tr>
+<tr>
+<td><code>P.geometryEpsilon_m</code></td>
+<td>0.0001</td>
+<td>索长计算的最小正数，单位m；防止长度归一化时除以零。</td>
+</tr>
+<tr>
+<td><code>P.hookBehindCG_m</code></td>
+<td>0.6</td>
+<td>尾钩位于质心后方的距离，单位m；索横向力通过该力臂产生偏航力矩。</td>
+</tr>
+<tr>
+<td><code>P.leftAnchorY_m</code></td>
+<td>5</td>
+<td>左侧固定导向点横向坐标，单位m。</td>
+</tr>
+<tr>
+<td><code>P.rightAnchorY_m</code></td>
+<td>-5</td>
+<td>右侧固定导向点横向坐标，单位m。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Step02_Cable_Geometry_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-x_msid-50">01. x_m（SID 50）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：x_m [out:1] → Pack_States [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-y_msid-51">02. y_m（SID 51）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：y_m [out:1] → Pack_States [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-vx_mpssid-52">03. vx_mps（SID 52）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 3；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：vx_mps [out:1] → Pack_States [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-vy_mpssid-53">04. vy_mps（SID 53）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 4；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：vy_mps [out:1] → Pack_States [in:4]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-psi_radsid-54">05. psi_rad（SID 54）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 5；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：psi_rad [out:1] → Pack_States [in:5]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-yawrate_radpssid-55">06. yawRate_radps（SID 55）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 6；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：yawRate_radps [out:1] → Pack_States [in:6]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-nonlinear_hook_geometrysid-57">07. Nonlinear_Hook_Geometry（SID 57）</h3>
+<p>类型：<code>MATLABFcn</code>。执行 arrest_geometry(u,arresting_model_data('Detailed_Dual_Brake_Arresting'))；方块不是空壳，实际几何/分配/保护逻辑位于对应.m文件，见本页函数展开。</p>
+<p>输入来源：Pack_States [out:1] → Nonlinear_Hook_Geometry [in:1]</p>
+<p>输出去向：Nonlinear_Hook_Geometry [out:1] → Unpack_Geometry [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>MATLABFcn</td>
+<td>arrest_geometry(u,arresting_model_data('Detailed_Dual_Brake_Arresting'))</td>
+<td>运行时表达式，输入到来后才计算</td>
+</tr>
+<tr>
+<td>OutputDimensions</td>
+<td>10</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-pack_statessid-56">08. Pack_States（SID 56）</h3>
+<p>类型：<code>Mux</code>。按输入端口1、2、3…的顺序组成向量；后续函数u(k)与这个顺序逐项对应。</p>
+<p>输入来源：x_m [out:1] → Pack_States [in:1]；y_m [out:1] → Pack_States [in:2]；vy_mps [out:1] → Pack_States [in:4]；vx_mps [out:1] → Pack_States [in:3]；psi_rad [out:1] → Pack_States [in:5]；yawRate_radps [out:1] → Pack_States [in:6]</p>
+<p>输出去向：Pack_States [out:1] → Nonlinear_Hook_Geometry [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-unpack_geometrysid-58">09. Unpack_Geometry（SID 58）</h3>
+<p>类型：<code>Demux</code>。按Outputs=10 将向量拆分为端口；顺序错位会把不同单位的信号接错。</p>
+<p>输入来源：Nonlinear_Hook_Geometry [out:1] → Unpack_Geometry [in:1]</p>
+<p>输出去向：Unpack_Geometry [out:2] → lengthRight_m [in:1]；Unpack_Geometry [out:4] → lengthRateRight_mps [in:1]；Unpack_Geometry [out:1] → lengthLeft_m [in:1]；Unpack_Geometry [out:3] → lengthRateLeft_mps [in:1]；Unpack_Geometry [out:9] → xHook_m [in:1]；Unpack_Geometry [out:5] → uLx [in:1]；Unpack_Geometry [out:6] → uLy [in:1]；Unpack_Geometry [out:7] → uRx [in:1]；Unpack_Geometry [out:8] → uRy [in:1]；Unpack_Geometry [out:10] → yHook_m [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outputs</td>
+<td>10</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-lengthleft_msid-59">10. lengthLeft_m（SID 59）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:1] → lengthLeft_m [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-lengthright_msid-60">11. lengthRight_m（SID 60）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 2；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:2] → lengthRight_m [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-lengthrateleft_mpssid-61">12. lengthRateLeft_mps（SID 61）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 3；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:3] → lengthRateLeft_mps [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-lengthrateright_mpssid-62">13. lengthRateRight_mps（SID 62）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 4；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:4] → lengthRateRight_mps [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-ulxsid-63">14. uLx（SID 63）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 5；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:5] → uLx [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-ulysid-64">15. uLy（SID 64）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 6；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:6] → uLy [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-urxsid-65">16. uRx（SID 65）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 7；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:7] → uRx [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-urysid-66">17. uRy（SID 66）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 8；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:8] → uRy [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-xhook_msid-67">18. xHook_m（SID 67）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 9；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:9] → xHook_m [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>9</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="19-yhook_msid-68">19. yHook_m（SID 68）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 10；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Unpack_Geometry [out:10] → yHook_m [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>10</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unpack_Geometry [out:2]</td>
+<td>lengthRight_m [in:1]</td>
+</tr>
+<tr>
+<td>x_m [out:1]</td>
+<td>Pack_States [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:4]</td>
+<td>lengthRateRight_mps [in:1]</td>
+</tr>
+<tr>
+<td>Pack_States [out:1]</td>
+<td>Nonlinear_Hook_Geometry [in:1]</td>
+</tr>
+<tr>
+<td>y_m [out:1]</td>
+<td>Pack_States [in:2]</td>
+</tr>
+<tr>
+<td>vy_mps [out:1]</td>
+<td>Pack_States [in:4]</td>
+</tr>
+<tr>
+<td>vx_mps [out:1]</td>
+<td>Pack_States [in:3]</td>
+</tr>
+<tr>
+<td>psi_rad [out:1]</td>
+<td>Pack_States [in:5]</td>
+</tr>
+<tr>
+<td>yawRate_radps [out:1]</td>
+<td>Pack_States [in:6]</td>
+</tr>
+<tr>
+<td>Nonlinear_Hook_Geometry [out:1]</td>
+<td>Unpack_Geometry [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:1]</td>
+<td>lengthLeft_m [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:3]</td>
+<td>lengthRateLeft_mps [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:9]</td>
+<td>xHook_m [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:5]</td>
+<td>uLx [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:6]</td>
+<td>uLy [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:7]</td>
+<td>uRx [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:8]</td>
+<td>uRy [in:1]</td>
+</tr>
+<tr>
+<td>Unpack_Geometry [out:10]</td>
+<td>yHook_m [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7">7. 函数内部展开</h2>
+<p>下列是当前配套源程序，行尾中文注释说明每步作用。u(k)等位置必须先对照上游Mux的端口顺序；P来自本模型工作区，不能拿别的阶段P来解释。</p>
+<h3 id="arrest_geometrym">arrest_geometry.m</h3>
+<p><a href="../../../02_模型与参数/arrest_geometry.m">在程序目录打开源码</a></p>
+<pre><code class="language-matlab">function y = arrest_geometry(u,P) % 把质心位置、速度与姿态换算为尾钩位置、左右索长、索长变化率及单位方向。
+%ARREST_GEOMETRY Cable lengths, rates and force directions.
+% u = [x y vx vy psi yawRate].  The hook is behind the CG.
+x = u(1); lat = u(2); vx = u(3); vy = u(4); % 计算或保存测量质心纵向坐标，单位m；计算或保存质心横向坐标，单位m；计算或保存测量质心纵向速度，单位m/s；计算或保存横向速度，单位m/s。
+psi = u(5); yawRate = u(6); % 计算或保存偏航角，单位rad；计算或保存偏航角速度，单位rad/s。
+
+rx = -P.hookBehindCG_m*cos(psi); % 计算或保存尾钩相对质心力臂的纵向分量，单位m；位于后方时为负。
+ry = -P.hookBehindCG_m*sin(psi); % 计算或保存尾钩相对质心力臂的横向分量，单位m。
+xHook = x + rx; % 计算或保存尾钩纵向位置，单位m。
+yHook = lat + ry; % 计算或保存尾钩横向位置，单位m。
+vxHook = vx - yawRate*ry; % 计算或保存由质心平动与偏航转动共同产生的尾钩纵向速度，单位m/s。
+vyHook = vy + yawRate*rx; % 计算或保存尾钩横向速度，单位m/s。
+
+[lL,lDotL,uLx,uLy] = branch(P.anchorX_m,P.leftAnchorY_m, ... % 计算单条索从尾钩指向导向点的单位方向、长度及长度变化率；按函数签名分别取回lL,lDotL,uLx,uLy，~表示忽略该项输出。
+    xHook,yHook,vxHook,vyHook,P.geometryEpsilon_m); % 为上一行的单侧索几何函数补齐尾钩位置、速度和最小索长保护值，确保长度归一化时不除零。
+[lR,lDotR,uRx,uRy] = branch(P.anchorX_m,P.rightAnchorY_m, ... % 计算单条索从尾钩指向导向点的单位方向、长度及长度变化率；按函数签名分别取回lR,lDotR,uRx,uRy，~表示忽略该项输出。
+    xHook,yHook,vxHook,vyHook,P.geometryEpsilon_m); % 为上一行的单侧索几何函数补齐尾钩位置、速度和最小索长保护值，确保长度归一化时不除零。
+
+y = [lL lR lDotL lDotR uLx uLy uRx uRy xHook yHook]; % 按固定10通道顺序输出左右索长m、长度变化率m/s、四个单位方向分量与尾钩位置m，必须与解包端口一致。
+end % 结束当前把质心位置、速度与姿态换算为尾钩位置、左右索长、索长变化率及单位方向的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+
+function [len,lenRate,ux,uy] = branch(ax,ay,xh,yh,vxh,vyh,epsLen) % 计算单条索从尾钩指向导向点的单位方向、长度及长度变化率。
+% Unit vector points from hook toward the fixed fairlead.
+dx = ax-xh; % 计算或保存固定导向点减尾钩的纵向位移m。
+dy = ay-yh; % 计算或保存固定导向点减尾钩的横向位移m。
+len = max(hypot(dx,dy),epsLen); % 用勾股距离求索路长度m，并以epsLen作为最小值；这样后续计算单位方向和长度变化率时不会除以零。
+ux = dx/len; % 计算或保存从尾钩指向导向点的索单位方向纵向分量。
+uy = dy/len; % 计算或保存索单位方向横向分量。
+% d|hook-anchor|/dt; anchors are stationary.
+lenRate = ((xh-ax)*vxh + (yh-ay)*vyh)/len; % 计算或保存索长变化率，单位m/s；正值表示几何索路增长。
+end % 结束当前计算单条索从尾钩指向导向点的单位方向、长度及长度变化率的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+</code></pre>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>观察初始尾钩x接近横跨线、左右索长因偏心不同；长度变化率的正号表示索路增长。</p>
+<p>建议一次只在软件副本改变一个参数：把初始横偏和偏航同时反号，左右几何量应交换，横向方向分量相应反号。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

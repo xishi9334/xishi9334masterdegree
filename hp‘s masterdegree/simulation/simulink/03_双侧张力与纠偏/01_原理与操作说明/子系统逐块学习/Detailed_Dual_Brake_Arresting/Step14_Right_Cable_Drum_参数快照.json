@@ -1,0 +1,12 @@
+{
+  "P": {
+    "cableDamping_Nspm": 5,
+    "cableRestRight_m": 5.468598426254234,
+    "cableStiffness_Npm": 800,
+    "cableTensionNumericalMax_N": 200,
+    "drumInertia_kgm2": 0.003,
+    "drumRadius_m": 0.1,
+    "drumViscous_NmspRad": 0.002
+  },
+  "C": {}
+}

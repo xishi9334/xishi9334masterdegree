@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><style>body{font-family:Microsoft YaHei;max-width:1100px;margin:32px auto;line-height:1.9}td,th{border:1px solid #ccc;padding:8px}img{max-width:100%}</style><h1>初步模型运行与待完善项</h1>
+<p>2026-11-27，使用第06阶段入口运行三种模式各12秒，所有记录量为有限值。停车门限为0.1 m/s，初始横偏0.5 m、偏航3°。下表为本次等效参数工况的仿真结果。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th align="right">停车时间/s</th>
+<th align="right">停距/m</th>
+<th align="right">峰值张力/N</th>
+<th align="right">末横偏/m</th>
+<th align="right">末偏航/°</th>
+<th align="right">最大故障码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>恒定制动</td>
+<td align="right">9.4400</td>
+<td align="right">93.0908</td>
+<td align="right">3060.5730</td>
+<td align="right">-0.4535</td>
+<td align="right">-0.5121</td>
+<td align="right">1.0000</td>
+</tr>
+<tr>
+<td>纵向闭环</td>
+<td align="right">9.8970</td>
+<td align="right">100.4011</td>
+<td align="right">2395.6894</td>
+<td align="right">0.4034</td>
+<td align="right">3.2635</td>
+<td align="right">0.0000</td>
+</tr>
+<tr>
+<td>差动纠偏</td>
+<td align="right">9.8970</td>
+<td align="right">100.4012</td>
+<td align="right">2395.7243</td>
+<td align="right">0.0720</td>
+<td align="right">0.9258</td>
+<td align="right">0.0000</td>
+</tr>
+</tbody>
+</table>
+<p>纵向闭环及差动纠偏的停车距离约100.4 m，超过100 m目标约0.4%，两个模式均未触发当前软件保护。差动纠偏使末横偏由约0.403 m降至0.072 m，末偏航由约3.263°降至0.926°。本次控制增益由20kg对象配套换算，尚需按设计容差重新整定。</p>
+<p>恒定制动模式峰值约3061 N，超过2750 N的暂定张力保护阈值，故障码1表明触发张力保护。其停车结果包含保护回退作用，应与故障码一起阅读。该现象保留在结果中，后续可用命令整形、接索工况和柔性参数对照分析。</p>
+<p>模型编辑后的几何、参考管理、张力分配、模式选择、保护、执行器、合力计算层连线检查均返回健康。根层保留了来源模型中部分观察输出的未连接提示，例如功率、伸长和合力幅值。这些输出可在后续增加专项日志时接入。当前28路日志用于运动、张力、状态和保护对照。</p>
+<p>本次完成的是集中参数系统模型的初步配置。全尺度几何、偏航惯量、索材EA与线密度、分布波动模型、机械行程、执行器额定功率与单次能量约束、真实热参数、Motion及AMESim模型仍待后续设计与标定。仿真中的张力峰值只对应当前集中弹簧阻尼模型。缩比验证须先核对同尺度实测，再讨论全尺度外推。</p>
+<p><img alt="三模式初步响应" src="三模式初步响应.png" /></p>
+<p><a href="三模式初步指标.csv">查看完整指标表</a></p>

@@ -1,0 +1,13 @@
+{
+  "P": {
+    "brakeTorqueConstant_NmPerA": 4,
+    "constantCurrent_A": 0.4705800500000001,
+    "drumRadius_m": 0.1,
+    "initialSpeed_mps": 20,
+    "mass_kg": 20,
+    "rollingForce_N": 2.3535959999999996,
+    "transmissionEfficiency": 1,
+    "transmissionRatio": 1
+  },
+  "C": {}
+}

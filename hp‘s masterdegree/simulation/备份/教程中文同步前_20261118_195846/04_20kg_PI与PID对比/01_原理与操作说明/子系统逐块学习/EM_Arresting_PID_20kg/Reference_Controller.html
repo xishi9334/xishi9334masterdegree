@@ -1,0 +1,1437 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reference_Controller：速度包线、几何前馈与卷筒速度反馈</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="reference_controller">Reference_Controller：速度包线、几何前馈与卷筒速度反馈</h1>
+<p>对应模型：<code>EM_Arresting_PID_20kg.slx</code>；层级：<code>EM_Arresting_PID_20kg/Reference_Controller</code>。本页依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/EM_Arresting_PID_20kg_3.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>位置先归一化为剩余距离，经限幅、平方根和初速增益形成飞机参考速度；几何比例将它转成索放出速度，除卷筒半径得到卷筒参考转速。参考加速度和正则化位置进入前馈；转速误差形成PI反馈，PID版本另对实测转速作带滤波微分。释放逻辑与转矩限幅决定最终命令。</p>
+<pre><code class="language-text">Tcmd=Tff+Kp(ωref−ω)+Ki·积分误差；PID另含−Kd·N·s/(s+N)·ω。正负转矩约束以本页实际值为准，02与04不能直接套用。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>x</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>Va</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">3</td>
+<td>omega</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">4</td>
+<td>xi</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>Tcmd</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">2</td>
+<td>xiDot</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">3</td>
+<td>VaRef</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">4</td>
+<td>Tff</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">5</td>
+<td>Tfb</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">6</td>
+<td>omegaRef</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.FH</code></td>
+<td>-2.3535959999999996</td>
+<td>作用于纵向的其他合力，单位N；02忽略该项，04用负值近似滚动阻力。</td>
+</tr>
+<tr>
+<td><code>P.JDrum</code></td>
+<td>0.003</td>
+<td>卷筒及传动折算惯量，单位kg·m²；显著影响接索瞬间的放索响应。</td>
+</tr>
+<tr>
+<td><code>P.Lo</code></td>
+<td>5</td>
+<td>左右导向点间距的一半，单位m；决定索夹角与横向控制能力。</td>
+</tr>
+<tr>
+<td><code>P.Ma</code></td>
+<td>20</td>
+<td>无人机质量，单位kg；在动力学中把合力换算为加速度。</td>
+</tr>
+<tr>
+<td><code>P.V0</code></td>
+<td>20</td>
+<td>接索初始纵向速度，单位m/s；决定初始动能和参考停车轨迹。</td>
+</tr>
+<tr>
+<td><code>P.pidDerivativeFilter</code></td>
+<td>40</td>
+<td>微分滤波器的角频率尺度，单位rad/s；限制高频微分放大。</td>
+</tr>
+<tr>
+<td><code>P.pidKd</code></td>
+<td>0.001</td>
+<td>实测卷筒速度微分反馈增益；仅用于带滤波的PID模型。</td>
+</tr>
+<tr>
+<td><code>P.pidKi</code></td>
+<td>0.1</td>
+<td>卷筒速度反馈积分增益；使角速度误差积累后修正转矩。</td>
+</tr>
+<tr>
+<td><code>P.pidKp</code></td>
+<td>0.1</td>
+<td>卷筒角速度反馈的比例增益；将角速度误差转成控制转矩。</td>
+</tr>
+<tr>
+<td><code>P.rDrum</code></td>
+<td>0.1</td>
+<td>卷筒有效半径，单位m；在张力与转矩、放索速度与角速度之间换算。</td>
+</tr>
+<tr>
+<td><code>P.referenceAccel</code></td>
+<td>-2</td>
+<td>参考纵向加速度，单位m/s²；负值表示减速。</td>
+</tr>
+<tr>
+<td><code>P.releaseDistance</code></td>
+<td>5</td>
+<td>末段制动释放的距离尺度，单位m。</td>
+</tr>
+<tr>
+<td><code>P.releaseMinimum</code></td>
+<td>1</td>
+<td>距离释放系数的最小值；04取1表示不因距离而削弱制动。</td>
+</tr>
+<tr>
+<td><code>P.stopReleaseSpeed</code></td>
+<td>0.05</td>
+<td>接近停车时释放制动或清零命令的速度尺度，单位m/s；不同模型的处理方式见相应函数。</td>
+</tr>
+<tr>
+<td><code>P.torqueMax</code></td>
+<td>0</td>
+<td>理想转矩源的上下边界，单位N·m；04上限为0以禁止辅助放索的正转矩。</td>
+</tr>
+<tr>
+<td><code>P.torqueMin</code></td>
+<td>-3</td>
+<td>理想转矩源的上下边界，单位N·m；04上限为0以禁止辅助放索的正转矩。</td>
+</tr>
+<tr>
+<td><code>P.xFinal</code></td>
+<td>100</td>
+<td>参考停车距离，单位m；用于距离速度包线和名义减速度计算。</td>
+</tr>
+<tr>
+<td><code>P.xRegularization</code></td>
+<td>0.75</td>
+<td>前馈公式的小位移正则化尺度，单位m；避免接索位置为0时出现1/x奇异。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Reference_Controller_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-xsid-4">01. x（SID 4）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：x [out:1] → Remaining_To_Stop [in:1]；x [out:1] → Geometry_Ratio [in:1]；x [out:1] → Normalize_Distance [in:1]；x [out:1] → Acceleration_Inputs [in:1]；x [out:1] → Regularize_Position [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-vasid-5">02. Va（SID 5）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Va [out:1] → Measured_Speed_Reserved [in:1]；Va [out:1] → Stop_Speed_Normalization [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-omegasid-6">03. omega（SID 6）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 3；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：omega [out:1] → Speed_Error [in:2]；omega [out:1] → Filtered_Derivative_Torque [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-xisid-7">04. xi（SID 7）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 4；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：xi [out:1] → Integral_Torque [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-acceleration_inputssid-48">05. Acceleration_Inputs（SID 48）</h3>
+<p>类型：<code>Mux</code>。按输入端口1、2、3…的顺序组成向量；后续函数u(k)与这个顺序逐项对应。</p>
+<p>输入来源：x [out:1] → Acceleration_Inputs [in:1]；Initial_Speed [out:1] → Acceleration_Inputs [in:2]</p>
+<p>输出去向：Acceleration_Inputs [out:1] → Reference_Payout_Accel [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-commanded_torquesid-53">06. Commanded_Torque（SID 53）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 ++；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Feedback_Torque [out:1] → Commanded_Torque [in:2]；Paper_Feedforward [out:1] → Commanded_Torque [in:1]</p>
+<p>输出去向：Commanded_Torque [out:1] → Torque_Limits [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>++</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-distance_release_gatesid-99">07. Distance_Release_Gate（SID 99）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 ++；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Minimum_Braking_Gate [out:1] → Distance_Release_Gate [in:2]；Release_Range [out:1] → Distance_Release_Gate [in:1]</p>
+<p>输出去向：Distance_Release_Gate [out:1] → Release_Blend [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>++</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-feedback_torquesid-47">08. Feedback_Torque（SID 47）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +++；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Proportional_Torque [out:1] → Feedback_Torque [in:1]；Integral_Torque [out:1] → Feedback_Torque [in:2]；Filtered_Derivative_Torque [out:1] → Feedback_Torque [in:3]</p>
+<p>输出去向：Feedback_Torque [out:1] → Commanded_Torque [in:2]；Feedback_Torque [out:1] → Tfb [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+++</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-feedforward_inputssid-51">09. Feedforward_Inputs（SID 51）</h3>
+<p>类型：<code>Mux</code>。按输入端口1、2、3…的顺序组成向量；后续函数u(k)与这个顺序逐项对应。</p>
+<p>输入来源：Regularize_Position [out:1] → Feedforward_Inputs [in:1]；Reference_Drum_Accel [out:1] → Feedforward_Inputs [in:2]</p>
+<p>输出去向：Feedforward_Inputs [out:1] → Paper_Feedforward [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-filtered_derivative_torquesid-102">10. Filtered_Derivative_Torque（SID 102）</h3>
+<p>类型：<code>TransferFcn</code>。传递函数分子 [-P.pidKd*P.pidDerivativeFilter 0]，分母 [1 P.pidDerivativeFilter]；用于低通、执行器动态或模态，分母时间常数决定响应快慢。</p>
+<p>输入来源：omega [out:1] → Filtered_Derivative_Torque [in:1]</p>
+<p>输出去向：Filtered_Derivative_Torque [out:1] → Feedback_Torque [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numerator</td>
+<td>[-P.pidKd*P.pidDerivativeFilter 0]</td>
+<td>[-0.04,0]</td>
+</tr>
+<tr>
+<td>Denominator</td>
+<td>[1 P.pidDerivativeFilter]</td>
+<td>[1,40]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-geometry_ratiosid-41">11. Geometry_Ratio（SID 41）</h3>
+<p>类型：<code>Fcn</code>。按表达式 u/sqrt(u^2+P.Lo^2) 直接计算；u(1)、u(2)等顺序由上游Mux端口决定，下面的接线表用于展开这些输入。</p>
+<p>输入来源：x [out:1] → Geometry_Ratio [in:1]</p>
+<p>输出去向：Geometry_Ratio [out:1] → Reference_Payout_Speed [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expr</td>
+<td>u/sqrt(u^2+P.Lo^2)</td>
+<td>运行时表达式，输入到来后才计算</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-initial_speedsid-40">12. Initial_Speed（SID 40）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.V0。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Sqrt_Reference [out:1] → Initial_Speed [in:1]</p>
+<p>输出去向：Initial_Speed [out:1] → Acceleration_Inputs [in:2]；Initial_Speed [out:1] → VaRef [in:1]；Initial_Speed [out:1] → Reference_Payout_Speed [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.V0</td>
+<td>20</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-integral_torquesid-46">13. Integral_Torque（SID 46）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.pidKi。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：xi [out:1] → Integral_Torque [in:1]</p>
+<p>输出去向：Integral_Torque [out:1] → Feedback_Torque [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.pidKi</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-limit_reference_squaresid-55">14. Limit_Reference_Square（SID 55）</h3>
+<p>类型：<code>Saturate</code>。把输入裁剪至[0,1]；检查是执行器限制、非负约束还是数值保护，不能把所有限值都解释为额定载荷。</p>
+<p>输入来源：Remaining_Distance [out:1] → Limit_Reference_Square [in:1]</p>
+<p>输出去向：Limit_Reference_Square [out:1] → Sqrt_Reference [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerLimit</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperLimit</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-measured_speed_reservedsid-54">15. Measured_Speed_Reserved（SID 54）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Va [out:1] → Measured_Speed_Reserved [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="16-minimum_braking_gatesid-98">16. Minimum_Braking_Gate（SID 98）</h3>
+<p>类型：<code>Constant</code>。持续输出 P.releaseMinimum；若表达式引用P，应修改参数函数并刷新本阶段START，而不是误改基础工作区。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Minimum_Braking_Gate [out:1] → Distance_Release_Gate [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>P.releaseMinimum</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-normalize_distancesid-37">17. Normalize_Distance（SID 37）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 1/P.xFinal。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：x [out:1] → Normalize_Distance [in:1]</p>
+<p>输出去向：Normalize_Distance [out:1] → Remaining_Distance [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.xFinal</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-onesid-36">18. One（SID 36）</h3>
+<p>类型：<code>Constant</code>。持续输出 1；若表达式引用P，应修改参数函数并刷新本阶段START，而不是误改基础工作区。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：One [out:1] → Remaining_Distance [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="19-paper_feedforwardsid-52">19. Paper_Feedforward（SID 52）</h3>
+<p>类型：<code>Fcn</code>。按表达式 0.5<em>(P.Ma</em>P.referenceAccel-P.FH)<em>sqrt(1+(P.Lo/u(1))^2)</em>P.rDrum+P.JDrum*u(2) 直接计算；u(1)、u(2)等顺序由上游Mux端口决定，下面的接线表用于展开这些输入。</p>
+<p>输入来源：Feedforward_Inputs [out:1] → Paper_Feedforward [in:1]</p>
+<p>输出去向：Paper_Feedforward [out:1] → Commanded_Torque [in:1]；Paper_Feedforward [out:1] → Tff [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expr</td>
+<td>0.5<em>(P.Ma</em>P.referenceAccel-P.FH)<em>sqrt(1+(P.Lo/u(1))^2)</em>P.rDrum+P.JDrum*u(2)</td>
+<td>运行时表达式，输入到来后才计算</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="20-proportional_torquesid-45">20. Proportional_Torque（SID 45）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.pidKp。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Speed_Error [out:1] → Proportional_Torque [in:1]</p>
+<p>输出去向：Proportional_Torque [out:1] → Feedback_Torque [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.pidKp</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-reference_drum_accelsid-50">21. Reference_Drum_Accel（SID 50）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 1/P.rDrum。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Reference_Payout_Accel [out:1] → Reference_Drum_Accel [in:1]</p>
+<p>输出去向：Reference_Drum_Accel [out:1] → Feedforward_Inputs [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.rDrum</td>
+<td>10</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-reference_drum_speedsid-43">22. Reference_Drum_Speed（SID 43）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 1/P.rDrum。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Reference_Payout_Speed [out:1] → Reference_Drum_Speed [in:1]</p>
+<p>输出去向：Reference_Drum_Speed [out:1] → Speed_Error [in:1]；Reference_Drum_Speed [out:1] → omegaRef [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.rDrum</td>
+<td>10</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-reference_payout_accelsid-49">23. Reference_Payout_Accel（SID 49）</h3>
+<p>类型：<code>Fcn</code>。按表达式 u(1)/sqrt(u(1)^2+P.Lo^2)<em>P.referenceAccel+u(2)^2</em>P.Lo^2/(u(1)^2+P.Lo^2)^(3/2) 直接计算；u(1)、u(2)等顺序由上游Mux端口决定，下面的接线表用于展开这些输入。</p>
+<p>输入来源：Acceleration_Inputs [out:1] → Reference_Payout_Accel [in:1]</p>
+<p>输出去向：Reference_Payout_Accel [out:1] → Reference_Drum_Accel [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expr</td>
+<td>u(1)/sqrt(u(1)^2+P.Lo^2)<em>P.referenceAccel+u(2)^2</em>P.Lo^2/(u(1)^2+P.Lo^2)^(3/2)</td>
+<td>运行时表达式，输入到来后才计算</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-reference_payout_speedsid-42">24. Reference_Payout_Speed（SID 42）</h3>
+<p>类型：<code>Product</code>。按规则 2 对输入逐项乘/除；用于投影、功率或使能门控，注意乘法与除法端口顺序。</p>
+<p>输入来源：Initial_Speed [out:1] → Reference_Payout_Speed [in:2]；Geometry_Ratio [out:1] → Reference_Payout_Speed [in:1]</p>
+<p>输出去向：Reference_Payout_Speed [out:1] → Reference_Drum_Speed [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-regularize_positionsid-56">25. Regularize_Position（SID 56）</h3>
+<p>类型：<code>Saturate</code>。把输入裁剪至[P.xRegularization,inf]；检查是执行器限制、非负约束还是数值保护，不能把所有限值都解释为额定载荷。</p>
+<p>输入来源：x [out:1] → Regularize_Position [in:1]</p>
+<p>输出去向：Regularize_Position [out:1] → Feedforward_Inputs [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerLimit</td>
+<td>P.xRegularization</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>UpperLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-release_blendsid-96">26. Release_Blend（SID 96）</h3>
+<p>类型：<code>Product</code>。按规则 *** 对输入逐项乘/除；用于投影、功率或使能门控，注意乘法与除法端口顺序。</p>
+<p>输入来源：Stopped_Release_Gate [out:1] → Release_Blend [in:3]；Distance_Release_Gate [out:1] → Release_Blend [in:2]；Torque_Limits [out:1] → Release_Blend [in:1]</p>
+<p>输出去向：Release_Blend [out:1] → Tcmd [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>***</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="27-release_normalizationsid-94">27. Release_Normalization（SID 94）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 1/P.releaseDistance。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Remaining_To_Stop [out:1] → Release_Normalization [in:1]</p>
+<p>输出去向：Release_Normalization [out:1] → Stop_Release_Gate [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.releaseDistance</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="28-release_rangesid-97">28. Release_Range（SID 97）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 1-P.releaseMinimum。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Stop_Release_Gate [out:1] → Release_Range [in:1]</p>
+<p>输出去向：Release_Range [out:1] → Distance_Release_Gate [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1-P.releaseMinimum</td>
+<td>0</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="29-remaining_distancesid-38">29. Remaining_Distance（SID 38）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +-；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：One [out:1] → Remaining_Distance [in:1]；Normalize_Distance [out:1] → Remaining_Distance [in:2]</p>
+<p>输出去向：Remaining_Distance [out:1] → Limit_Reference_Square [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+-</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="30-remaining_to_stopsid-93">30. Remaining_To_Stop（SID 93）</h3>
+<p>类型：<code>Fcn</code>。按表达式 P.xFinal-u 直接计算；u(1)、u(2)等顺序由上游Mux端口决定，下面的接线表用于展开这些输入。</p>
+<p>输入来源：x [out:1] → Remaining_To_Stop [in:1]</p>
+<p>输出去向：Remaining_To_Stop [out:1] → Release_Normalization [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expr</td>
+<td>P.xFinal-u</td>
+<td>运行时表达式，输入到来后才计算</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-speed_errorsid-44">31. Speed_Error（SID 44）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +-；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Reference_Drum_Speed [out:1] → Speed_Error [in:1]；omega [out:1] → Speed_Error [in:2]</p>
+<p>输出去向：Speed_Error [out:1] → xiDot [in:1]；Speed_Error [out:1] → Proportional_Torque [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+-</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-sqrt_referencesid-39">32. Sqrt_Reference（SID 39）</h3>
+<p>类型：<code>Math</code>。执行数学运算 sqrt；检查根号、平方等输入范围及量纲。</p>
+<p>输入来源：Limit_Reference_Square [out:1] → Sqrt_Reference [in:1]</p>
+<p>输出去向：Sqrt_Reference [out:1] → Initial_Speed [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operator</td>
+<td>sqrt</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-stop_release_gatesid-95">33. Stop_Release_Gate（SID 95）</h3>
+<p>类型：<code>Saturate</code>。把输入裁剪至[0,1]；检查是执行器限制、非负约束还是数值保护，不能把所有限值都解释为额定载荷。</p>
+<p>输入来源：Release_Normalization [out:1] → Stop_Release_Gate [in:1]</p>
+<p>输出去向：Stop_Release_Gate [out:1] → Release_Range [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerLimit</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperLimit</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-stop_speed_normalizationsid-100">34. Stop_Speed_Normalization（SID 100）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 1/P.stopReleaseSpeed。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Va [out:1] → Stop_Speed_Normalization [in:1]</p>
+<p>输出去向：Stop_Speed_Normalization [out:1] → Stopped_Release_Gate [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.stopReleaseSpeed</td>
+<td>20</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-stopped_release_gatesid-101">35. Stopped_Release_Gate（SID 101）</h3>
+<p>类型：<code>Saturate</code>。把输入裁剪至[0,1]；检查是执行器限制、非负约束还是数值保护，不能把所有限值都解释为额定载荷。</p>
+<p>输入来源：Stop_Speed_Normalization [out:1] → Stopped_Release_Gate [in:1]</p>
+<p>输出去向：Stopped_Release_Gate [out:1] → Release_Blend [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerLimit</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperLimit</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="36-torque_limitssid-57">36. Torque_Limits（SID 57）</h3>
+<p>类型：<code>Saturate</code>。把输入裁剪至[P.torqueMin,P.torqueMax]；检查是执行器限制、非负约束还是数值保护，不能把所有限值都解释为额定载荷。</p>
+<p>输入来源：Commanded_Torque [out:1] → Torque_Limits [in:1]</p>
+<p>输出去向：Torque_Limits [out:1] → Release_Blend [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerLimit</td>
+<td>P.torqueMin</td>
+<td>-3</td>
+</tr>
+<tr>
+<td>UpperLimit</td>
+<td>P.torqueMax</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="37-tcmdsid-8">37. Tcmd（SID 8）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Release_Blend [out:1] → Tcmd [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="38-xidotsid-9">38. xiDot（SID 9）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 2；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Speed_Error [out:1] → xiDot [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="39-varefsid-10">39. VaRef（SID 10）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 3；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Initial_Speed [out:1] → VaRef [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="40-tffsid-11">40. Tff（SID 11）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 4；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Paper_Feedforward [out:1] → Tff [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-tfbsid-12">41. Tfb（SID 12）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 5；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Feedback_Torque [out:1] → Tfb [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-omegarefsid-13">42. omegaRef（SID 13）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 6；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Reference_Drum_Speed [out:1] → omegaRef [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stopped_Release_Gate [out:1]</td>
+<td>Release_Blend [in:3]</td>
+</tr>
+<tr>
+<td>Stop_Speed_Normalization [out:1]</td>
+<td>Stopped_Release_Gate [in:1]</td>
+</tr>
+<tr>
+<td>Distance_Release_Gate [out:1]</td>
+<td>Release_Blend [in:2]</td>
+</tr>
+<tr>
+<td>Minimum_Braking_Gate [out:1]</td>
+<td>Distance_Release_Gate [in:2]</td>
+</tr>
+<tr>
+<td>Release_Range [out:1]</td>
+<td>Distance_Release_Gate [in:1]</td>
+</tr>
+<tr>
+<td>Stop_Release_Gate [out:1]</td>
+<td>Release_Range [in:1]</td>
+</tr>
+<tr>
+<td>Commanded_Torque [out:1]</td>
+<td>Torque_Limits [in:1]</td>
+</tr>
+<tr>
+<td>Regularize_Position [out:1]</td>
+<td>Feedforward_Inputs [in:1]</td>
+</tr>
+<tr>
+<td>Limit_Reference_Square [out:1]</td>
+<td>Sqrt_Reference [in:1]</td>
+</tr>
+<tr>
+<td>Remaining_Distance [out:1]</td>
+<td>Limit_Reference_Square [in:1]</td>
+</tr>
+<tr>
+<td>x [out:1]</td>
+<td>Remaining_To_Stop [in:1]</td>
+</tr>
+<tr>
+<td>x [out:1]</td>
+<td>Geometry_Ratio [in:1]</td>
+</tr>
+<tr>
+<td>x [out:1]</td>
+<td>Normalize_Distance [in:1]</td>
+</tr>
+<tr>
+<td>x [out:1]</td>
+<td>Acceleration_Inputs [in:1]</td>
+</tr>
+<tr>
+<td>x [out:1]</td>
+<td>Regularize_Position [in:1]</td>
+</tr>
+<tr>
+<td>One [out:1]</td>
+<td>Remaining_Distance [in:1]</td>
+</tr>
+<tr>
+<td>Normalize_Distance [out:1]</td>
+<td>Remaining_Distance [in:2]</td>
+</tr>
+<tr>
+<td>Sqrt_Reference [out:1]</td>
+<td>Initial_Speed [in:1]</td>
+</tr>
+<tr>
+<td>Initial_Speed [out:1]</td>
+<td>Acceleration_Inputs [in:2]</td>
+</tr>
+<tr>
+<td>Initial_Speed [out:1]</td>
+<td>VaRef [in:1]</td>
+</tr>
+<tr>
+<td>Initial_Speed [out:1]</td>
+<td>Reference_Payout_Speed [in:2]</td>
+</tr>
+<tr>
+<td>Geometry_Ratio [out:1]</td>
+<td>Reference_Payout_Speed [in:1]</td>
+</tr>
+<tr>
+<td>Reference_Payout_Speed [out:1]</td>
+<td>Reference_Drum_Speed [in:1]</td>
+</tr>
+<tr>
+<td>Reference_Drum_Speed [out:1]</td>
+<td>Speed_Error [in:1]</td>
+</tr>
+<tr>
+<td>Reference_Drum_Speed [out:1]</td>
+<td>omegaRef [in:1]</td>
+</tr>
+<tr>
+<td>xi [out:1]</td>
+<td>Integral_Torque [in:1]</td>
+</tr>
+<tr>
+<td>Proportional_Torque [out:1]</td>
+<td>Feedback_Torque [in:1]</td>
+</tr>
+<tr>
+<td>Integral_Torque [out:1]</td>
+<td>Feedback_Torque [in:2]</td>
+</tr>
+<tr>
+<td>Feedback_Torque [out:1]</td>
+<td>Commanded_Torque [in:2]</td>
+</tr>
+<tr>
+<td>Feedback_Torque [out:1]</td>
+<td>Tfb [in:1]</td>
+</tr>
+<tr>
+<td>Acceleration_Inputs [out:1]</td>
+<td>Reference_Payout_Accel [in:1]</td>
+</tr>
+<tr>
+<td>Reference_Payout_Accel [out:1]</td>
+<td>Reference_Drum_Accel [in:1]</td>
+</tr>
+<tr>
+<td>Reference_Drum_Accel [out:1]</td>
+<td>Feedforward_Inputs [in:2]</td>
+</tr>
+<tr>
+<td>Feedforward_Inputs [out:1]</td>
+<td>Paper_Feedforward [in:1]</td>
+</tr>
+<tr>
+<td>Paper_Feedforward [out:1]</td>
+<td>Commanded_Torque [in:1]</td>
+</tr>
+<tr>
+<td>Paper_Feedforward [out:1]</td>
+<td>Tff [in:1]</td>
+</tr>
+<tr>
+<td>Va [out:1]</td>
+<td>Measured_Speed_Reserved [in:1]</td>
+</tr>
+<tr>
+<td>Va [out:1]</td>
+<td>Stop_Speed_Normalization [in:1]</td>
+</tr>
+<tr>
+<td>Remaining_To_Stop [out:1]</td>
+<td>Release_Normalization [in:1]</td>
+</tr>
+<tr>
+<td>Release_Normalization [out:1]</td>
+<td>Stop_Release_Gate [in:1]</td>
+</tr>
+<tr>
+<td>Torque_Limits [out:1]</td>
+<td>Release_Blend [in:1]</td>
+</tr>
+<tr>
+<td>Release_Blend [out:1]</td>
+<td>Tcmd [in:1]</td>
+</tr>
+<tr>
+<td>Speed_Error [out:1]</td>
+<td>xiDot [in:1]</td>
+</tr>
+<tr>
+<td>Speed_Error [out:1]</td>
+<td>Proportional_Torque [in:1]</td>
+</tr>
+<tr>
+<td>Filtered_Derivative_Torque [out:1]</td>
+<td>Feedback_Torque [in:3]</td>
+</tr>
+<tr>
+<td>omega [out:1]</td>
+<td>Speed_Error [in:2]</td>
+</tr>
+<tr>
+<td>omega [out:1]</td>
+<td>Filtered_Derivative_Torque [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>分别观察Tff、Tfb、限幅前命令、Tcmd与积分状态。前馈承担名义负载，反馈修正误差；参考速度不等于实际停车条件。</p>
+<p>建议一次只在软件副本改变一个参数：PI与PID使用同一物理对象比较，观察微分支路的输入是测量转速还是误差，避免参考突变导致微分冲击。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

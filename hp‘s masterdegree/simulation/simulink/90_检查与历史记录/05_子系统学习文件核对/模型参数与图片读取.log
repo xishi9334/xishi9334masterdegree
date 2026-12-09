@@ -1,0 +1,8 @@
+LESSON_EXPORT ConstCurrent_Arrest_20kg scopes=1
+LESSON_EXPORT EM_Arresting_PID scopes=3
+LESSON_EXPORT EM_Arresting_Prelim scopes=3
+LESSON_EXPORT Detailed_Dual_Brake_Arresting scopes=17
+LESSON_EXPORT EM_Arresting_PID_20kg scopes=3
+LESSON_EXPORT EM_Arresting_PI_20kg scopes=3
+LESSON_EXPORT Arresting_Advanced_Control scopes=12
+LESSON_PARAMETERS_COMPLETE

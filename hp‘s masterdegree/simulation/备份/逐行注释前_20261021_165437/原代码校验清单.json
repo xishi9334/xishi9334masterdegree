@@ -1,0 +1,450 @@
+[
+  {
+    "file": "start_arresting_demo.m",
+    "code_lines": 85,
+    "annotated_lines": 85,
+    "code_sha256": "b302e3414b71be94eaf623935f53dd11ccaa33db8e9ead9303ecbc5378bdc018",
+    "source_sha256": "aa93bb7ff8d58eb7cf9838e8b9fd6a55a386e7286ee904edb0f217b4b14c8a13",
+    "annotated_sha256": "201a0583ed2967bef8ad20e399c054115fb84aba8c804b06f1f1a169a55e5086"
+  },
+  {
+    "file": "01_恒流动力学入门\\START_01.m",
+    "code_lines": 3,
+    "annotated_lines": 3,
+    "code_sha256": "3c836c84914d3bda2a18eb57cfe3a0e593e65dae94fcedb5600f9b24970cb702",
+    "source_sha256": "4ead1f64e301111c728f7016a614c775708dd0e3a1498c70d73e4a02de7098d0",
+    "annotated_sha256": "320c44435486d86ccdd61a9f9f43c0914fac6f3b44c2b82cca5f68996c4d2028"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\build_const_current_arrest_20kg.m",
+    "code_lines": 110,
+    "annotated_lines": 110,
+    "code_sha256": "ea353af2c3d1dfbaa0a1b3b1c83bb985d3ef9e894096ede229da942b0cf4a84b",
+    "source_sha256": "851c86caef4c6e537c20a98434fa021c910f94785b06fb11b1efb8bc8615342b",
+    "annotated_sha256": "f9de8e20622d02dbc30728552000b5ddc2067626b4682776430d86702ec00736"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\const_current_arrest_params.m",
+    "code_lines": 37,
+    "annotated_lines": 37,
+    "code_sha256": "0b8cee3f6691524dd269c274bbc02e22eaa7da5a1850c4da5e22e30e904c59a3",
+    "source_sha256": "006ff96a0046c109e42f76a1d9fa7955ba19b6c077f0d851976cac518014ea73",
+    "annotated_sha256": "83885529b5c209bde681a94a96c0cace94c383099e127117bcbdf17f9b0c12d2"
+  },
+  {
+    "file": "01_恒流动力学入门\\02_模型与参数\\run_const_current_arrest_20kg.m",
+    "code_lines": 131,
+    "annotated_lines": 131,
+    "code_sha256": "32b0fbed20b0f97e42b1cafe745260660e3178faa2116431927d7bf378a2c683",
+    "source_sha256": "93efe5fdb7ecb6ccd2ba3a41fb4606febfad1ef7772a32c5f5c85da88c288556",
+    "annotated_sha256": "4ca5483b5e8c0e87c32d78eb85278ac30418075976ce9697d49e2092ddb0c9ba"
+  },
+  {
+    "file": "02_论文PI与PID对比\\START_02.m",
+    "code_lines": 3,
+    "annotated_lines": 3,
+    "code_sha256": "c6db1102e4ab728b8c1bb8e65c10ef1dd05f098435eac85618b3385222acb58c",
+    "source_sha256": "70ff131a7baba77e52dfc489fc0e712cf56d4f03493ff1f19efa64f1e9c89fe8",
+    "annotated_sha256": "bdde6c30414eb10e9c843c8937d70b3de250ef29da148ee11f17a7ff39ceb559"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\em_arresting_params.m",
+    "code_lines": 33,
+    "annotated_lines": 33,
+    "code_sha256": "f02ec33d1290a766056586f4c4a7aee8347f70bf1cc4eaf46ae17a0a9e9f5691",
+    "source_sha256": "7211b87c26747fac60f530619f8c0a98e0fa65865bc7b82d831f36f9135f1d1a",
+    "annotated_sha256": "ffdc9a2e8a221d27703542fc7abb65a278c73dd2959df6b714270e40c4eac53d"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\run_compare_pi_pid.m",
+    "code_lines": 140,
+    "annotated_lines": 140,
+    "code_sha256": "534869f4277ce0a47e2627d50c13e93daaf5c5ef5e4da1dc11e72a52fe825746",
+    "source_sha256": "82f5cd0ada0dd460ce7050d42dadfc3a6af0cb687f155a8f99051af4a22c81fa",
+    "annotated_sha256": "390b4abcb57e63a8e4016b3cee8b3e8a046b23e705216d50cf18b3f8a7bf4891"
+  },
+  {
+    "file": "02_论文PI与PID对比\\02_模型与参数\\run_em_arresting.m",
+    "code_lines": 101,
+    "annotated_lines": 101,
+    "code_sha256": "3a1e16320e1dce918296efa28ddcbb3c6d21962f7ebbdb6cfecc1ba1fb35aa92",
+    "source_sha256": "e16007c0cfcde32b6ea4f8412e1ab84c6eee81bc881709ee67e1f00e0882b0ea",
+    "annotated_sha256": "6e41c85a7b8cf0f8b6c8b49414f6d1d1eff720ca6c074cefc3bedd02682eb019"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\START_03.m",
+    "code_lines": 3,
+    "annotated_lines": 3,
+    "code_sha256": "448b60cf76a5a70abd7eac734771127361325b27cebabd03a1bc892be682c07a",
+    "source_sha256": "3a8a49750ae49f68bf1fbedf7ada4f06a34be19cdd6630b52c21253d75d67a6f",
+    "annotated_sha256": "37423c687e53a4263d9a9ea245e3e05a71378dba0378afddcefce257becf2833"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arrest_command_selector.m",
+    "code_lines": 11,
+    "annotated_lines": 11,
+    "code_sha256": "1afee1928318e73bc0f6de023df8b8cbd0cd445aee2aedd36216c2ff39f4a2e3",
+    "source_sha256": "bed509850f14e7b23077a7aeb42d26985d88a3aa1bc8a19c97f00e674dc8f16b",
+    "annotated_sha256": "8babd49d93e281fb0ef53d5d734fcab32c1d02bbee5be36feeace3a2770ab63e"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arrest_force_resolution.m",
+    "code_lines": 8,
+    "annotated_lines": 8,
+    "code_sha256": "70e230208b35f1f9a26a44d1eed06f30a7feb8204401079433e0b23d80619c4b",
+    "source_sha256": "4a03878bdb0517a21ee42fddd33157975eb7db734e20c1c25646020addda2d51",
+    "annotated_sha256": "c0f2d931cc5d8f7222f1641a3b6934ba6aa37b4d5fe5c99d14daf925d78a12a6"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arrest_geometry.m",
+    "code_lines": 23,
+    "annotated_lines": 23,
+    "code_sha256": "4307de0ea7aeeaca9f9af764c72051d539ce8d9b34b693a795cd48328409b705",
+    "source_sha256": "d9f7c541750e00e147a5e394b59ce1c172998b69904ca5322e227ddf4b333706",
+    "annotated_sha256": "98d2199bde5d8a492e9783a61ea36034d18d4e6faaf5463465b1717a061836a2"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arrest_reference_manager.m",
+    "code_lines": 15,
+    "annotated_lines": 15,
+    "code_sha256": "1fc08c76a74f2d93c0f5b086595731316495a2f3fce1a7a4c07310b6bbc714bd",
+    "source_sha256": "c0f123d807b5258de5139c38b33849a9b15694e3399b440b3f1a13580529b100",
+    "annotated_sha256": "ad6047131f26b2ad4e101e1cd9e1c857b542dd6c90773ab698b2c387bd2acccd"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arrest_safety_limiter.m",
+    "code_lines": 19,
+    "annotated_lines": 19,
+    "code_sha256": "51d21fc743d4702f8cc23be9d4bf0254a5f30f0430e2c074dafc8e31bc70310c",
+    "source_sha256": "3d53ef991bcb4c492276923daa595ecb39e582118133d12a49e736cf1e962259",
+    "annotated_sha256": "e71c5fa177e63a0bc5bbd0faf741f9cd4bfce43fcc62c856e174da6295a708c7"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arrest_temperature_derate.m",
+    "code_lines": 10,
+    "annotated_lines": 10,
+    "code_sha256": "40cbfc509122711c3143093f28ae5df22641a56003b237a253cc5c2f2ad55386",
+    "source_sha256": "f53f60c063cc2c669f9d388737167fba55c47fe27566b67749125abd59bc5fdb",
+    "annotated_sha256": "d239070cb9b27706a705a16d6e88598f451a36e3317a477c969cc5485c67dfff"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\arrest_tension_allocator.m",
+    "code_lines": 24,
+    "annotated_lines": 24,
+    "code_sha256": "ef5be298da90d56f4e9ae7228723d172e9ddd516003038023911f72b5be685bd",
+    "source_sha256": "a04eb5657c13f06dd62a099197f09730a92d955cd40b4fa9e98b698bd5200524",
+    "annotated_sha256": "2a1b6fbf0617036e881db3bb3d7c96d0b047ad74252d7b2548a3c55642ced91f"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\build_detailed_dual_arresting_model.m",
+    "code_lines": 596,
+    "annotated_lines": 596,
+    "code_sha256": "2b15c8e224a4a83b45bae22e7ca19e7fc391ce61c6354519d955c983e2de1d12",
+    "source_sha256": "2815b9f61336b7155c61f10b5b75cf210d529d86c9495a974197aab20cb286c1",
+    "annotated_sha256": "77693ed1c73b0c76067fd4ccfb7e92c9c32d2029b58d1c0d35f452f1cc82695e"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\detailed_arresting_params.m",
+    "code_lines": 94,
+    "annotated_lines": 94,
+    "code_sha256": "562e97d528a1ad0bc70893a657701874ed75a7357c2a250047fd7601376b9fe0",
+    "source_sha256": "35afca717c9b907ede9610cfa64db82917d864af439abed740a2db71a837838f",
+    "annotated_sha256": "273f8b530b0a277d1316383b932acd34f9f6996d20486c31980071635344338a"
+  },
+  {
+    "file": "03_双侧张力与纠偏\\02_模型与参数\\run_detailed_arresting_comparison.m",
+    "code_lines": 120,
+    "annotated_lines": 120,
+    "code_sha256": "631961c4927dcb7dcb676bb42171b2f95224641cae272bef3f9ad229ee31b729",
+    "source_sha256": "4b5a6952b3d97b19f7c5207d3720e93c6227e057d6da970afb5cb2167e682e2f",
+    "annotated_sha256": "874d75221f6ecb29a236978481e5c0e343d9b62ca4ffcb5f5e7c129979f9cc2e"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\START_04.m",
+    "code_lines": 3,
+    "annotated_lines": 3,
+    "code_sha256": "ab7f60b12857bd3706adc7b24b491bfedc8291e082fc04490ce1008fb44896d9",
+    "source_sha256": "47de63e4999a481fa4cef3c3437344112c274997ecb87b4ec54d88f737861e76",
+    "annotated_sha256": "0a214e5ce7b1facd29fac7e7b3a8757c210d78534442cc1272cdf41fdf05564d"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\em_arresting_20kg_params.m",
+    "code_lines": 39,
+    "annotated_lines": 39,
+    "code_sha256": "e600bf583cf098345d82b455c5656fd60c663abf111138d7e084bc7ad539e799",
+    "source_sha256": "2218312f892c9e57f40cf1e7cf11feeff0e2b5b4cf56e7fbf2ba81fcddddc059",
+    "annotated_sha256": "a2d9b873fc86faf8a531db877f95dfaa8aeda9716abc16a464e8cd06fd12c0aa"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\run_compare_pi_pid_20kg.m",
+    "code_lines": 86,
+    "annotated_lines": 86,
+    "code_sha256": "c2654f9d6aa3fc01658454f323cd5a48bf7eea258e6f2cee3ec1663cdbc69e74",
+    "source_sha256": "cb966a60e0f9edd7d95896aaaa27a951915f7d5b78b593d259e4913b29fa9b6a",
+    "annotated_sha256": "46b43d78fbc89466bcaf8d8ce273261c22cf5a271c772d6401d6f3f5f078c09d"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\simulate_pi_pid_20kg.m",
+    "code_lines": 66,
+    "annotated_lines": 66,
+    "code_sha256": "0b629f69f02cd6e86ea57c7d13cea53fc44286e808a56c23f291213721a7db67",
+    "source_sha256": "15e6e3c823bde226bbc2042895829ed049e6ddf6f1802dec524e688c807e0025",
+    "annotated_sha256": "f28201b9497f2ddcca2e04efc778f8cc6b85baffdf73beedd88766ce908ffdb3"
+  },
+  {
+    "file": "04_20kg_PI与PID对比\\02_模型与参数\\validate_pi_pid_20kg.m",
+    "code_lines": 19,
+    "annotated_lines": 19,
+    "code_sha256": "a70ac3346b3907b17b0f89534da138208ff2a358022697548e95294e7bfdb6df",
+    "source_sha256": "6c6438847f036270b79f0d2965f82e0d2fab16617244b3a7c761cd15a73315c3",
+    "annotated_sha256": "5bb0bf21690f3f9e7780d653f291b1b399ad335bd254f89d576437d4f97c81dd"
+  },
+  {
+    "file": "05_控制方法进阶\\START_05.m",
+    "code_lines": 3,
+    "annotated_lines": 3,
+    "code_sha256": "0ff0852fe6d3b0113ceb2bf071eb3616aa1e012c7a3d424c04f5cf508a0aafa0",
+    "source_sha256": "43787e8ce3760d7807a49db9b3161dffb051df68cfa03d127c3ac82cbffb5a27",
+    "annotated_sha256": "928fc9739f44acb9e12e646e2dbd1ee0a7a6d799c6b7aac5e93ff6aac19e7214"
+  },
+  {
+    "file": "05_控制方法进阶\\start_advanced_control.m",
+    "code_lines": 38,
+    "annotated_lines": 38,
+    "code_sha256": "1a2df0b96a277069ea576cbc27e3fa50a511917c801a44f5e296b6c7bb3b5b96",
+    "source_sha256": "8f18c847bedb5a8d1854d4fbdf242279ced61c40373799cb39393e70730cddb6",
+    "annotated_sha256": "50d03009426983fe02eba08e3c95fadbc74acc43e37c275bd8d6d8381bd92409"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\add_advanced_disturbance.m",
+    "code_lines": 27,
+    "annotated_lines": 27,
+    "code_sha256": "db2577272e2d3cfbf37369d9efbfda289737f0fbb371c6336d52781ff81a568b",
+    "source_sha256": "7d35ccd69ee680c47d5e2c032fc824f7f64f79dc34a48653b48a06d6c3b731b1",
+    "annotated_sha256": "1cb5c9cddaa3fa5a47edb4e9de99b2e3d7c387ce335d44ecafcaa4770b9ca461"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_controller_sfun.m",
+    "code_lines": 34,
+    "annotated_lines": 34,
+    "code_sha256": "21cbe7550a7dd53fabaa0a55763c1b8e844a1a8f5362bb2c08c1144bdee0f4eb",
+    "source_sha256": "a13caa1a719c729ee5900d1cf8a42ac0f3b5c7f3e00307c969afaf88aa250023",
+    "annotated_sha256": "085da7602ea195a727add70cce23deb7c8c159fd3ec0692b3c33537ef13100a4"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_controller_step.m",
+    "code_lines": 66,
+    "annotated_lines": 66,
+    "code_sha256": "3e368725f5c308699eacb2c53618cfbf0ab505c5a1865ac323159c9702ec707d",
+    "source_sha256": "f22ab97aa561690b6dc33c5cf002a0af8a23b1eef35e2a04720bfb140306cbaf",
+    "annotated_sha256": "b1e578c4bb4c032540b32ea9a6c4cce5fef89bb66721b17e2c92e4a103edf52e"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_control_config.m",
+    "code_lines": 46,
+    "annotated_lines": 46,
+    "code_sha256": "7cc1ac03c20ec49d9e0bde7233b41446e2fafbe3d62d60f86cde788d8ac84aed",
+    "source_sha256": "a88f15f5e2c174cdfb7fd56236a6c60e4caed2f6cd794b73d3d2c85b5a1c233c",
+    "annotated_sha256": "e7dc4e2eb1f088e09fdcfac12048600d8b9db2f6e930e38938b17d17fe0b756a"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_initialize.m",
+    "code_lines": 9,
+    "annotated_lines": 9,
+    "code_sha256": "2b6a0320c1fd8f9575a9f63388164f7cf1a2efc67a6e9fa73b6a127a605559a9",
+    "source_sha256": "993902cff07adeefbfe881af037ad563a1783bf333897c5f95942d5ba92e0444",
+    "annotated_sha256": "c6a7fbb7296ae67b46b67f88c24f8353675724429da69106bd9ccbfc15b61c63"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_metrics.m",
+    "code_lines": 35,
+    "annotated_lines": 35,
+    "code_sha256": "59c7a7957b058ec428d06ad20b38beb093464b8122c1c4d8c123957574952f8b",
+    "source_sha256": "89c847945b11588e922b81169e9e7e4adec8b6efb9e02ed670611e3f2c8b311a",
+    "annotated_sha256": "273872d77a8e9dd11350b0d69c9801aa51aac5371b489845d698f7aa6b716ba7"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_mpc.m",
+    "code_lines": 71,
+    "annotated_lines": 71,
+    "code_sha256": "74e882b4cfee1afa78d18e1454a416aefe24261a93eef76f136450d083f9ad71",
+    "source_sha256": "0a28a413fea56ef41a511d3b3336fd0f8abce0352e2384f5ea30462b654304f6",
+    "annotated_sha256": "ef84d4bb748e9f17717038e8d233a440ae782966d79ecda9b30b476b91e2e0ee"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_mpc_diagnostics.m",
+    "code_lines": 8,
+    "annotated_lines": 8,
+    "code_sha256": "26cd1eebce1e770dde53b86dfe03d6b4f34e5bc60042a01031239a9d05a8b9d5",
+    "source_sha256": "7ab81fc7c17330f4de033174cf2923017b560b6f3d74721d188aa8cbba258636",
+    "annotated_sha256": "5833daf72a467596a90622082394120bfe123022b3d4309d6db5764ed3ffb033"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\advanced_params.m",
+    "code_lines": 5,
+    "annotated_lines": 5,
+    "code_sha256": "d39792e138dcc59cb9ec39e4164e8b3fcf7a8ae876cb31ec1566c779f7db8ee7",
+    "source_sha256": "34e487832e6ac900dd9bcf3d314397473c2b6b7a60bb6f057ccb616074a072eb",
+    "annotated_sha256": "35885f1bee41d8555ba052bd8092eeaab31887a239c37c2d3616df18e7b29e4e"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arrest_command_selector.m",
+    "code_lines": 11,
+    "annotated_lines": 11,
+    "code_sha256": "1afee1928318e73bc0f6de023df8b8cbd0cd445aee2aedd36216c2ff39f4a2e3",
+    "source_sha256": "1f4c2fa1732823b59905cee0f7226fc7e7d0ed586b593e1d609054ddc8cfe009",
+    "annotated_sha256": "8babd49d93e281fb0ef53d5d734fcab32c1d02bbee5be36feeace3a2770ab63e"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arrest_force_resolution.m",
+    "code_lines": 8,
+    "annotated_lines": 8,
+    "code_sha256": "70e230208b35f1f9a26a44d1eed06f30a7feb8204401079433e0b23d80619c4b",
+    "source_sha256": "1b7c7bc69097cab1ef36638e25285c0563cd96503522e9154615a45bc54c66cc",
+    "annotated_sha256": "c0f2d931cc5d8f7222f1641a3b6934ba6aa37b4d5fe5c99d14daf925d78a12a6"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arrest_geometry.m",
+    "code_lines": 23,
+    "annotated_lines": 23,
+    "code_sha256": "4307de0ea7aeeaca9f9af764c72051d539ce8d9b34b693a795cd48328409b705",
+    "source_sha256": "1c9546f7871baf112479c25c3976db66925eaf36a8b923ba8a7b55ff0c3ac116",
+    "annotated_sha256": "98d2199bde5d8a492e9783a61ea36034d18d4e6faaf5463465b1717a061836a2"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arrest_reference_manager.m",
+    "code_lines": 15,
+    "annotated_lines": 15,
+    "code_sha256": "1fc08c76a74f2d93c0f5b086595731316495a2f3fce1a7a4c07310b6bbc714bd",
+    "source_sha256": "49ec7c062f7beaefec10c64998c8cf5e246c077159334d971e97661f580c272d",
+    "annotated_sha256": "ad6047131f26b2ad4e101e1cd9e1c857b542dd6c90773ab698b2c387bd2acccd"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arrest_safety_limiter.m",
+    "code_lines": 19,
+    "annotated_lines": 19,
+    "code_sha256": "51d21fc743d4702f8cc23be9d4bf0254a5f30f0430e2c074dafc8e31bc70310c",
+    "source_sha256": "705e04ccf217bc0fe103d63908c1e20f9cf27c1b2206311a1185d3c92bfc3a72",
+    "annotated_sha256": "e71c5fa177e63a0bc5bbd0faf741f9cd4bfce43fcc62c856e174da6295a708c7"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arrest_temperature_derate.m",
+    "code_lines": 10,
+    "annotated_lines": 10,
+    "code_sha256": "40cbfc509122711c3143093f28ae5df22641a56003b237a253cc5c2f2ad55386",
+    "source_sha256": "73db86904695c3d9cece8fc7d3ac1d70d10242ea10e2bd8c007a33da666d3fd2",
+    "annotated_sha256": "d239070cb9b27706a705a16d6e88598f451a36e3317a477c969cc5485c67dfff"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\arrest_tension_allocator.m",
+    "code_lines": 24,
+    "annotated_lines": 24,
+    "code_sha256": "ef5be298da90d56f4e9ae7228723d172e9ddd516003038023911f72b5be685bd",
+    "source_sha256": "528c06969e554e559ddab8203ac9191bb53c49b00ba050339568d36fa388393f",
+    "annotated_sha256": "2a1b6fbf0617036e881db3bb3d7c96d0b047ad74252d7b2548a3c55642ced91f"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\build_advanced_control.m",
+    "code_lines": 102,
+    "annotated_lines": 102,
+    "code_sha256": "e63eaf6d21209901570515b46f2724753c15472c4e6baf3b495a1c7a2a083ce5",
+    "source_sha256": "8ac5e201475a721f0c3dc6854fd771d5cfdef655c97a3676f9c1d8e4b39937db",
+    "annotated_sha256": "c20ffcbea9522426f1280a65833ce818b21ce5a7907d622720045ccb2338f6e6"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\detailed_arresting_params.m",
+    "code_lines": 94,
+    "annotated_lines": 94,
+    "code_sha256": "562e97d528a1ad0bc70893a657701874ed75a7357c2a250047fd7601376b9fe0",
+    "source_sha256": "8b3244ac8f1f3f4b97008816ab070bc07d23a071676cb6f8dea229d07421fd58",
+    "annotated_sha256": "273f8b530b0a277d1316383b932acd34f9f6996d20486c31980071635344338a"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\finalize_advanced_package.m",
+    "code_lines": 34,
+    "annotated_lines": 34,
+    "code_sha256": "175c0ff3259a7ee7c6b7fea7da926e450732b288bbb7c92039b3118c0633c434",
+    "source_sha256": "3a7694ef8917b90d5a0abadce49f3120448cca2921784ed95f979bf7d882be5c",
+    "annotated_sha256": "f96018f53cc84a72a2df91d61cba1ce86d81c79b62b2cf65a37ded20ebf83aa5"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\organize_advanced_wiring.m",
+    "code_lines": 99,
+    "annotated_lines": 99,
+    "code_sha256": "47b7f4ce1258bb85d11a3d29031c789ad76b59e27ac2d994e7726c700dd6cad8",
+    "source_sha256": "1d9f813304773d950b6c1669dd6f8665e9405cea0863494c37f37d77a7c5adde",
+    "annotated_sha256": "d1219329372e963341e50f2df207d2fa94969ac94dde82e2ba8f595388e61b4b"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\plot_advanced_results.m",
+    "code_lines": 36,
+    "annotated_lines": 36,
+    "code_sha256": "8d2127c81e9761dcf71ce62e41b260351d1f280fae563a923fa7ad7c8b661a24",
+    "source_sha256": "00988edf07674220ab6df70feea35204f10753f12a54f93abe9809af5dc28797",
+    "annotated_sha256": "e21045cd14a93da4a3e3a706fa917dab7c8b322ccfefeb8fcb173e4c76853de0"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\plot_advanced_validation.m",
+    "code_lines": 28,
+    "annotated_lines": 28,
+    "code_sha256": "dbde93a365a16a29dc398a6d7d74d39cf63fa65429d467be4a8a7e720555871b",
+    "source_sha256": "e4a09f3c1e04faecec43afb4d15d809270ecf0e70edc79066adf078f2046e3b4",
+    "annotated_sha256": "a47abb145716b3b2331680201af3a8d93bcf1a3ffb11fd5915c751c403cac57c"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\refresh_advanced_diagnostics.m",
+    "code_lines": 19,
+    "annotated_lines": 19,
+    "code_sha256": "8abae8fd38b7e7e722197f774d9c5e7e8fb0bc9b9d36256481a525fa6fe7df36",
+    "source_sha256": "bf138a503d614b95052c196e1a9fdb6154b2759d020d0a475583fb938e97b7b5",
+    "annotated_sha256": "ca6b74cd8ef1594da8d7c79d7846aef63c3e25a5226540385ddf4a1b6fa51c40"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\run_advanced_comparison.m",
+    "code_lines": 23,
+    "annotated_lines": 23,
+    "code_sha256": "164d029339c7ba9df2fb2f197b6450f9a40b72167f5214ed7e186ff57bc4fbb8",
+    "source_sha256": "83f1a63bfaa94d7e3d9f4355bfc6d47f8c05cd5c11e8cbc2ea29757dcc208713",
+    "annotated_sha256": "fede8a29d75deca6deaab96b0f5dfd0460c3851c9002859c8c3faf5f38bd2056"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\run_advanced_validation.m",
+    "code_lines": 66,
+    "annotated_lines": 66,
+    "code_sha256": "ee9accb950580f9f9cf1bde3ea47c94a514970e30f3ef694dda328debd50c779",
+    "source_sha256": "33762d9433dc2a808d17bff9c0d8c64e5097ba0412e524581b0e15f6f40a5e88",
+    "annotated_sha256": "12da71c363f066a8bae543076a3d1f8a1d19cc2af29526c9e9de81d70ca1aac3"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\run_mpc_additional_checks.m",
+    "code_lines": 22,
+    "annotated_lines": 22,
+    "code_sha256": "9d66aa9b808883ad0694f5703c864ecd92d78052427a1cedc415596b46c1b549",
+    "source_sha256": "8ddb0b0860566cda260001ece17949f02f556786b8991dc719196c897c219c60",
+    "annotated_sha256": "f3c6f745ff42359e570157d97c10dd30b71b2e9fe226d9f84d0866e77544695d"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\simulate_advanced_control.m",
+    "code_lines": 19,
+    "annotated_lines": 19,
+    "code_sha256": "fe576850571049990f9106bfe8cda7240e90bf6201d5304f807abb53523edcc0",
+    "source_sha256": "42b3e62bd0d16c8a66fb942c3d4dc4f5451e7ccffd2c0f877e61b137fb9ba1ba",
+    "annotated_sha256": "87cb53e7521e92681354b603139c7a1a90c1a3c5d2849a127a7ef3114a54cb28"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\validate_advanced_controls.m",
+    "code_lines": 36,
+    "annotated_lines": 36,
+    "code_sha256": "cefa908ea031e688285e18166ead36584620c3209ae4ea0233ec8dd0df964cee",
+    "source_sha256": "65a6a4c831d7272ee030497742f989d069511ad66ca76e6265f0083bf7e92f98",
+    "annotated_sha256": "60feafcd1da67a8f0b69ec86828697079c41bf0a72dffc4ac0676b71e2084da6"
+  },
+  {
+    "file": "05_控制方法进阶\\02_模型与程序\\write_advanced_report.m",
+    "code_lines": 89,
+    "annotated_lines": 89,
+    "code_sha256": "2429a3fb012e1d99c68e9fdf99fb243ece244e12a768f35a4b91790b20d3ab42",
+    "source_sha256": "5b265e4f6885b9fe8ee3497d04ba1a6e6a52a9005a512a38354ce97a199889e1",
+    "annotated_sha256": "7f1a6ecf60016592b5cf44a338e755e020f3ada6233e446ff39b4da704f29aa1"
+  }
+]

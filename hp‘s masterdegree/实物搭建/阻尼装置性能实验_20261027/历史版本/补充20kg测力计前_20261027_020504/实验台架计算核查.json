@@ -1,0 +1,205 @@
+{
+  "date": "2026-10-27",
+  "kind": "design calculations only, NOT measured results",
+  "confirmed_hardware": {
+    "mass_kg": 20.0,
+    "entry_speed_m_s": 20.0,
+    "approx_radius_m": 0.1,
+    "approx_stop_distance_m": [
+      30,
+      40
+    ],
+    "no_gearbox": true,
+    "no_moving_pulley": true,
+    "command_range_V": [
+      0,
+      5
+    ],
+    "actual_rated_current_A": null,
+    "actual_brake_rated_torque_Nm": null
+  },
+  "ideal_parallel_uniform_deceleration_examples": [
+    {
+      "stop_distance_m": 30.0,
+      "total_initial_energy_J": 4000.0,
+      "uniform_deceleration_time_s": 3.0,
+      "ideal_parallel_side_tension_N": 66.66666666666667,
+      "ideal_side_torque_Nm": 6.666666666666668,
+      "symmetric_side_energy_J": 2000.0000000000002,
+      "side_initial_power_W": 1333.3333333333335,
+      "side_average_power_W": 666.6666666666667
+    },
+    {
+      "stop_distance_m": 35.0,
+      "total_initial_energy_J": 4000.0,
+      "uniform_deceleration_time_s": 3.5,
+      "ideal_parallel_side_tension_N": 57.142857142857146,
+      "ideal_side_torque_Nm": 5.714285714285715,
+      "symmetric_side_energy_J": 2000.0000000000005,
+      "side_initial_power_W": 1142.8571428571431,
+      "side_average_power_W": 571.4285714285716
+    },
+    {
+      "stop_distance_m": 40.0,
+      "total_initial_energy_J": 4000.0,
+      "uniform_deceleration_time_s": 4.0,
+      "ideal_parallel_side_tension_N": 50.0,
+      "ideal_side_torque_Nm": 5.0,
+      "symmetric_side_energy_J": 2000.0,
+      "side_initial_power_W": 1000.0,
+      "side_average_power_W": 500.0
+    }
+  ],
+  "speed_and_power_examples": [
+    {
+      "rpm": 100,
+      "omega_rad_s": 10.471975511965978,
+      "rope_speed_at_r0p1_m_s": 1.0471975511965979,
+      "power_at_8Nm_W": 83.77580409572782,
+      "three_turn_window_s": 1.8
+    },
+    {
+      "rpm": 300,
+      "omega_rad_s": 31.41592653589793,
+      "rope_speed_at_r0p1_m_s": 3.141592653589793,
+      "power_at_8Nm_W": 251.32741228718345,
+      "three_turn_window_s": 0.6
+    },
+    {
+      "rpm": 600,
+      "omega_rad_s": 62.83185307179586,
+      "rope_speed_at_r0p1_m_s": 6.283185307179586,
+      "power_at_8Nm_W": 502.6548245743669,
+      "three_turn_window_s": 0.3
+    },
+    {
+      "rpm": 1000,
+      "omega_rad_s": 104.71975511965977,
+      "rope_speed_at_r0p1_m_s": 10.471975511965978,
+      "power_at_8Nm_W": 837.7580409572781,
+      "three_turn_window_s": 0.18
+    },
+    {
+      "rpm": 1900,
+      "omega_rad_s": 198.96753472735358,
+      "rope_speed_at_r0p1_m_s": 19.89675347273536,
+      "power_at_8Nm_W": 1591.7402778188286,
+      "three_turn_window_s": 0.09473684210526316
+    },
+    {
+      "rpm": 2000,
+      "omega_rad_s": 209.43951023931953,
+      "rope_speed_at_r0p1_m_s": 20.943951023931955,
+      "power_at_8Nm_W": 1675.5160819145563,
+      "three_turn_window_s": 0.09
+    }
+  ],
+  "target_test_bench_point": {
+    "torque_Nm": 10,
+    "rpm": 2000,
+    "mechanical_power_W": 2094.3951023931954,
+    "power_with_25pct_margin_W": 2617.993877991494,
+    "note": "Test bench capacity target, not permission to operate the unknown brake here"
+  },
+  "steady_matrix": {
+    "speeds_rpm": [
+      100,
+      300,
+      600,
+      1000,
+      1900
+    ],
+    "current_fraction_sequence": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      0.75,
+      0.5,
+      0.25,
+      0.1,
+      0
+    ],
+    "repetitions": 3,
+    "windows_per_device": 165,
+    "windows_two_devices": 330,
+    "note": "Only execute points inside confirmed electrical/mechanical/thermal limits"
+  },
+  "falling_weight_examples": [
+    {
+      "mass_kg": 1.0,
+      "quasi_static_torque_at_r0p1_Nm": 0.980665,
+      "potential_energy_at_1m_J": 9.80665
+    },
+    {
+      "mass_kg": 2.0,
+      "quasi_static_torque_at_r0p1_Nm": 1.96133,
+      "potential_energy_at_1m_J": 19.6133
+    },
+    {
+      "mass_kg": 5.0,
+      "quasi_static_torque_at_r0p1_Nm": 4.903325,
+      "potential_energy_at_1m_J": 49.033249999999995
+    }
+  ],
+  "one_meter_lossless_fall_upper_bound": {
+    "speed_m_s": 4.428690551393267,
+    "rpm_at_r0p1": 422.908795607166
+  },
+  "available_equipment": {
+    "speed_controlled_motor": true,
+    "drum": true,
+    "force_gauge": true,
+    "force_gauge_range_N": null,
+    "force_gauge_update_rate_Hz": null,
+    "first_test": "Low-speed traction with fixed 90 degree measuring pulley"
+  },
+  "available_equipment_speed_examples": [
+    {
+      "rope_speed_m_s": 0.2,
+      "brake_rpm": 19.098593171027442
+    },
+    {
+      "rope_speed_m_s": 0.5,
+      "brake_rpm": 47.7464829275686
+    },
+    {
+      "rope_speed_m_s": 1.0,
+      "brake_rpm": 95.4929658551372
+    }
+  ],
+  "gauge_example": {
+    "note": "Illustration, NOT measured data",
+    "read_N": 80,
+    "zero_N": 5,
+    "rope_tension_N": 53.03300858899106,
+    "assembly_resisting_torque_Nm": 5.303300858899107,
+    "rope_speed_m_s": 0.5,
+    "mechanical_power_W": 26.51650429449553
+  },
+  "gauge_range_examples": [
+    {
+      "gauge_rating_N": 100,
+      "rope_limit_with_1p5_margin_N": 47.14045207910316
+    },
+    {
+      "gauge_rating_N": 200,
+      "rope_limit_with_1p5_margin_N": 94.28090415820633
+    },
+    {
+      "gauge_rating_N": 500,
+      "rope_limit_with_1p5_margin_N": 235.70226039551582
+    }
+  ],
+  "assumptions": [
+    "Equal sharing is an approximation; lateral offset may cause unequal energy.",
+    "Simple force estimates ignore cable projection, rolling loss and transient inertia.",
+    "Rated current, temperature limits and pulse energy remain unknown."
+  ],
+  "checks": [
+    "Analytic side-energy integral passed",
+    "Falling-mass inverse dynamics identity passed"
+  ]
+}

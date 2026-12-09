@@ -1,0 +1,10 @@
+{
+  "P": {
+    "brakeTripTemperature_degC": 90,
+    "currentCommandMax_A": 0.4,
+    "overspeedTrip_radps": 1256.6370614359173,
+    "safeFallbackCurrent_A": 0.18,
+    "tensionTrip_N": 55
+  },
+  "C": {}
+}

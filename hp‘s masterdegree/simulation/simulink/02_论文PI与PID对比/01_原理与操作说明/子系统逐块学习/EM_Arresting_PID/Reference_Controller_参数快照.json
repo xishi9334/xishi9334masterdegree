@@ -1,0 +1,23 @@
+{
+  "P": {
+    "FH": 0,
+    "JDrum": 1450,
+    "Lo": 15,
+    "Ma": 24000,
+    "V0": 80,
+    "pidDerivativeFilter": 20,
+    "pidKd": 25,
+    "pidKi": 7000,
+    "pidKp": 14000,
+    "rDrum": 0.75,
+    "referenceAccel": -26.666666666666668,
+    "releaseDistance": 8,
+    "releaseMinimum": 0.95,
+    "stopReleaseSpeed": 12,
+    "torqueMax": 150000,
+    "torqueMin": -650000,
+    "xFinal": 120,
+    "xRegularization": 12
+  },
+  "C": {}
+}

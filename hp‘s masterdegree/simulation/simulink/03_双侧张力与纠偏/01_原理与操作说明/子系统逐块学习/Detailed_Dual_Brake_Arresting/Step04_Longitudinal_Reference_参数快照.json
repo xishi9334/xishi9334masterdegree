@@ -1,0 +1,15 @@
+{
+  "P": {
+    "gravity_mps2": 9.80665,
+    "initialCGX_m": 0.5991777208527442,
+    "initialSpeed_mps": 20,
+    "longitudinalForceMax_N": 75,
+    "mass_kg": 20,
+    "nominalDeceleration_mps2": 2,
+    "rollingResistanceCoeff": 0.012,
+    "speedFeedbackGain_Nspm": 5,
+    "stopSpeedThreshold_mps": 0.05,
+    "targetStopDistance_m": 100
+  },
+  "C": {}
+}

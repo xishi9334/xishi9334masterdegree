@@ -1,0 +1,1079 @@
+status: ok
+model: Arresting_Advanced_Control
+scope: root
+token_estimate: 9747
+warnings: 
+  - code: TRUNCATED
+    message: Output truncated after 11 container(s). Token limit reached (9747 tokens used of available budget). Use scope to focus on specific subsystems.
+blocks: 
+  algorithm: 
+    - id: blk_363
+      Name: Commands_And_References
+      BlockType: Demux
+      derived_info: 
+        expression: "[y1, y2, y3, y4, y5, y6, y7, y8, y9] = u1 where u1=blk_358.commandsAndReferences"
+    - id: blk_364
+      Name: Controller_Diagnostics
+      BlockType: ToWorkspace
+      derived_info: 
+        expression: ToWorkspace(u1) where u1=blk_358.commandsAndReferences
+    - id: blk_366
+      Name: Diagnostics_Observed
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_363.y9
+    - id: blk_357
+      Name: Measured_State
+      BlockType: Mux
+      derived_info: 
+        expression: "y1 = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12] where u1=blk_7.measured_tensionLeft_N, u2=blk_7.measured_tensionRight_N, u3=blk_7.measured_x_m, u4=blk_7.measured_y_m, u5=blk_7.measured_vx_mps, u6=blk_7.measured_vy_mps, u7=blk_7.measured_psi_rad, u8=blk_7.measured_yawRate_radps, u9=blk_37.drumSpeed_radps, u10=blk_40.drumSpeed_radps, u11=blk_31.temperature_degC, u12=blk_34.temperature_degC"
+    - id: blk_1
+      Name: Step01_UAV_Planar_Dynamics
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps, ax_mps2, ay_mps2, yawAccel_radps2] = Step01_UAV_Planar_Dynamics(cableForceX_N, cableForceY_N, yawMoment_Nm) where cableForceX_N=blk_43.forceX_N, cableForceY_N=blk_43.forceY_N, yawMoment_Nm=blk_43.yawMoment_Nm"
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_294 #u1
+              Name: cableForceX_N
+            - id: blk_295 #u2
+              Name: cableForceY_N
+            - id: blk_296 #u3
+              Name: yawMoment_Nm
+          Outport: 
+            - id: blk_315 #y1
+              Name: x_m
+            - id: blk_316 #y2
+              Name: y_m
+            - id: blk_317 #y3
+              Name: vx_mps
+            - id: blk_318 #y4
+              Name: vy_mps
+            - id: blk_319 #y5
+              Name: psi_rad
+            - id: blk_320 #y6
+              Name: yawRate_radps
+            - id: blk_321 #y7
+              Name: ax_mps2
+            - id: blk_322 #y8
+              Name: ay_mps2
+            - id: blk_323 #y9
+              Name: yawAccel_radps2
+        algorithm: 
+          - id: blk_298
+            Name: Aircraft_Moving
+            BlockType: CompareToConstant
+            derived_info: 
+              expression: "y1 = (u1 > const) where u1=blk_303.y1, const=P.stopSpeedThreshold_mps"
+            ReferenceBlock: simulink/Logic and Bit Operations/Compare To Constant
+          - id: blk_299
+            Name: Apply_Rolling_Only_While_Moving
+            BlockType: Product
+            derived_info: 
+              expression: "y1 = u1 * u2 where u1=blk_297.y1, u2=blk_298.y1"
+          - id: blk_302
+            Name: Inverse_Mass_X
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_301.y1, Gain=1/P.mass_kg"
+          - id: blk_307
+            Name: Inverse_Mass_Y
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_306.y1, Gain=1/P.mass_kg"
+          - id: blk_312
+            Name: Inverse_Yaw_Inertia
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_311.y1, Gain=1/P.yawInertia_kgm2"
+          - id: blk_305
+            Name: Lateral_Damping
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_308.y1, Gain=P.lateralDamping_Nspm"
+          - id: blk_300
+            Name: Longitudinal_Drag
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_303.y1, Gain=P.longitudinalViscous_Nspm"
+          - id: blk_297
+            Name: Rolling_Force
+            BlockType: Constant
+            derived_info: 
+              expression: "y1 = Value where Value=-P.rollingResistanceCoeff*P.mass_kg*P.gravity_mps2"
+          - id: blk_306
+            Name: Sum_Lateral_Forces
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 where u1=blk_295.y1, u2=blk_305.y1"
+          - id: blk_301
+            Name: Sum_Longitudinal_Forces
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 + u2 - u3 where u1=blk_294.y1, u2=blk_299.y1, u3=blk_300.y1"
+          - id: blk_311
+            Name: Sum_Yaw_Moments
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 where u1=blk_296.y1, u2=blk_310.y1"
+          - id: blk_310
+            Name: Yaw_Damping
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_313.y1, Gain=P.yawDamping_NmspRad"
+          - id: blk_314
+            Name: psi
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_313.y1
+          - id: blk_303
+            Name: vx
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_302.y1
+          - id: blk_308
+            Name: vy
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_307.y1
+          - id: blk_304
+            Name: x
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_303.y1
+          - id: blk_309
+            Name: y
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_308.y1
+          - id: blk_313
+            Name: yawRate
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_312.y1
+      connections: 
+        - id: "blk_307.y1 -> blk_308.u1,blk_322.u1"
+        - id: "blk_312.y1 -> blk_323.u1,blk_313.u1"
+        - id: "blk_300.y1 -> blk_301.u3"
+        - id: "blk_299.y1 -> blk_301.u2"
+        - id: "blk_294.y1 -> blk_301.u1"
+        - id: "blk_311.y1 -> blk_312.u1"
+        - id: "blk_305.y1 -> blk_306.u2"
+        - id: "blk_295.y1 -> blk_306.u1"
+        - id: "blk_309.y1 -> blk_316.u1"
+        - id: "blk_304.y1 -> blk_315.u1"
+        - id: "blk_302.y1 -> blk_321.u1,blk_303.u1"
+        - id: "blk_308.y1 -> blk_318.u1,blk_305.u1,blk_309.u1"
+        - id: "blk_296.y1 -> blk_311.u1"
+        - id: "blk_306.y1 -> blk_307.u1"
+        - id: "blk_301.y1 -> blk_302.u1"
+        - id: "blk_297.y1 -> blk_299.u1"
+        - id: "blk_298.y1 -> blk_299.u2"
+        - id: "blk_303.y1 -> blk_298.u1,blk_317.u1,blk_304.u1,blk_300.u1"
+        - id: "blk_310.y1 -> blk_311.u2"
+        - id: "blk_314.y1 -> blk_319.u1"
+        - id: "blk_313.y1 -> blk_320.u1,blk_310.u1,blk_314.u1"
+      annotations: 
+        - type: note
+          text: 平面3自由度：纵向、横向、偏航。保留滚阻、侧向阻尼和偏航阻尼；气动当前置零，后续可在三个力/力矩求和点加入。
+      #... 30 blocks not shown
+    - id: blk_4
+      Name: Step02_Cable_Geometry
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[lengthLeft_m, lengthRight_m, lengthRateLeft_mps, lengthRateRight_mps, uLx, uLy, uRx, uRy, xHook_m, yHook_m] = Step02_Cable_Geometry(x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps) where x_m=blk_1.x_m, y_m=blk_1.y_m, vx_mps=blk_1.vx_mps, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps"
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_50 #u1
+              Name: x_m
+            - id: blk_51 #u2
+              Name: y_m
+            - id: blk_52 #u3
+              Name: vx_mps
+            - id: blk_53 #u4
+              Name: vy_mps
+            - id: blk_54 #u5
+              Name: psi_rad
+            - id: blk_55 #u6
+              Name: yawRate_radps
+          Outport: 
+            - id: blk_59 #y1
+              Name: lengthLeft_m
+            - id: blk_60 #y2
+              Name: lengthRight_m
+            - id: blk_61 #y3
+              Name: lengthRateLeft_mps
+            - id: blk_62 #y4
+              Name: lengthRateRight_mps
+            - id: blk_63 #y5
+              Name: uLx
+            - id: blk_64 #y6
+              Name: uLy
+            - id: blk_65 #y7
+              Name: uRx
+            - id: blk_66 #y8
+              Name: uRy
+            - id: blk_67 #y9
+              Name: xHook_m
+            - id: blk_68 #y10
+              Name: yHook_m
+        algorithm: 
+          - id: blk_57
+            Name: Nonlinear_Hook_Geometry
+            BlockType: MATLABFcn
+            derived_info: 
+              expression: y1 = MATLABFcn(u1) where u1=blk_56.y1
+          - id: blk_56
+            Name: Pack_States
+            BlockType: Mux
+            derived_info: 
+              expression: "y1 = [u1, u2, u3, u4, u5, u6] where u1=blk_50.y1, u2=blk_51.y1, u3=blk_52.y1, u4=blk_53.y1, u5=blk_54.y1, u6=blk_55.y1"
+          - id: blk_58
+            Name: Unpack_Geometry
+            BlockType: Demux
+            derived_info: 
+              expression: "[y1, y2, y3, y4, y5, y6, y7, y8, y9, y10] = u1 where u1=blk_57.y1"
+      connections: 
+        - id: "blk_58.y10 -> blk_68.u1"
+        - id: "blk_58.y8 -> blk_66.u1"
+        - id: "blk_58.y7 -> blk_65.u1"
+        - id: "blk_58.y6 -> blk_64.u1"
+        - id: "blk_58.y5 -> blk_63.u1"
+        - id: "blk_58.y9 -> blk_67.u1"
+        - id: "blk_58.y3 -> blk_61.u1"
+        - id: "blk_58.y1 -> blk_59.u1"
+        - id: "blk_57.y1 -> blk_58.u1"
+        - id: "blk_55.y1 -> blk_56.u6"
+        - id: "blk_54.y1 -> blk_56.u5"
+        - id: "blk_52.y1 -> blk_56.u3"
+        - id: "blk_53.y1 -> blk_56.u4"
+        - id: "blk_51.y1 -> blk_56.u2"
+        - id: "blk_56.y1 -> blk_57.u1"
+        - id: "blk_58.y4 -> blk_62.u1"
+        - id: "blk_50.y1 -> blk_56.u1"
+        - id: "blk_58.y2 -> blk_60.u1"
+      annotations: 
+        - type: note
+          text: 计算挂钩位置、左右索长、索长变化率和两条索的单位方向。非线性公式在 arrest_geometry.m。
+      #... 19 blocks not shown
+    - id: blk_7
+      Name: Step03_Sensors
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[measured_tensionLeft_N, measured_tensionRight_N, measured_x_m, measured_y_m, measured_vx_mps, measured_vy_mps, measured_psi_rad, measured_yawRate_radps] = Step03_Sensors(tensionLeft_N, tensionRight_N, x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps) where tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, x_m=blk_1.x_m, y_m=blk_1.y_m, vx_mps=blk_1.vx_mps, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps"
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_70 #u1
+              Name: tensionLeft_N
+            - id: blk_71 #u2
+              Name: tensionRight_N
+            - id: blk_72 #u3
+              Name: x_m
+            - id: blk_73 #u4
+              Name: y_m
+            - id: blk_74 #u5
+              Name: vx_mps
+            - id: blk_75 #u6
+              Name: vy_mps
+            - id: blk_76 #u7
+              Name: psi_rad
+            - id: blk_77 #u8
+              Name: yawRate_radps
+          Outport: 
+            - id: blk_86 #y1
+              Name: measured_tensionLeft_N
+            - id: blk_87 #y2
+              Name: measured_tensionRight_N
+            - id: blk_88 #y3
+              Name: measured_x_m
+            - id: blk_89 #y4
+              Name: measured_y_m
+            - id: blk_90 #y5
+              Name: measured_vx_mps
+            - id: blk_91 #y6
+              Name: measured_vy_mps
+            - id: blk_92 #y7
+              Name: measured_psi_rad
+            - id: blk_93 #y8
+              Name: measured_yawRate_radps
+        algorithm: 
+          - id: blk_80
+            Name: Sample_State_3
+            BlockType: ZeroOrderHold
+            derived_info: 
+              expression: y1 = ZeroOrderHold(u1) where u1=blk_72.y1
+          - id: blk_81
+            Name: Sample_State_4
+            BlockType: ZeroOrderHold
+            derived_info: 
+              expression: y1 = ZeroOrderHold(u1) where u1=blk_73.y1
+          - id: blk_82
+            Name: Sample_State_5
+            BlockType: ZeroOrderHold
+            derived_info: 
+              expression: y1 = ZeroOrderHold(u1) where u1=blk_74.y1
+          - id: blk_83
+            Name: Sample_State_6
+            BlockType: ZeroOrderHold
+            derived_info: 
+              expression: y1 = ZeroOrderHold(u1) where u1=blk_75.y1
+          - id: blk_84
+            Name: Sample_State_7
+            BlockType: ZeroOrderHold
+            derived_info: 
+              expression: y1 = ZeroOrderHold(u1) where u1=blk_76.y1
+          - id: blk_85
+            Name: Sample_State_8
+            BlockType: ZeroOrderHold
+            derived_info: 
+              expression: y1 = ZeroOrderHold(u1) where u1=blk_77.y1
+          - id: blk_78
+            Name: Tension_LPF_1
+            BlockType: TransferFcn
+            derived_info: 
+              expression: y1 = TransferFcn(u1) where u1=blk_70.y1
+          - id: blk_79
+            Name: Tension_LPF_2
+            BlockType: TransferFcn
+            derived_info: 
+              expression: y1 = TransferFcn(u1) where u1=blk_71.y1
+      connections: 
+        - id: "blk_85.y1 -> blk_93.u1"
+        - id: "blk_77.y1 -> blk_85.u1"
+        - id: "blk_84.y1 -> blk_92.u1"
+        - id: "blk_76.y1 -> blk_84.u1"
+        - id: "blk_83.y1 -> blk_91.u1"
+        - id: "blk_75.y1 -> blk_83.u1"
+        - id: "blk_82.y1 -> blk_90.u1"
+        - id: "blk_74.y1 -> blk_82.u1"
+        - id: "blk_81.y1 -> blk_89.u1"
+        - id: "blk_73.y1 -> blk_81.u1"
+        - id: "blk_80.y1 -> blk_88.u1"
+        - id: "blk_72.y1 -> blk_80.u1"
+        - id: "blk_79.y1 -> blk_87.u1"
+        - id: "blk_78.y1 -> blk_86.u1"
+        - id: "blk_71.y1 -> blk_79.u1"
+        - id: "blk_70.y1 -> blk_78.u1"
+      annotations: 
+        - type: note
+          text: 张力先低通，位置/速度/姿态按控制周期采样。后续可在这里加入噪声、偏置、量化和延迟。
+      #... 24 blocks not shown
+    - id: blk_358
+      Name: Step04_Advanced_Controller
+      BlockType: SubSystem
+      derived_info: 
+        expression: commandsAndReferences = Step04_Advanced_Controller(measuredState) where measuredState=blk_357.y1
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_361 #u1
+              Name: measuredState
+          Outport: 
+            - id: blk_362 #y1
+              Name: commandsAndReferences
+        algorithm: 
+          - id: blk_367
+            Name: Discrete_Algorithms
+            BlockType: "M-S-Function"
+            derived_info: 
+              expression: "y1 = M-S-Function(u1) where u1=blk_361.y1"
+      connections: 
+        - id: "blk_361.y1 -> blk_367.u1"
+        - id: "blk_367.y1 -> blk_362.u1"
+      #... 3 blocks not shown
+    - id: blk_28
+      Name: Step10_Safety_Limiter
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[safeCurrentLeft_A, safeCurrentRight_A, faultCode] = Step10_Safety_Limiter(currentLeft_A, currentRight_A, tensionLeft_N, tensionRight_N, omegaLeft_radps, omegaRight_radps, tempLeft_degC, tempRight_degC) where currentLeft_A=blk_363.y1, currentRight_A=blk_363.y2, tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, omegaLeft_radps=blk_37.drumSpeed_radps, omegaRight_radps=blk_40.drumSpeed_radps, tempLeft_degC=blk_31.temperature_degC, tempRight_degC=blk_34.temperature_degC"
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_172 #u1
+              Name: currentLeft_A
+            - id: blk_173 #u2
+              Name: currentRight_A
+            - id: blk_174 #u3
+              Name: tensionLeft_N
+            - id: blk_175 #u4
+              Name: tensionRight_N
+            - id: blk_176 #u5
+              Name: omegaLeft_radps
+            - id: blk_177 #u6
+              Name: omegaRight_radps
+            - id: blk_178 #u7
+              Name: tempLeft_degC
+            - id: blk_179 #u8
+              Name: tempRight_degC
+          Outport: 
+            - id: blk_183 #y1
+              Name: safeCurrentLeft_A
+            - id: blk_184 #y2
+              Name: safeCurrentRight_A
+            - id: blk_185 #y3
+              Name: faultCode
+        algorithm: 
+          - id: blk_181
+            Name: Limit_and_Fault_Logic
+            BlockType: MATLABFcn
+            derived_info: 
+              expression: y1 = MATLABFcn(u1) where u1=blk_180.y1
+          - id: blk_180
+            Name: Pack
+            BlockType: Mux
+            derived_info: 
+              expression: "y1 = [u1, u2, u3, u4, u5, u6, u7, u8] where u1=blk_172.y1, u2=blk_173.y1, u3=blk_174.y1, u4=blk_175.y1, u5=blk_176.y1, u6=blk_177.y1, u7=blk_178.y1, u8=blk_179.y1"
+          - id: blk_182
+            Name: Unpack
+            BlockType: Demux
+            derived_info: 
+              expression: "[y1, y2, y3] = u1 where u1=blk_181.y1"
+      connections: 
+        - id: "blk_182.y3 -> blk_185.u1"
+        - id: "blk_182.y1 -> blk_183.u1"
+        - id: "blk_181.y1 -> blk_182.u1"
+        - id: "blk_180.y1 -> blk_181.u1"
+        - id: "blk_182.y2 -> blk_184.u1"
+        - id: "blk_176.y1 -> blk_180.u5"
+        - id: "blk_172.y1 -> blk_180.u1"
+        - id: "blk_177.y1 -> blk_180.u6"
+        - id: "blk_173.y1 -> blk_180.u2"
+        - id: "blk_178.y1 -> blk_180.u7"
+        - id: "blk_174.y1 -> blk_180.u3"
+        - id: "blk_179.y1 -> blk_180.u8"
+        - id: "blk_175.y1 -> blk_180.u4"
+      annotations: 
+        - type: note
+          text: 监视过张力、过速和过温。这里是MIL软件保护示例，不能替代实物独立硬件安全链。
+      #... 14 blocks not shown
+    - id: blk_31
+      Name: Step11_Left_Brake_Actuator
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[actualCurrent_A, brakeTorque_Nm, temperature_degC, power_W, commandVoltage_V] = Step11_Left_Brake_Actuator(currentCommand_A, drumSpeed_radps) where currentCommand_A=blk_28.safeCurrentLeft_A, drumSpeed_radps=blk_37.drumSpeed_radps"
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_187 #u1
+              Name: currentCommand_A
+            - id: blk_188 #u2
+              Name: drumSpeed_radps
+          Outport: 
+            - id: blk_204 #y1
+              Name: actualCurrent_A
+            - id: blk_205 #y2
+              Name: brakeTorque_Nm
+            - id: blk_206 #y3
+              Name: temperature_degC
+            - id: blk_207 #y4
+              Name: power_W
+            - id: blk_208 #y5
+              Name: commandVoltage_V
+        algorithm: 
+          - id: blk_192
+            Name: Absolute_Speed
+            BlockType: Abs
+            derived_info: 
+              expression: y1 = abs(u1) where u1=blk_188.y1
+          - id: blk_191
+            Name: Actual_Current_Limit
+            BlockType: Saturate
+            derived_info: 
+              expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_190.y1, LowerLimit=0, UpperLimit=P.controllerRatedCurrent_A"
+          - id: blk_197
+            Name: Ambient_Temperature
+            BlockType: Constant
+            derived_info: 
+              expression: y1 = Value where Value=P.ambientTemperature_degC
+          - id: blk_195
+            Name: Apply_Derating
+            BlockType: Product
+            derived_info: 
+              expression: "y1 = u1 * u2 where u1=blk_193.y1, u2=blk_194.y1"
+          - id: blk_202
+            Name: Brake_Temperature
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_201.y1
+          - id: blk_189
+            Name: Command_Slew_Limit
+            BlockType: RateLimiter
+            derived_info: 
+              expression: "y1 = ratelimit(u1, RisingSlewLimit, FallingSlewLimit) where u1=blk_187.y1, FallingSlewLimit=P.currentFallRate_Aps, RisingSlewLimit=P.currentRiseRate_Aps"
+          - id: blk_199
+            Name: Cooling_Conductance
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_198.y1, Gain=1/P.brakeThermalResistance_KpW"
+          - id: blk_190
+            Name: Current_Dynamics
+            BlockType: TransferFcn
+            derived_info: 
+              expression: y1 = TransferFcn(u1) where u1=blk_189.y1
+          - id: blk_203
+            Name: Current_to_0_5V
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_189.y1, Gain=P.commandVoltageMax_V/P.controllerRatedCurrent_A"
+          - id: blk_201
+            Name: Inverse_Thermal_Capacity
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_200.y1, Gain=1/P.brakeThermalCapacity_JpK"
+          - id: blk_196
+            Name: Mechanical_Power
+            BlockType: Product
+            derived_info: 
+              expression: "y1 = u1 * u2 where u1=blk_195.y1, u2=blk_192.y1"
+          - id: blk_200
+            Name: Net_Heat_Flow
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 where u1=blk_196.y1, u2=blk_199.y1"
+          - id: blk_194
+            Name: Temperature_Derating
+            BlockType: MATLABFcn
+            derived_info: 
+              expression: y1 = MATLABFcn(u1) where u1=blk_202.y1
+          - id: blk_198
+            Name: Temperature_Rise
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 where u1=blk_202.y1, u2=blk_197.y1"
+          - id: blk_193
+            Name: Torque_Map_2D
+            BlockType: "Lookup_n-D"
+            derived_info: 
+              expression: "y1 = Lookup_n-D(u1, u2) where u1=blk_191.y1, u2=blk_192.y1"
+      connections: 
+        - id: "blk_202.y1 -> blk_206.u1,blk_198.u1,blk_194.u1"
+        - id: "blk_199.y1 -> blk_200.u2"
+        - id: "blk_198.y1 -> blk_199.u1"
+        - id: "blk_195.y1 -> blk_205.u1,blk_196.u1"
+        - id: "blk_194.y1 -> blk_195.u2"
+        - id: "blk_193.y1 -> blk_195.u1"
+        - id: "blk_203.y1 -> blk_208.u1"
+        - id: "blk_192.y1 -> blk_193.u2,blk_196.u2"
+        - id: "blk_187.y1 -> blk_189.u1"
+        - id: "blk_201.y1 -> blk_202.u1"
+        - id: "blk_189.y1 -> blk_203.u1,blk_190.u1"
+        - id: "blk_196.y1 -> blk_207.u1,blk_200.u1"
+        - id: "blk_188.y1 -> blk_192.u1"
+        - id: "blk_190.y1 -> blk_191.u1"
+        - id: "blk_197.y1 -> blk_198.u2"
+        - id: "blk_191.y1 -> blk_204.u1,blk_193.u1"
+        - id: "blk_200.y1 -> blk_201.u1"
+      annotations: 
+        - type: note
+          text: Left：0–5 V给定等效为电流指令，经过斜率限制和一阶动态，再查二维转矩表并计算功率、温升和热降额。
+      #... 22 blocks not shown
+    - id: blk_34
+      Name: Step12_Right_Brake_Actuator
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[actualCurrent_A, brakeTorque_Nm, temperature_degC, power_W, commandVoltage_V] = Step12_Right_Brake_Actuator(currentCommand_A, drumSpeed_radps) where currentCommand_A=blk_28.safeCurrentRight_A, drumSpeed_radps=blk_40.drumSpeed_radps"
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_210 #u1
+              Name: currentCommand_A
+            - id: blk_211 #u2
+              Name: drumSpeed_radps
+          Outport: 
+            - id: blk_227 #y1
+              Name: actualCurrent_A
+            - id: blk_228 #y2
+              Name: brakeTorque_Nm
+            - id: blk_229 #y3
+              Name: temperature_degC
+            - id: blk_230 #y4
+              Name: power_W
+            - id: blk_231 #y5
+              Name: commandVoltage_V
+        algorithm: 
+          - id: blk_215
+            Name: Absolute_Speed
+            BlockType: Abs
+            derived_info: 
+              expression: y1 = abs(u1) where u1=blk_211.y1
+          - id: blk_214
+            Name: Actual_Current_Limit
+            BlockType: Saturate
+            derived_info: 
+              expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_213.y1, LowerLimit=0, UpperLimit=P.controllerRatedCurrent_A"
+          - id: blk_220
+            Name: Ambient_Temperature
+            BlockType: Constant
+            derived_info: 
+              expression: y1 = Value where Value=P.ambientTemperature_degC
+          - id: blk_218
+            Name: Apply_Derating
+            BlockType: Product
+            derived_info: 
+              expression: "y1 = u1 * u2 where u1=blk_216.y1, u2=blk_217.y1"
+          - id: blk_225
+            Name: Brake_Temperature
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_224.y1
+          - id: blk_212
+            Name: Command_Slew_Limit
+            BlockType: RateLimiter
+            derived_info: 
+              expression: "y1 = ratelimit(u1, RisingSlewLimit, FallingSlewLimit) where u1=blk_210.y1, FallingSlewLimit=P.currentFallRate_Aps, RisingSlewLimit=P.currentRiseRate_Aps"
+          - id: blk_222
+            Name: Cooling_Conductance
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_221.y1, Gain=1/P.brakeThermalResistance_KpW"
+          - id: blk_213
+            Name: Current_Dynamics
+            BlockType: TransferFcn
+            derived_info: 
+              expression: y1 = TransferFcn(u1) where u1=blk_212.y1
+          - id: blk_226
+            Name: Current_to_0_5V
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_212.y1, Gain=P.commandVoltageMax_V/P.controllerRatedCurrent_A"
+          - id: blk_224
+            Name: Inverse_Thermal_Capacity
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_223.y1, Gain=1/P.brakeThermalCapacity_JpK"
+          - id: blk_219
+            Name: Mechanical_Power
+            BlockType: Product
+            derived_info: 
+              expression: "y1 = u1 * u2 where u1=blk_218.y1, u2=blk_215.y1"
+          - id: blk_223
+            Name: Net_Heat_Flow
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 where u1=blk_219.y1, u2=blk_222.y1"
+          - id: blk_217
+            Name: Temperature_Derating
+            BlockType: MATLABFcn
+            derived_info: 
+              expression: y1 = MATLABFcn(u1) where u1=blk_225.y1
+          - id: blk_221
+            Name: Temperature_Rise
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 where u1=blk_225.y1, u2=blk_220.y1"
+          - id: blk_216
+            Name: Torque_Map_2D
+            BlockType: "Lookup_n-D"
+            derived_info: 
+              expression: "y1 = Lookup_n-D(u1, u2) where u1=blk_214.y1, u2=blk_215.y1"
+      connections: 
+        - id: "blk_225.y1 -> blk_229.u1,blk_221.u1,blk_217.u1"
+        - id: "blk_224.y1 -> blk_225.u1"
+        - id: "blk_222.y1 -> blk_223.u2"
+        - id: "blk_221.y1 -> blk_222.u1"
+        - id: "blk_218.y1 -> blk_228.u1,blk_219.u1"
+        - id: "blk_217.y1 -> blk_218.u2"
+        - id: "blk_226.y1 -> blk_231.u1"
+        - id: "blk_215.y1 -> blk_216.u2,blk_219.u2"
+        - id: "blk_211.y1 -> blk_215.u1"
+        - id: "blk_213.y1 -> blk_214.u1"
+        - id: "blk_220.y1 -> blk_221.u2"
+        - id: "blk_214.y1 -> blk_227.u1,blk_216.u1"
+        - id: "blk_210.y1 -> blk_212.u1"
+        - id: "blk_223.y1 -> blk_224.u1"
+        - id: "blk_216.y1 -> blk_218.u1"
+        - id: "blk_212.y1 -> blk_226.u1,blk_213.u1"
+        - id: "blk_219.y1 -> blk_230.u1,blk_223.u1"
+      annotations: 
+        - type: note
+          text: Right：0–5 V给定等效为电流指令，经过斜率限制和一阶动态，再查二维转矩表并计算功率、温升和热降额。
+      #... 22 blocks not shown
+    - id: blk_37
+      Name: Step13_Left_Cable_Drum
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[tension_N, drumSpeed_radps, payout_m, extension_m] = Step13_Left_Cable_Drum(geometricLength_m, lengthRate_mps, brakeTorque_Nm) where geometricLength_m=blk_4.lengthLeft_m, lengthRate_mps=blk_4.lengthRateLeft_mps, brakeTorque_Nm=blk_31.brakeTorque_Nm"
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_233 #u1
+              Name: geometricLength_m
+            - id: blk_234 #u2
+              Name: lengthRate_mps
+            - id: blk_235 #u3
+              Name: brakeTorque_Nm
+          Outport: 
+            - id: blk_251 #y1
+              Name: tension_N
+            - id: blk_252 #y2
+              Name: drumSpeed_radps
+            - id: blk_253 #y3
+              Name: payout_m
+            - id: blk_254 #y4
+              Name: extension_m
+        algorithm: 
+          - id: blk_237
+            Name: Cable_Extension
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 - u3 where u1=blk_233.y1, u2=blk_236.y1, u3=blk_250.y1"
+          - id: blk_250
+            Name: Cable_Payout
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_249.y1
+          - id: blk_241
+            Name: Damping_Force
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_240.y1, Gain=P.cableDamping_Nspm"
+          - id: blk_248
+            Name: Drum_Speed
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_247.y1
+          - id: blk_239
+            Name: Drum_Surface_Speed
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+          - id: blk_238
+            Name: Elastic_Force
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_237.y1, Gain=P.cableStiffness_Npm"
+          - id: blk_240
+            Name: Extension_Rate
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 where u1=blk_234.y1, u2=blk_239.y1"
+          - id: blk_236
+            Name: Initial_Rest_Length
+            BlockType: Constant
+            derived_info: 
+              expression: y1 = Value where Value=P.cableRestLeft_m
+          - id: blk_247
+            Name: Inverse_Drum_Inertia
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_246.y1, Gain=1/P.drumInertia_kgm2"
+          - id: blk_246
+            Name: Net_Drum_Torque
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 - u3 where u1=blk_244.y1, u2=blk_235.y1, u3=blk_245.y1"
+          - id: blk_249
+            Name: Payout_Rate
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+          - id: blk_242
+            Name: Raw_Tension
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 + u2 where u1=blk_238.y1, u2=blk_241.y1"
+          - id: blk_243
+            Name: Tension_Only_Cable
+            BlockType: Saturate
+            derived_info: 
+              expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_242.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+          - id: blk_244
+            Name: Tension_to_Drum_Torque
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_243.y1, Gain=P.drumRadius_m"
+          - id: blk_245
+            Name: Viscous_Drum_Torque
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumViscous_NmspRad"
+      connections: 
+        - id: "blk_243.y1 -> blk_254.u1,blk_251.u1,blk_244.u1"
+        - id: "blk_242.y1 -> blk_243.u1"
+        - id: "blk_241.y1 -> blk_242.u2"
+        - id: "blk_238.y1 -> blk_242.u1"
+        - id: "blk_237.y1 -> blk_238.u1"
+        - id: "blk_240.y1 -> blk_241.u1"
+        - id: "blk_236.y1 -> blk_237.u2"
+        - id: "blk_233.y1 -> blk_237.u1"
+        - id: "blk_250.y1 -> blk_253.u1,blk_237.u3"
+        - id: "blk_245.y1 -> blk_246.u3"
+        - id: "blk_235.y1 -> blk_246.u2"
+        - id: "blk_234.y1 -> blk_240.u1"
+        - id: "blk_248.y1 -> blk_245.u1,blk_252.u1,blk_239.u1,blk_249.u1"
+        - id: "blk_244.y1 -> blk_246.u1"
+        - id: "blk_246.y1 -> blk_247.u1"
+        - id: "blk_239.y1 -> blk_240.u2"
+        - id: "blk_247.y1 -> blk_248.u1"
+        - id: "blk_249.y1 -> blk_250.u1"
+      annotations: 
+        - type: note
+          text: Left：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+      #... 22 blocks not shown
+    - id: blk_40
+      Name: Step14_Right_Cable_Drum
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[tension_N, drumSpeed_radps, payout_m, extension_m] = Step14_Right_Cable_Drum(geometricLength_m, lengthRate_mps, brakeTorque_Nm) where geometricLength_m=blk_4.lengthRight_m, lengthRate_mps=blk_4.lengthRateRight_mps, brakeTorque_Nm=blk_34.brakeTorque_Nm"
+      blocks: 
+        interface: 
+          Inport: 
+            - id: blk_256 #u1
+              Name: geometricLength_m
+            - id: blk_257 #u2
+              Name: lengthRate_mps
+            - id: blk_258 #u3
+              Name: brakeTorque_Nm
+          Outport: 
+            - id: blk_274 #y1
+              Name: tension_N
+            - id: blk_275 #y2
+              Name: drumSpeed_radps
+            - id: blk_276 #y3
+              Name: payout_m
+            - id: blk_277 #y4
+              Name: extension_m
+        algorithm: 
+          - id: blk_260
+            Name: Cable_Extension
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 - u3 where u1=blk_256.y1, u2=blk_259.y1, u3=blk_273.y1"
+          - id: blk_273
+            Name: Cable_Payout
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_272.y1
+          - id: blk_264
+            Name: Damping_Force
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_263.y1, Gain=P.cableDamping_Nspm"
+          - id: blk_271
+            Name: Drum_Speed
+            BlockType: Integrator
+            derived_info: 
+              expression: y1 = ∫u1 dt where u1=blk_270.y1
+          - id: blk_262
+            Name: Drum_Surface_Speed
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+          - id: blk_261
+            Name: Elastic_Force
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_260.y1, Gain=P.cableStiffness_Npm"
+          - id: blk_263
+            Name: Extension_Rate
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 where u1=blk_257.y1, u2=blk_262.y1"
+          - id: blk_259
+            Name: Initial_Rest_Length
+            BlockType: Constant
+            derived_info: 
+              expression: y1 = Value where Value=P.cableRestRight_m
+          - id: blk_270
+            Name: Inverse_Drum_Inertia
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_269.y1, Gain=1/P.drumInertia_kgm2"
+          - id: blk_269
+            Name: Net_Drum_Torque
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 - u2 - u3 where u1=blk_267.y1, u2=blk_258.y1, u3=blk_268.y1"
+          - id: blk_272
+            Name: Payout_Rate
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+          - id: blk_265
+            Name: Raw_Tension
+            BlockType: Sum
+            derived_info: 
+              expression: "y1 = u1 + u2 where u1=blk_261.y1, u2=blk_264.y1"
+          - id: blk_266
+            Name: Tension_Only_Cable
+            BlockType: Saturate
+            derived_info: 
+              expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_265.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+          - id: blk_267
+            Name: Tension_to_Drum_Torque
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_266.y1, Gain=P.drumRadius_m"
+          - id: blk_268
+            Name: Viscous_Drum_Torque
+            BlockType: Gain
+            derived_info: 
+              expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumViscous_NmspRad"
+      connections: 
+        - id: "blk_266.y1 -> blk_277.u1,blk_274.u1,blk_267.u1"
+        - id: "blk_265.y1 -> blk_266.u1"
+        - id: "blk_264.y1 -> blk_265.u2"
+        - id: "blk_260.y1 -> blk_261.u1"
+        - id: "blk_261.y1 -> blk_265.u1"
+        - id: "blk_259.y1 -> blk_260.u2"
+        - id: "blk_256.y1 -> blk_260.u1"
+        - id: "blk_273.y1 -> blk_276.u1,blk_260.u3"
+        - id: "blk_263.y1 -> blk_264.u1"
+        - id: "blk_269.y1 -> blk_270.u1"
+        - id: "blk_262.y1 -> blk_263.u2"
+        - id: "blk_270.y1 -> blk_271.u1"
+        - id: "blk_272.y1 -> blk_273.u1"
+        - id: "blk_268.y1 -> blk_269.u3"
+        - id: "blk_258.y1 -> blk_269.u2"
+        - id: "blk_257.y1 -> blk_263.u1"
+        - id: "blk_271.y1 -> blk_275.u1,blk_272.u1,blk_262.u1,blk_268.u1"
+        - id: "blk_267.y1 -> blk_269.u1"
+      annotations: 
+        - type: note
+          text: Right：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+      #... 22 blocks not shown
+    - id: blk_43
+      Name: Step15_Force_Resolution
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[forceX_N, forceY_N, yawMoment_Nm, forceMagnitude_N] = Step15_Force_Resolution(tensionLeft_N, tensionRight_N, uLx, uLy, uRx, uRy, psi_rad) where tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, uLx=blk_4.uLx, uLy=blk_4.uLy, uRx=blk_4.uRx, uRy=blk_4.uRy, psi_rad=blk_1.psi_rad"
+      #... 14 blocks not shown
+    - id: blk_46
+      Name: Step16_Data_Logging
+      BlockType: SubSystem
+      derived_info: 
+        expression: "Step16_Data_Logging(travel_m, vx_mps, vRef_mps, ax_mps2, y_m, vy_mps, psi_rad, yawRate_radps, tensionLeft_N, tensionRight_N, tensionRefLeft_N, tensionRefRight_N, currentLeft_A, currentRight_A, omegaLeft_radps, omegaRight_radps, tempLeft_degC, tempRight_degC, forceX_N, forceY_N, forceYRef_N, faultCode, engagementBlend, allocationError_N, voltageLeft_V, voltageRight_V, payoutLeft_m, payoutRight_m) where travel_m=blk_365.y1, vx_mps=blk_1.vx_mps, vRef_mps=blk_363.y5, ax_mps2=blk_1.ax_mps2, y_m=blk_1.y_m, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps, tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, tensionRefLeft_N=blk_363.y3, tensionRefRight_N=blk_363.y4, currentLeft_A=blk_31.actualCurrent_A, currentRight_A=blk_34.actualCurrent_A, omegaLeft_radps=blk_37.drumSpeed_radps, omegaRight_radps=blk_40.drumSpeed_radps, tempLeft_degC=blk_31.temperature_degC, tempRight_degC=blk_34.temperature_degC, forceX_N=blk_43.forceX_N, forceY_N=blk_43.forceY_N, forceYRef_N=blk_363.y6, faultCode=blk_28.faultCode, engagementBlend=blk_363.y7, allocationError_N=blk_363.y8, voltageLeft_V=blk_31.commandVoltage_V, voltageRight_V=blk_34.commandVoltage_V, payoutLeft_m=blk_37.payout_m, payoutRight_m=blk_40.payout_m"
+      #... 30 blocks not shown
+    - id: blk_365
+      Name: Travel_From_CG
+      BlockType: Bias
+      derived_info: 
+        expression: y1 = Bias(u1) where u1=blk_1.x_m
+    - id: blk_372
+      Name: unused_100_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_31.power_W
+    - id: blk_373
+      Name: unused_123_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_34.power_W
+    - id: blk_374
+      Name: unused_146_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_37.extension_m
+    - id: blk_375
+      Name: unused_169_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_40.extension_m
+    - id: blk_376
+      Name: unused_192_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_43.forceMagnitude_N
+    - id: blk_371
+      Name: unused_36_10
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_4.yHook_m
+    - id: blk_370
+      Name: unused_36_9
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_4.xHook_m
+    - id: blk_368
+      Name: unused_5_8
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_1.ay_mps2
+    - id: blk_369
+      Name: unused_5_9
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_1.yawAccel_radps2
+connections: 
+  - id: "blk_43.yawMoment_Nm -> blk_1.yawMoment_Nm"
+  - id: "blk_4.uLx -> blk_43.uLx"
+  - id: "blk_4.uLy -> blk_43.uLy"
+  - id: "blk_4.uRx -> blk_43.uRx"
+  - id: "blk_4.uRy -> blk_43.uRy"
+  - id: "blk_31.brakeTorque_Nm -> blk_37.brakeTorque_Nm"
+  - id: "blk_28.safeCurrentLeft_A -> blk_31.currentCommand_A"
+  - id: "blk_31.temperature_degC -> blk_357.u11,blk_28.tempLeft_degC,blk_46.tempLeft_degC"
+  - id: "blk_40.payout_m -> blk_46.payoutRight_m"
+  - id: "blk_40.drumSpeed_radps -> blk_357.u10,blk_34.drumSpeed_radps,blk_46.omegaRight_radps,blk_28.omegaRight_radps"
+  - id: "blk_40.tension_N -> blk_43.tensionRight_N,blk_28.tensionRight_N,blk_46.tensionRight_N,blk_7.tensionRight_N"
+  - id: "blk_37.payout_m -> blk_46.payoutLeft_m"
+  - id: "blk_37.drumSpeed_radps -> blk_357.u9,blk_28.omegaLeft_radps,blk_46.omegaLeft_radps,blk_31.drumSpeed_radps"
+  - id: "blk_37.tension_N -> blk_28.tensionLeft_N,blk_7.tensionLeft_N,blk_46.tensionLeft_N,blk_43.tensionLeft_N"
+  - id: "blk_31.actualCurrent_A -> blk_46.currentLeft_A"
+  - id: "blk_4.lengthRateRight_mps -> blk_40.lengthRate_mps"
+  - id: "blk_4.lengthRight_m -> blk_40.geometricLength_m"
+  - id: "blk_31.commandVoltage_V -> blk_46.voltageLeft_V"
+  - id: "blk_4.lengthLeft_m -> blk_37.geometricLength_m"
+  - id: "blk_1.yawRate_radps -> blk_7.yawRate_radps,blk_4.yawRate_radps,blk_46.yawRate_radps"
+  - id: "blk_1.y_m -> blk_4.y_m,blk_46.y_m,blk_7.y_m"
+  - id: "blk_1.vy_mps -> blk_4.vy_mps,blk_46.vy_mps,blk_7.vy_mps"
+  - id: "blk_1.x_m -> blk_365.u1,blk_4.x_m,blk_7.x_m"
+  - id: "blk_43.forceY_N -> blk_46.forceY_N,blk_1.cableForceY_N"
+  - id: "blk_1.ax_mps2 -> blk_46.ax_mps2"
+  - id: "blk_1.psi_rad -> blk_4.psi_rad,blk_43.psi_rad,blk_46.psi_rad,blk_7.psi_rad"
+  - id: "blk_4.lengthRateLeft_mps -> blk_37.lengthRate_mps"
+  - id: "blk_34.brakeTorque_Nm -> blk_40.brakeTorque_Nm"
+  - id: "blk_43.forceX_N -> blk_46.forceX_N,blk_1.cableForceX_N"
+  - id: "blk_1.vx_mps -> blk_4.vx_mps,blk_46.vx_mps,blk_7.vx_mps"
+  - id: "blk_1.ay_mps2 -> blk_368.u1"
+  - id: "blk_1.yawAccel_radps2 -> blk_369.u1"
+  - id: "blk_4.xHook_m -> blk_370.u1"
+  - id: "blk_4.yHook_m -> blk_371.u1"
+  - id: "blk_31.power_W -> blk_372.u1"
+  - id: "blk_34.power_W -> blk_373.u1"
+  - id: "blk_37.extension_m -> blk_374.u1"
+  - id: "blk_40.extension_m -> blk_375.u1"
+  - id: "blk_43.forceMagnitude_N -> blk_376.u1"
+  - id: "blk_34.actualCurrent_A -> blk_46.currentRight_A"
+  - id: "blk_28.safeCurrentRight_A -> blk_34.currentCommand_A"
+  - id: "blk_28.faultCode -> blk_46.faultCode"
+  - id: "blk_34.temperature_degC -> blk_46.tempRight_degC,blk_28.tempRight_degC,blk_357.u12"
+  - id: "blk_34.commandVoltage_V -> blk_46.voltageRight_V"
+  - id: "blk_7.measured_tensionLeft_N -> blk_357.u1"
+  - id: "blk_7.measured_tensionRight_N -> blk_357.u2"
+  - id: "blk_7.measured_x_m -> blk_357.u3"
+  - id: "blk_7.measured_y_m -> blk_357.u4"
+  - id: "blk_7.measured_vx_mps -> blk_357.u5"
+  - id: "blk_7.measured_vy_mps -> blk_357.u6"
+  - id: "blk_7.measured_psi_rad -> blk_357.u7"
+  - id: "blk_7.measured_yawRate_radps -> blk_357.u8"
+  - id: "blk_357.y1 -> blk_358.measuredState"
+  - id: "blk_358.commandsAndReferences -> blk_363.u1,blk_364.u1"
+  - id: "blk_363.y9 -> blk_366.u1"
+  - id: "blk_363.y1 -> blk_28.currentLeft_A"
+  - id: "blk_363.y2 -> blk_28.currentRight_A"
+  - id: "blk_365.y1 -> blk_46.travel_m"
+  - id: "blk_363.y3 -> blk_46.tensionRefLeft_N"
+  - id: "blk_363.y4 -> blk_46.tensionRefRight_N"
+  - id: "blk_363.y5 -> blk_46.vRef_mps"
+  - id: "blk_363.y6 -> blk_46.forceYRef_N"
+  - id: "blk_363.y7 -> blk_46.engagementBlend"
+  - id: "blk_363.y8 -> blk_46.allocationError_N"
+annotations: 
+  - type: note
+    text: |
+      Detailed dual-brake arresting model
+      Mode 0: constant current | Mode 1: longitudinal tension control | Mode 2: active differential correction
+      Blue: physics  Yellow/orange: control  Magenta: electromagnetic brake  Red: safety
+      Change parameters only in detailed_arresting_params.m before editing individual blocks.
+block_type_descriptions: 
+  ToWorkspace: Write data to workspace variable
+  Terminator: Terminate unconnected output port
+  SubSystem: Group blocks into subsystem for model hierarchy
+  MATLABFcn: "Apply MATLAB function or expression to input (deprecated, use MATLAB Function)"
+  ZeroOrderHold: Sample and hold input at specified rate
+  TransferFcn: "Implement continuous-time transfer function"
+  Bias: Add constant bias to input signal

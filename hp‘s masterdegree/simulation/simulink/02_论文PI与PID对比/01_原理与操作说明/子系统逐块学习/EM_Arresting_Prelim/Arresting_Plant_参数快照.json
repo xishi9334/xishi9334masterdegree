@@ -1,0 +1,19 @@
+{
+  "P": {
+    "BDrum": 180,
+    "FH": 0,
+    "JDrum": 1450,
+    "Lo": 15,
+    "Ma": 24000,
+    "V0": 80,
+    "cableDamping": 3000,
+    "cableStiffness": 52500,
+    "integratorLimit": 40,
+    "rDrum": 0.75,
+    "tensionPreload": 80000,
+    "waveDamping": 0.03,
+    "waveOmega": 81.68140899333463,
+    "x0": 0
+  },
+  "C": {}
+}

@@ -1,0 +1,1022 @@
+            found: 0
+     settingsPath: ''
+          enabled: 0
+         dataRoot: ''
+         gatePass: 1
+      kgIndexPath: ''
+    librariesPath: ''
+       policyPath: ''
+             tier: ''
+
+status: ok
+model: Detailed_Dual_Brake_Arresting
+scope: blk_37
+token_estimate: 965
+blocks: 
+  interface: 
+    Inport: 
+      - id: blk_233 #u1
+        Name: geometricLength_m
+      - id: blk_234 #u2
+        Name: lengthRate_mps
+      - id: blk_235 #u3
+        Name: brakeTorque_Nm
+    Outport: 
+      - id: blk_251 #y1
+        Name: tension_N
+      - id: blk_252 #y2
+        Name: drumSpeed_radps
+      - id: blk_253 #y3
+        Name: payout_m
+      - id: blk_254 #y4
+        Name: extension_m
+  algorithm: 
+    - id: blk_237
+      Name: Cable_Extension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_233.y1, u2=blk_236.y1, u3=blk_250.y1"
+    - id: blk_250
+      Name: Cable_Payout
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_249.y1
+    - id: blk_241
+      Name: Damping_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_240.y1, Gain=P.cableDamping_Nspm"
+    - id: blk_248
+      Name: Drum_Speed
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_247.y1
+    - id: blk_239
+      Name: Drum_Surface_Speed
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+    - id: blk_238
+      Name: Elastic_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_237.y1, Gain=P.cableStiffness_Npm"
+    - id: blk_240
+      Name: Extension_Rate
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 where u1=blk_234.y1, u2=blk_239.y1"
+    - id: blk_236
+      Name: Initial_Rest_Length
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.cableRestLeft_m
+    - id: blk_247
+      Name: Inverse_Drum_Inertia
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_246.y1, Gain=1/P.drumInertia_kgm2"
+    - id: blk_246
+      Name: Net_Drum_Torque
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_244.y1, u2=blk_235.y1, u3=blk_245.y1"
+    - id: blk_249
+      Name: Payout_Rate
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+    - id: blk_242
+      Name: Raw_Tension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_238.y1, u2=blk_241.y1"
+    - id: blk_243
+      Name: Tension_Only_Cable
+      BlockType: Saturate
+      derived_info: 
+        expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_242.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+    - id: blk_244
+      Name: Tension_to_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_243.y1, Gain=P.drumRadius_m"
+    - id: blk_245
+      Name: Viscous_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumViscous_NmspRad"
+connections: 
+  - id: "blk_243.y1 -> blk_254.u1,blk_251.u1,blk_244.u1"
+  - id: "blk_242.y1 -> blk_243.u1"
+  - id: "blk_241.y1 -> blk_242.u2"
+  - id: "blk_238.y1 -> blk_242.u1"
+  - id: "blk_237.y1 -> blk_238.u1"
+  - id: "blk_240.y1 -> blk_241.u1"
+  - id: "blk_236.y1 -> blk_237.u2"
+  - id: "blk_233.y1 -> blk_237.u1"
+  - id: "blk_250.y1 -> blk_253.u1,blk_237.u3"
+  - id: "blk_245.y1 -> blk_246.u3"
+  - id: "blk_235.y1 -> blk_246.u2"
+  - id: "blk_234.y1 -> blk_240.u1"
+  - id: "blk_248.y1 -> blk_245.u1,blk_252.u1,blk_239.u1,blk_249.u1"
+  - id: "blk_244.y1 -> blk_246.u1"
+  - id: "blk_246.y1 -> blk_247.u1"
+  - id: "blk_239.y1 -> blk_240.u2"
+  - id: "blk_247.y1 -> blk_248.u1"
+  - id: "blk_249.y1 -> blk_250.u1"
+annotations: 
+  - type: note
+    text: Left：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+
+[Autolayout] applied: model=Detailed_Dual_Brake_Arresting, scope=blk_37, mode=incremental, blocks=2, duration_ms=2006.1
+status: ok
+model: Detailed_Dual_Brake_Arresting
+scope: blk_37
+status: ok
+model: Detailed_Dual_Brake_Arresting
+scope: blk_37
+token_estimate: 965
+blocks: 
+  interface: 
+    Inport: 
+      - id: blk_233 #u1
+        Name: geometricLength_m
+      - id: blk_234 #u2
+        Name: lengthRate_mps
+      - id: blk_235 #u3
+        Name: brakeTorque_Nm
+    Outport: 
+      - id: blk_251 #y1
+        Name: tension_N
+      - id: blk_252 #y2
+        Name: drumSpeed_radps
+      - id: blk_253 #y3
+        Name: payout_m
+      - id: blk_254 #y4
+        Name: extension_m
+  algorithm: 
+    - id: blk_237
+      Name: Cable_Extension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_233.y1, u2=blk_236.y1, u3=blk_250.y1"
+    - id: blk_250
+      Name: Cable_Payout
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_249.y1
+    - id: blk_241
+      Name: Damping_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_240.y1, Gain=P.cableDamping_Nspm"
+    - id: blk_248
+      Name: Drum_Speed
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_247.y1
+    - id: blk_239
+      Name: Drum_Surface_Speed
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+    - id: blk_238
+      Name: Elastic_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_237.y1, Gain=P.cableStiffness_Npm"
+    - id: blk_240
+      Name: Extension_Rate
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 where u1=blk_234.y1, u2=blk_239.y1"
+    - id: blk_236
+      Name: Initial_Rest_Length
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.cableRestLeft_m
+    - id: blk_247
+      Name: Inverse_Drum_Inertia
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_246.y1, Gain=1/P.drumInertia_kgm2"
+    - id: blk_246
+      Name: Net_Drum_Torque
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_244.y1, u2=blk_235.y1, u3=blk_245.y1"
+    - id: blk_249
+      Name: Payout_Rate
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+    - id: blk_242
+      Name: Raw_Tension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_238.y1, u2=blk_241.y1"
+    - id: blk_243
+      Name: Tension_Only_Cable
+      BlockType: Saturate
+      derived_info: 
+        expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_242.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+    - id: blk_244
+      Name: Tension_to_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_243.y1, Gain=P.drumRadius_m"
+    - id: blk_245
+      Name: Viscous_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumViscous_NmspRad"
+connections: 
+  - id: "blk_237.y1 -> blk_254.u1,blk_238.u1"
+  - id: "blk_243.y1 -> blk_251.u1,blk_244.u1"
+  - id: "blk_242.y1 -> blk_243.u1"
+  - id: "blk_241.y1 -> blk_242.u2"
+  - id: "blk_238.y1 -> blk_242.u1"
+  - id: "blk_240.y1 -> blk_241.u1"
+  - id: "blk_236.y1 -> blk_237.u2"
+  - id: "blk_233.y1 -> blk_237.u1"
+  - id: "blk_250.y1 -> blk_253.u1,blk_237.u3"
+  - id: "blk_245.y1 -> blk_246.u3"
+  - id: "blk_235.y1 -> blk_246.u2"
+  - id: "blk_234.y1 -> blk_240.u1"
+  - id: "blk_248.y1 -> blk_245.u1,blk_252.u1,blk_239.u1,blk_249.u1"
+  - id: "blk_244.y1 -> blk_246.u1"
+  - id: "blk_246.y1 -> blk_247.u1"
+  - id: "blk_239.y1 -> blk_240.u2"
+  - id: "blk_247.y1 -> blk_248.u1"
+  - id: "blk_249.y1 -> blk_250.u1"
+annotations: 
+  - type: note
+    text: Left：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+
+status: healthy
+validation_scope: blk_37
+checks_run: 
+  - unconnected_ports
+  - unconnected_lines
+  - stateflow_lint
+EXTENSION_OUTPUT_PASS Detailed_Dual_Brake_Arresting Step13_Left_Cable_Drum
+status: ok
+model: Detailed_Dual_Brake_Arresting
+scope: blk_40
+token_estimate: 965
+blocks: 
+  interface: 
+    Inport: 
+      - id: blk_256 #u1
+        Name: geometricLength_m
+      - id: blk_257 #u2
+        Name: lengthRate_mps
+      - id: blk_258 #u3
+        Name: brakeTorque_Nm
+    Outport: 
+      - id: blk_274 #y1
+        Name: tension_N
+      - id: blk_275 #y2
+        Name: drumSpeed_radps
+      - id: blk_276 #y3
+        Name: payout_m
+      - id: blk_277 #y4
+        Name: extension_m
+  algorithm: 
+    - id: blk_260
+      Name: Cable_Extension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_256.y1, u2=blk_259.y1, u3=blk_273.y1"
+    - id: blk_273
+      Name: Cable_Payout
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_272.y1
+    - id: blk_264
+      Name: Damping_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_263.y1, Gain=P.cableDamping_Nspm"
+    - id: blk_271
+      Name: Drum_Speed
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_270.y1
+    - id: blk_262
+      Name: Drum_Surface_Speed
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+    - id: blk_261
+      Name: Elastic_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_260.y1, Gain=P.cableStiffness_Npm"
+    - id: blk_263
+      Name: Extension_Rate
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 where u1=blk_257.y1, u2=blk_262.y1"
+    - id: blk_259
+      Name: Initial_Rest_Length
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.cableRestRight_m
+    - id: blk_270
+      Name: Inverse_Drum_Inertia
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_269.y1, Gain=1/P.drumInertia_kgm2"
+    - id: blk_269
+      Name: Net_Drum_Torque
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_267.y1, u2=blk_258.y1, u3=blk_268.y1"
+    - id: blk_272
+      Name: Payout_Rate
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+    - id: blk_265
+      Name: Raw_Tension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_261.y1, u2=blk_264.y1"
+    - id: blk_266
+      Name: Tension_Only_Cable
+      BlockType: Saturate
+      derived_info: 
+        expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_265.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+    - id: blk_267
+      Name: Tension_to_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_266.y1, Gain=P.drumRadius_m"
+    - id: blk_268
+      Name: Viscous_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumViscous_NmspRad"
+connections: 
+  - id: "blk_266.y1 -> blk_277.u1,blk_274.u1,blk_267.u1"
+  - id: "blk_265.y1 -> blk_266.u1"
+  - id: "blk_264.y1 -> blk_265.u2"
+  - id: "blk_260.y1 -> blk_261.u1"
+  - id: "blk_261.y1 -> blk_265.u1"
+  - id: "blk_259.y1 -> blk_260.u2"
+  - id: "blk_256.y1 -> blk_260.u1"
+  - id: "blk_273.y1 -> blk_276.u1,blk_260.u3"
+  - id: "blk_263.y1 -> blk_264.u1"
+  - id: "blk_269.y1 -> blk_270.u1"
+  - id: "blk_262.y1 -> blk_263.u2"
+  - id: "blk_270.y1 -> blk_271.u1"
+  - id: "blk_272.y1 -> blk_273.u1"
+  - id: "blk_268.y1 -> blk_269.u3"
+  - id: "blk_258.y1 -> blk_269.u2"
+  - id: "blk_257.y1 -> blk_263.u1"
+  - id: "blk_271.y1 -> blk_275.u1,blk_272.u1,blk_262.u1,blk_268.u1"
+  - id: "blk_267.y1 -> blk_269.u1"
+annotations: 
+  - type: note
+    text: Right：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+
+[Autolayout] applied: model=Detailed_Dual_Brake_Arresting, scope=blk_40, mode=incremental, blocks=2, duration_ms=902.1
+status: ok
+model: Detailed_Dual_Brake_Arresting
+scope: blk_40
+status: ok
+model: Detailed_Dual_Brake_Arresting
+scope: blk_40
+token_estimate: 965
+blocks: 
+  interface: 
+    Inport: 
+      - id: blk_256 #u1
+        Name: geometricLength_m
+      - id: blk_257 #u2
+        Name: lengthRate_mps
+      - id: blk_258 #u3
+        Name: brakeTorque_Nm
+    Outport: 
+      - id: blk_274 #y1
+        Name: tension_N
+      - id: blk_275 #y2
+        Name: drumSpeed_radps
+      - id: blk_276 #y3
+        Name: payout_m
+      - id: blk_277 #y4
+        Name: extension_m
+  algorithm: 
+    - id: blk_260
+      Name: Cable_Extension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_256.y1, u2=blk_259.y1, u3=blk_273.y1"
+    - id: blk_273
+      Name: Cable_Payout
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_272.y1
+    - id: blk_264
+      Name: Damping_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_263.y1, Gain=P.cableDamping_Nspm"
+    - id: blk_271
+      Name: Drum_Speed
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_270.y1
+    - id: blk_262
+      Name: Drum_Surface_Speed
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+    - id: blk_261
+      Name: Elastic_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_260.y1, Gain=P.cableStiffness_Npm"
+    - id: blk_263
+      Name: Extension_Rate
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 where u1=blk_257.y1, u2=blk_262.y1"
+    - id: blk_259
+      Name: Initial_Rest_Length
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.cableRestRight_m
+    - id: blk_270
+      Name: Inverse_Drum_Inertia
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_269.y1, Gain=1/P.drumInertia_kgm2"
+    - id: blk_269
+      Name: Net_Drum_Torque
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_267.y1, u2=blk_258.y1, u3=blk_268.y1"
+    - id: blk_272
+      Name: Payout_Rate
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+    - id: blk_265
+      Name: Raw_Tension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_261.y1, u2=blk_264.y1"
+    - id: blk_266
+      Name: Tension_Only_Cable
+      BlockType: Saturate
+      derived_info: 
+        expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_265.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+    - id: blk_267
+      Name: Tension_to_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_266.y1, Gain=P.drumRadius_m"
+    - id: blk_268
+      Name: Viscous_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumViscous_NmspRad"
+connections: 
+  - id: "blk_260.y1 -> blk_277.u1,blk_261.u1"
+  - id: "blk_266.y1 -> blk_267.u1,blk_274.u1"
+  - id: "blk_265.y1 -> blk_266.u1"
+  - id: "blk_264.y1 -> blk_265.u2"
+  - id: "blk_261.y1 -> blk_265.u1"
+  - id: "blk_259.y1 -> blk_260.u2"
+  - id: "blk_256.y1 -> blk_260.u1"
+  - id: "blk_273.y1 -> blk_276.u1,blk_260.u3"
+  - id: "blk_263.y1 -> blk_264.u1"
+  - id: "blk_269.y1 -> blk_270.u1"
+  - id: "blk_262.y1 -> blk_263.u2"
+  - id: "blk_270.y1 -> blk_271.u1"
+  - id: "blk_272.y1 -> blk_273.u1"
+  - id: "blk_268.y1 -> blk_269.u3"
+  - id: "blk_258.y1 -> blk_269.u2"
+  - id: "blk_257.y1 -> blk_263.u1"
+  - id: "blk_271.y1 -> blk_275.u1,blk_272.u1,blk_262.u1,blk_268.u1"
+  - id: "blk_267.y1 -> blk_269.u1"
+annotations: 
+  - type: note
+    text: Right：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+
+status: healthy
+validation_scope: blk_40
+checks_run: 
+  - unconnected_ports
+  - unconnected_lines
+  - stateflow_lint
+EXTENSION_OUTPUT_PASS Detailed_Dual_Brake_Arresting Step14_Right_Cable_Drum
+status: ok
+model: Arresting_Advanced_Control
+scope: blk_37
+token_estimate: 964
+blocks: 
+  interface: 
+    Inport: 
+      - id: blk_233 #u1
+        Name: geometricLength_m
+      - id: blk_234 #u2
+        Name: lengthRate_mps
+      - id: blk_235 #u3
+        Name: brakeTorque_Nm
+    Outport: 
+      - id: blk_251 #y1
+        Name: tension_N
+      - id: blk_252 #y2
+        Name: drumSpeed_radps
+      - id: blk_253 #y3
+        Name: payout_m
+      - id: blk_254 #y4
+        Name: extension_m
+  algorithm: 
+    - id: blk_237
+      Name: Cable_Extension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_233.y1, u2=blk_236.y1, u3=blk_250.y1"
+    - id: blk_250
+      Name: Cable_Payout
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_249.y1
+    - id: blk_241
+      Name: Damping_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_240.y1, Gain=P.cableDamping_Nspm"
+    - id: blk_248
+      Name: Drum_Speed
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_247.y1
+    - id: blk_239
+      Name: Drum_Surface_Speed
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+    - id: blk_238
+      Name: Elastic_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_237.y1, Gain=P.cableStiffness_Npm"
+    - id: blk_240
+      Name: Extension_Rate
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 where u1=blk_234.y1, u2=blk_239.y1"
+    - id: blk_236
+      Name: Initial_Rest_Length
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.cableRestLeft_m
+    - id: blk_247
+      Name: Inverse_Drum_Inertia
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_246.y1, Gain=1/P.drumInertia_kgm2"
+    - id: blk_246
+      Name: Net_Drum_Torque
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_244.y1, u2=blk_235.y1, u3=blk_245.y1"
+    - id: blk_249
+      Name: Payout_Rate
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+    - id: blk_242
+      Name: Raw_Tension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_238.y1, u2=blk_241.y1"
+    - id: blk_243
+      Name: Tension_Only_Cable
+      BlockType: Saturate
+      derived_info: 
+        expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_242.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+    - id: blk_244
+      Name: Tension_to_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_243.y1, Gain=P.drumRadius_m"
+    - id: blk_245
+      Name: Viscous_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumViscous_NmspRad"
+connections: 
+  - id: "blk_243.y1 -> blk_254.u1,blk_251.u1,blk_244.u1"
+  - id: "blk_242.y1 -> blk_243.u1"
+  - id: "blk_241.y1 -> blk_242.u2"
+  - id: "blk_238.y1 -> blk_242.u1"
+  - id: "blk_237.y1 -> blk_238.u1"
+  - id: "blk_240.y1 -> blk_241.u1"
+  - id: "blk_236.y1 -> blk_237.u2"
+  - id: "blk_233.y1 -> blk_237.u1"
+  - id: "blk_250.y1 -> blk_253.u1,blk_237.u3"
+  - id: "blk_245.y1 -> blk_246.u3"
+  - id: "blk_235.y1 -> blk_246.u2"
+  - id: "blk_234.y1 -> blk_240.u1"
+  - id: "blk_248.y1 -> blk_245.u1,blk_252.u1,blk_239.u1,blk_249.u1"
+  - id: "blk_244.y1 -> blk_246.u1"
+  - id: "blk_246.y1 -> blk_247.u1"
+  - id: "blk_239.y1 -> blk_240.u2"
+  - id: "blk_247.y1 -> blk_248.u1"
+  - id: "blk_249.y1 -> blk_250.u1"
+annotations: 
+  - type: note
+    text: Left：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+
+[Autolayout] applied: model=Arresting_Advanced_Control, scope=blk_37, mode=incremental, blocks=2, duration_ms=762.4
+status: ok
+model: Arresting_Advanced_Control
+scope: blk_37
+status: ok
+model: Arresting_Advanced_Control
+scope: blk_37
+token_estimate: 964
+blocks: 
+  interface: 
+    Inport: 
+      - id: blk_233 #u1
+        Name: geometricLength_m
+      - id: blk_234 #u2
+        Name: lengthRate_mps
+      - id: blk_235 #u3
+        Name: brakeTorque_Nm
+    Outport: 
+      - id: blk_251 #y1
+        Name: tension_N
+      - id: blk_252 #y2
+        Name: drumSpeed_radps
+      - id: blk_253 #y3
+        Name: payout_m
+      - id: blk_254 #y4
+        Name: extension_m
+  algorithm: 
+    - id: blk_237
+      Name: Cable_Extension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_233.y1, u2=blk_236.y1, u3=blk_250.y1"
+    - id: blk_250
+      Name: Cable_Payout
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_249.y1
+    - id: blk_241
+      Name: Damping_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_240.y1, Gain=P.cableDamping_Nspm"
+    - id: blk_248
+      Name: Drum_Speed
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_247.y1
+    - id: blk_239
+      Name: Drum_Surface_Speed
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+    - id: blk_238
+      Name: Elastic_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_237.y1, Gain=P.cableStiffness_Npm"
+    - id: blk_240
+      Name: Extension_Rate
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 where u1=blk_234.y1, u2=blk_239.y1"
+    - id: blk_236
+      Name: Initial_Rest_Length
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.cableRestLeft_m
+    - id: blk_247
+      Name: Inverse_Drum_Inertia
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_246.y1, Gain=1/P.drumInertia_kgm2"
+    - id: blk_246
+      Name: Net_Drum_Torque
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_244.y1, u2=blk_235.y1, u3=blk_245.y1"
+    - id: blk_249
+      Name: Payout_Rate
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumRadius_m"
+    - id: blk_242
+      Name: Raw_Tension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_238.y1, u2=blk_241.y1"
+    - id: blk_243
+      Name: Tension_Only_Cable
+      BlockType: Saturate
+      derived_info: 
+        expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_242.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+    - id: blk_244
+      Name: Tension_to_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_243.y1, Gain=P.drumRadius_m"
+    - id: blk_245
+      Name: Viscous_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_248.y1, Gain=P.drumViscous_NmspRad"
+connections: 
+  - id: "blk_237.y1 -> blk_254.u1,blk_238.u1"
+  - id: "blk_243.y1 -> blk_251.u1,blk_244.u1"
+  - id: "blk_242.y1 -> blk_243.u1"
+  - id: "blk_241.y1 -> blk_242.u2"
+  - id: "blk_238.y1 -> blk_242.u1"
+  - id: "blk_240.y1 -> blk_241.u1"
+  - id: "blk_236.y1 -> blk_237.u2"
+  - id: "blk_233.y1 -> blk_237.u1"
+  - id: "blk_250.y1 -> blk_253.u1,blk_237.u3"
+  - id: "blk_245.y1 -> blk_246.u3"
+  - id: "blk_235.y1 -> blk_246.u2"
+  - id: "blk_234.y1 -> blk_240.u1"
+  - id: "blk_248.y1 -> blk_245.u1,blk_252.u1,blk_239.u1,blk_249.u1"
+  - id: "blk_244.y1 -> blk_246.u1"
+  - id: "blk_246.y1 -> blk_247.u1"
+  - id: "blk_239.y1 -> blk_240.u2"
+  - id: "blk_247.y1 -> blk_248.u1"
+  - id: "blk_249.y1 -> blk_250.u1"
+annotations: 
+  - type: note
+    text: Left：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+
+status: healthy
+validation_scope: blk_37
+checks_run: 
+  - unconnected_ports
+  - unconnected_lines
+  - stateflow_lint
+EXTENSION_OUTPUT_PASS Arresting_Advanced_Control Step13_Left_Cable_Drum
+status: ok
+model: Arresting_Advanced_Control
+scope: blk_40
+token_estimate: 964
+blocks: 
+  interface: 
+    Inport: 
+      - id: blk_256 #u1
+        Name: geometricLength_m
+      - id: blk_257 #u2
+        Name: lengthRate_mps
+      - id: blk_258 #u3
+        Name: brakeTorque_Nm
+    Outport: 
+      - id: blk_274 #y1
+        Name: tension_N
+      - id: blk_275 #y2
+        Name: drumSpeed_radps
+      - id: blk_276 #y3
+        Name: payout_m
+      - id: blk_277 #y4
+        Name: extension_m
+  algorithm: 
+    - id: blk_260
+      Name: Cable_Extension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_256.y1, u2=blk_259.y1, u3=blk_273.y1"
+    - id: blk_273
+      Name: Cable_Payout
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_272.y1
+    - id: blk_264
+      Name: Damping_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_263.y1, Gain=P.cableDamping_Nspm"
+    - id: blk_271
+      Name: Drum_Speed
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_270.y1
+    - id: blk_262
+      Name: Drum_Surface_Speed
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+    - id: blk_261
+      Name: Elastic_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_260.y1, Gain=P.cableStiffness_Npm"
+    - id: blk_263
+      Name: Extension_Rate
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 where u1=blk_257.y1, u2=blk_262.y1"
+    - id: blk_259
+      Name: Initial_Rest_Length
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.cableRestRight_m
+    - id: blk_270
+      Name: Inverse_Drum_Inertia
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_269.y1, Gain=1/P.drumInertia_kgm2"
+    - id: blk_269
+      Name: Net_Drum_Torque
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_267.y1, u2=blk_258.y1, u3=blk_268.y1"
+    - id: blk_272
+      Name: Payout_Rate
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+    - id: blk_265
+      Name: Raw_Tension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_261.y1, u2=blk_264.y1"
+    - id: blk_266
+      Name: Tension_Only_Cable
+      BlockType: Saturate
+      derived_info: 
+        expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_265.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+    - id: blk_267
+      Name: Tension_to_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_266.y1, Gain=P.drumRadius_m"
+    - id: blk_268
+      Name: Viscous_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumViscous_NmspRad"
+connections: 
+  - id: "blk_266.y1 -> blk_277.u1,blk_274.u1,blk_267.u1"
+  - id: "blk_265.y1 -> blk_266.u1"
+  - id: "blk_264.y1 -> blk_265.u2"
+  - id: "blk_260.y1 -> blk_261.u1"
+  - id: "blk_261.y1 -> blk_265.u1"
+  - id: "blk_259.y1 -> blk_260.u2"
+  - id: "blk_256.y1 -> blk_260.u1"
+  - id: "blk_273.y1 -> blk_276.u1,blk_260.u3"
+  - id: "blk_263.y1 -> blk_264.u1"
+  - id: "blk_269.y1 -> blk_270.u1"
+  - id: "blk_262.y1 -> blk_263.u2"
+  - id: "blk_270.y1 -> blk_271.u1"
+  - id: "blk_272.y1 -> blk_273.u1"
+  - id: "blk_268.y1 -> blk_269.u3"
+  - id: "blk_258.y1 -> blk_269.u2"
+  - id: "blk_257.y1 -> blk_263.u1"
+  - id: "blk_271.y1 -> blk_275.u1,blk_272.u1,blk_262.u1,blk_268.u1"
+  - id: "blk_267.y1 -> blk_269.u1"
+annotations: 
+  - type: note
+    text: Right：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+
+[Autolayout] applied: model=Arresting_Advanced_Control, scope=blk_40, mode=incremental, blocks=2, duration_ms=756.2
+status: ok
+model: Arresting_Advanced_Control
+scope: blk_40
+status: ok
+model: Arresting_Advanced_Control
+scope: blk_40
+token_estimate: 964
+blocks: 
+  interface: 
+    Inport: 
+      - id: blk_256 #u1
+        Name: geometricLength_m
+      - id: blk_257 #u2
+        Name: lengthRate_mps
+      - id: blk_258 #u3
+        Name: brakeTorque_Nm
+    Outport: 
+      - id: blk_274 #y1
+        Name: tension_N
+      - id: blk_275 #y2
+        Name: drumSpeed_radps
+      - id: blk_276 #y3
+        Name: payout_m
+      - id: blk_277 #y4
+        Name: extension_m
+  algorithm: 
+    - id: blk_260
+      Name: Cable_Extension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_256.y1, u2=blk_259.y1, u3=blk_273.y1"
+    - id: blk_273
+      Name: Cable_Payout
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_272.y1
+    - id: blk_264
+      Name: Damping_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_263.y1, Gain=P.cableDamping_Nspm"
+    - id: blk_271
+      Name: Drum_Speed
+      BlockType: Integrator
+      derived_info: 
+        expression: y1 = ∫u1 dt where u1=blk_270.y1
+    - id: blk_262
+      Name: Drum_Surface_Speed
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+    - id: blk_261
+      Name: Elastic_Force
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_260.y1, Gain=P.cableStiffness_Npm"
+    - id: blk_263
+      Name: Extension_Rate
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 where u1=blk_257.y1, u2=blk_262.y1"
+    - id: blk_259
+      Name: Initial_Rest_Length
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.cableRestRight_m
+    - id: blk_270
+      Name: Inverse_Drum_Inertia
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_269.y1, Gain=1/P.drumInertia_kgm2"
+    - id: blk_269
+      Name: Net_Drum_Torque
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 - u2 - u3 where u1=blk_267.y1, u2=blk_258.y1, u3=blk_268.y1"
+    - id: blk_272
+      Name: Payout_Rate
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumRadius_m"
+    - id: blk_265
+      Name: Raw_Tension
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_261.y1, u2=blk_264.y1"
+    - id: blk_266
+      Name: Tension_Only_Cable
+      BlockType: Saturate
+      derived_info: 
+        expression: "y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_265.y1, LowerLimit=0, UpperLimit=P.cableTensionNumericalMax_N"
+    - id: blk_267
+      Name: Tension_to_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_266.y1, Gain=P.drumRadius_m"
+    - id: blk_268
+      Name: Viscous_Drum_Torque
+      BlockType: Gain
+      derived_info: 
+        expression: "y1 = Gain * u1 where u1=blk_271.y1, Gain=P.drumViscous_NmspRad"
+connections: 
+  - id: "blk_260.y1 -> blk_277.u1,blk_261.u1"
+  - id: "blk_266.y1 -> blk_267.u1,blk_274.u1"
+  - id: "blk_265.y1 -> blk_266.u1"
+  - id: "blk_264.y1 -> blk_265.u2"
+  - id: "blk_261.y1 -> blk_265.u1"
+  - id: "blk_259.y1 -> blk_260.u2"
+  - id: "blk_256.y1 -> blk_260.u1"
+  - id: "blk_273.y1 -> blk_276.u1,blk_260.u3"
+  - id: "blk_263.y1 -> blk_264.u1"
+  - id: "blk_269.y1 -> blk_270.u1"
+  - id: "blk_262.y1 -> blk_263.u2"
+  - id: "blk_270.y1 -> blk_271.u1"
+  - id: "blk_272.y1 -> blk_273.u1"
+  - id: "blk_268.y1 -> blk_269.u3"
+  - id: "blk_258.y1 -> blk_269.u2"
+  - id: "blk_257.y1 -> blk_263.u1"
+  - id: "blk_271.y1 -> blk_275.u1,blk_272.u1,blk_262.u1,blk_268.u1"
+  - id: "blk_267.y1 -> blk_269.u1"
+annotations: 
+  - type: note
+    text: Right：索只能受拉；张力由弹性伸长和相对速度产生。张力驱动卷筒放索，磁滞制动力矩反向阻碍放索。
+
+status: healthy
+validation_scope: blk_40
+checks_run: 
+  - unconnected_ports
+  - unconnected_lines
+  - stateflow_lint
+EXTENSION_OUTPUT_PASS Arresting_Advanced_Control Step14_Right_Cable_Drum

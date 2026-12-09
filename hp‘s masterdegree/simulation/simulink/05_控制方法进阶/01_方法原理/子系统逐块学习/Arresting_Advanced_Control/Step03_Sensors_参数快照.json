@@ -1,0 +1,7 @@
+{
+  "P": {
+    "controllerSampleTime_s": 0.005,
+    "tensionSensorTimeConstant_s": 0.006
+  },
+  "C": {}
+}

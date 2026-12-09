@@ -1,0 +1,23 @@
+{
+  "日期": "2026-10-21T16:54:37",
+  "范围": "01～05全部MATLAB源文件及总入口",
+  "文件数": 56,
+  "有效代码行数": 2898,
+  "覆盖率": "100%",
+  "原代码备份": "D:\\masterdegree\\simulation\\备份\\逐行注释前_20261021_165437",
+  "校验": "56个文件去除注释后的有效代码逐行一致；安装后文件SHA256全部匹配；SLX文件校验值全部不变",
+  "MATLAB语法": "56个文件均无PARSE错误；不将已有代码质量建议误记为语法错误",
+  "默认仿真": "01恒流1组、02论文PI/PID2组、03双侧模式3组、04小质量PI/PID2组、05进阶6组，共14组完成",
+  "算法检查": "19/19通过",
+  "指标比较": "全部阶段已保存metrics字段与原结果比较，绝对与相对容差均1e-7；排除随机器负载变化的MPC平均/最大求解耗时",
+  "模型校验": {
+    "01_恒流动力学入门\\02_模型与参数\\ConstCurrent_Arrest_20kg.slx": "7c0a9a2a5bc4bc4f964809684e72b10ea2cd5e6f80c92bf5b9fa094091e26854",
+    "02_论文PI与PID对比\\02_模型与参数\\EM_Arresting_PID.slx": "07410ad8a51c7a4174d392b4e11f0440926ece33a344d963d71c5922e49d0465",
+    "02_论文PI与PID对比\\02_模型与参数\\EM_Arresting_Prelim.slx": "d93e6a683313d181f6aab90855d1fbcaf73e42bc5139fb9ee71134766602a45b",
+    "03_双侧张力与纠偏\\02_模型与参数\\Detailed_Dual_Brake_Arresting.slx": "d82c4301d8679431795e0fc85feb29113b9a524a0d703379ed0250a7db711e77",
+    "04_20kg_PI与PID对比\\02_模型与参数\\EM_Arresting_PID_20kg.slx": "07410ad8a51c7a4174d392b4e11f0440926ece33a344d963d71c5922e49d0465",
+    "04_20kg_PI与PID对比\\02_模型与参数\\EM_Arresting_PI_20kg.slx": "d93e6a683313d181f6aab90855d1fbcaf73e42bc5139fb9ee71134766602a45b",
+    "05_控制方法进阶\\02_模型与程序\\Arresting_Advanced_Control.slx": "e4f6ba75a11e6894c32f3bbba3bffafe8ee43d53abdcd28ed7a89f2e1ab964bb",
+    "05_控制方法进阶\\02_模型与程序\\构建来源\\Detailed_Dual_Brake_Arresting.slx": "d82c4301d8679431795e0fc85feb29113b9a524a0d703379ed0250a7db711e77"
+  }
+}

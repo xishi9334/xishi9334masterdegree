@@ -1,0 +1,251 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04_子系统逐块学习导航</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere}th{background:#edf2f7}img{max-width:100%}pre{overflow:auto}</style></head><body><h1 id="_1">子系统逐块学习总导航</h1>
+<p>这套文件按当前正式SLX逐层读取，覆盖7个运行模型的35个自定义子系统和7张顶层总图，共42份详细学习页、42张实际模型图、1074个方块说明。</p>
+<h2 id="_2">如何使用</h2>
+<ol>
+<li>从相应阶段START打开模型；按学习页的完整层级路径进入同名子系统。</li>
+<li>先看“内部运行顺序”，再按实际图、方块名和SID找对应部件。</li>
+<li>阅读当前参数表及每块的来源、去向和计算式，再追一条完整信号通路。</li>
+<li>最后按观察与练习建议，在软件副本中一次只改一个参数；参数快照是2026-11-04默认值，改参数后以刷新后的模型工作区为准。</li>
+</ol>
+<p>每份学习页均提供HTML和Markdown。HTML适合阅读图表，Markdown适合搜索；源码文件链接仍指向本阶段实际程序目录。没有改动模型、控制算法或参数。基础库块的内部实现不另外拆开，学习重点是自定义子系统中的实际运算。</p>
+<p>第一次建议：01顶层认识基本块 → 03的Step13索卷筒理解物理对象 → Step07张力PI理解闭环 → Step11制动器理解执行器 → Step06分配器理解双侧控制 → 05的Step04理解离散算法。</p>
+<h2 id="01_">01_恒流动力学入门</h2>
+<p><a href="../01_恒流动力学入门/01_原理与操作说明/子系统逐块学习/00_从这里开始.md">本阶段全部子系统索引</a></p>
+<table>
+<thead>
+<tr>
+<th>学习部件</th>
+<th>对应模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../01_恒流动力学入门/01_原理与操作说明/子系统逐块学习/ConstCurrent_Arrest_20kg/00_顶层总图.html">恒流拦阻入门模型（ConstCurrent_Arrest_20kg）：顶层各部件怎样组成闭环</a></td>
+<td>恒流拦阻入门模型（ConstCurrent_Arrest_20kg）</td>
+</tr>
+<tr>
+<td>## 02_论文PI与PID对比</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="../02_论文PI与PID对比/01_原理与操作说明/子系统逐块学习/00_从这里开始.md">本阶段全部子系统索引</a></p>
+<table>
+<thead>
+<tr>
+<th>学习部件</th>
+<th>对应模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../02_论文PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PID/00_顶层总图.html">论文式PID模型（EM_Arresting_PID）：顶层各部件怎样组成闭环</a></td>
+<td>论文式PID模型（EM_Arresting_PID）</td>
+</tr>
+<tr>
+<td><a href="../02_论文PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PID/Arresting_Plant.html">一维拦阻动力学（Arresting_Plant）：论文式一维对称对象的内部运动</a></td>
+<td>论文式PID模型（EM_Arresting_PID）</td>
+</tr>
+<tr>
+<td><a href="../02_论文PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PID/Reference_Controller.html">参考生成与速度控制（Reference_Controller）：速度包线、几何前馈与卷筒速度反馈</a></td>
+<td>论文式PID模型（EM_Arresting_PID）</td>
+</tr>
+<tr>
+<td><a href="../02_论文PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_Prelim/00_顶层总图.html">论文式PI模型（EM_Arresting_Prelim）：顶层各部件怎样组成闭环</a></td>
+<td>论文式PI模型（EM_Arresting_Prelim）</td>
+</tr>
+<tr>
+<td><a href="../02_论文PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_Prelim/Arresting_Plant.html">一维拦阻动力学（Arresting_Plant）：论文式一维对称对象的内部运动</a></td>
+<td>论文式PI模型（EM_Arresting_Prelim）</td>
+</tr>
+<tr>
+<td><a href="../02_论文PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_Prelim/Reference_Controller.html">参考生成与速度控制（Reference_Controller）：速度包线、几何前馈与卷筒速度反馈</a></td>
+<td>论文式PI模型（EM_Arresting_Prelim）</td>
+</tr>
+<tr>
+<td>## 03_双侧张力与纠偏</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/00_从这里开始.md">本阶段全部子系统索引</a></p>
+<table>
+<thead>
+<tr>
+<th>学习部件</th>
+<th>对应模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/00_顶层总图.html">双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）：顶层各部件怎样组成闭环</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step01_UAV_Planar_Dynamics.html">无人机平面动力学（Step01_UAV_Planar_Dynamics）：把索力变成机体运动</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step02_Cable_Geometry.html">尾钩与双侧索路几何（Step02_Cable_Geometry）：由质心状态重建尾钩与索路</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step03_Sensors.html">传感器滤波与采样（Step03_Sensors）：把真实物理量变成控制器测量</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step04_Longitudinal_Reference.html">纵向速度与力参考（Step04_Longitudinal_Reference）：按剩余距离生成纵向目标</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step05_Lateral_Guidance.html">横向纠偏引导（Step05_Lateral_Guidance）：把横偏与姿态误差换成横向力</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step06_Tension_Allocator.html">左右张力分配（Step06_Tension_Allocator）：用两条索的方向分配张力</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step07_Left_Tension_PI.html">左侧张力PI控制（Step07_Left_Tension_PI）：张力误差经过前馈PI变成电流</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step08_Right_Tension_PI.html">右侧张力PI控制（Step08_Right_Tension_PI）：张力误差经过前馈PI变成电流</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step09_Mode_Selector.html">控制模式选择（Step09_Mode_Selector）：选择恒流还是左右闭环命令</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step10_Safety_Limiter.html">执行器保护限幅（Step10_Safety_Limiter）：用实测状态限制最终命令</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step11_Left_Brake_Actuator.html">左侧制动执行器（Step11_Left_Brake_Actuator）：从电流命令到制动力矩与温升</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step12_Right_Brake_Actuator.html">右侧制动执行器（Step12_Right_Brake_Actuator）：从电流命令到制动力矩与温升</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step13_Left_Cable_Drum.html">左侧索与卷筒（Step13_Left_Cable_Drum）：索伸长产生张力并带动卷筒</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum.html">右侧索与卷筒（Step14_Right_Cable_Drum）：索伸长产生张力并带动卷筒</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step15_Force_Resolution.html">索力与偏航力矩合成（Step15_Force_Resolution）：把左右张力合成质心力和力矩</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td><a href="../03_双侧张力与纠偏/01_原理与操作说明/子系统逐块学习/Detailed_Dual_Brake_Arresting/Step16_Data_Logging.html">仿真信号记录（Step16_Data_Logging）：按固定通道保存仿真量</a></td>
+<td>双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）</td>
+</tr>
+<tr>
+<td>## 04_20kg_PI与PID对比</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="../04_20kg_PI与PID对比/01_原理与操作说明/子系统逐块学习/00_从这里开始.md">本阶段全部子系统索引</a></p>
+<table>
+<thead>
+<tr>
+<th>学习部件</th>
+<th>对应模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../04_20kg_PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PID_20kg/00_顶层总图.html">20kg的PID模型（EM_Arresting_PID_20kg）：顶层各部件怎样组成闭环</a></td>
+<td>20kg的PID模型（EM_Arresting_PID_20kg）</td>
+</tr>
+<tr>
+<td><a href="../04_20kg_PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PID_20kg/Arresting_Plant.html">一维拦阻动力学（Arresting_Plant）：论文式一维对称对象的内部运动</a></td>
+<td>20kg的PID模型（EM_Arresting_PID_20kg）</td>
+</tr>
+<tr>
+<td><a href="../04_20kg_PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PID_20kg/Reference_Controller.html">参考生成与速度控制（Reference_Controller）：速度包线、几何前馈与卷筒速度反馈</a></td>
+<td>20kg的PID模型（EM_Arresting_PID_20kg）</td>
+</tr>
+<tr>
+<td><a href="../04_20kg_PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PI_20kg/00_顶层总图.html">20kg的PI模型（EM_Arresting_PI_20kg）：顶层各部件怎样组成闭环</a></td>
+<td>20kg的PI模型（EM_Arresting_PI_20kg）</td>
+</tr>
+<tr>
+<td><a href="../04_20kg_PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PI_20kg/Arresting_Plant.html">一维拦阻动力学（Arresting_Plant）：论文式一维对称对象的内部运动</a></td>
+<td>20kg的PI模型（EM_Arresting_PI_20kg）</td>
+</tr>
+<tr>
+<td><a href="../04_20kg_PI与PID对比/01_原理与操作说明/子系统逐块学习/EM_Arresting_PI_20kg/Reference_Controller.html">参考生成与速度控制（Reference_Controller）：速度包线、几何前馈与卷筒速度反馈</a></td>
+<td>20kg的PI模型（EM_Arresting_PI_20kg）</td>
+</tr>
+<tr>
+<td>## 05_控制方法进阶</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/00_从这里开始.md">本阶段全部子系统索引</a></p>
+<table>
+<thead>
+<tr>
+<th>学习部件</th>
+<th>对应模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/00_顶层总图.html">进阶控制对比模型（Arresting_Advanced_Control）：顶层各部件怎样组成闭环</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step01_UAV_Planar_Dynamics.html">无人机平面动力学（Step01_UAV_Planar_Dynamics）：把索力变成机体运动</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step02_Cable_Geometry.html">尾钩与双侧索路几何（Step02_Cable_Geometry）：由质心状态重建尾钩与索路</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step03_Sensors.html">传感器滤波与采样（Step03_Sensors）：把真实物理量变成控制器测量</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step04_Advanced_Controller.html">进阶控制器（Step04_Advanced_Controller）：放索量（S）函数内部的完整离散控制链</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step10_Safety_Limiter.html">执行器保护限幅（Step10_Safety_Limiter）：用实测状态限制最终命令</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step11_Left_Brake_Actuator.html">左侧制动执行器（Step11_Left_Brake_Actuator）：从电流命令到制动力矩与温升</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step12_Right_Brake_Actuator.html">右侧制动执行器（Step12_Right_Brake_Actuator）：从电流命令到制动力矩与温升</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step13_Left_Cable_Drum.html">左侧索与卷筒（Step13_Left_Cable_Drum）：索伸长产生张力并带动卷筒</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step14_Right_Cable_Drum.html">右侧索与卷筒（Step14_Right_Cable_Drum）：索伸长产生张力并带动卷筒</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step15_Force_Resolution.html">索力与偏航力矩合成（Step15_Force_Resolution）：把左右张力合成质心力和力矩</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+<tr>
+<td><a href="../05_控制方法进阶/01_方法原理/子系统逐块学习/Arresting_Advanced_Control/Step16_Data_Logging.html">仿真信号记录（Step16_Data_Logging）：按固定通道保存仿真量</a></td>
+<td>进阶控制对比模型（Arresting_Advanced_Control）</td>
+</tr>
+</tbody>
+</table></body></html>

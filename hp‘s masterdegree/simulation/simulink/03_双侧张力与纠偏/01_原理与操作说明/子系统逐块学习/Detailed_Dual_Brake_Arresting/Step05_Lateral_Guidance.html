@@ -1,0 +1,579 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step05_Lateral_Guidance</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="step05_lateral_guidance">横向纠偏引导（Step05_Lateral_Guidance）：把横偏与姿态误差换成横向力</h1>
+<p>对应模型：<code>Detailed_Dual_Brake_Arresting.slx</code>；层级：<code>Detailed_Dual_Brake_Arresting/Step05_Lateral_Guidance</code>。中文名称、配图和模块连接说明于2026-11-18同步更新，参数值已与当前模型核对。本页原参数快照依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Detailed_Dual_Brake_Arresting_6.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>分别对横向位置（y）、横向速度（vy）、偏航角（psi）、r乘反馈增益并求和，限制横向力，再由模式判据决定是否启用。偏航反馈符号取决于尾钩位于质心后方，不能照搬横向位置项的负号。</p>
+<pre><code class="language-text">Fy_ref=clip(−Ky·y−Kvy·vy+Kpsi·psi+Kr·r,−Fymax,Fymax)。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="_1">本模块与上层其他部件的实际连接</h2>
+<p>下面按父层模型中的实际连线列出接口，端口编号用于和模型核对。</p>
+<table>
+<thead>
+<tr>
+<th>来源部件</th>
+<th align="right">输出口</th>
+<th>接收部件</th>
+<th align="right">输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传感器滤波与采样</td>
+<td align="right">7</td>
+<td>横向纠偏引导</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>控制模式</td>
+<td align="right">1</td>
+<td>横向纠偏引导</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>传感器滤波与采样</td>
+<td align="right">4</td>
+<td>横向纠偏引导</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>传感器滤波与采样</td>
+<td align="right">6</td>
+<td>横向纠偏引导</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>传感器滤波与采样</td>
+<td align="right">8</td>
+<td>横向纠偏引导</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>横向纠偏引导</td>
+<td align="right">1</td>
+<td>仿真信号记录</td>
+<td align="right">21</td>
+</tr>
+<tr>
+<td>横向纠偏引导</td>
+<td align="right">1</td>
+<td>左右张力分配</td>
+<td align="right">2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>横向位置（y_m）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>横向速度（vy_mps）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">3</td>
+<td>偏航角（psi_rad）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">4</td>
+<td>偏航角速度（yawRate_radps）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">5</td>
+<td>控制模式（controlMode）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>横向力参考（lateralForceReference_N）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.lateralForceMax_N</code></td>
+<td>12</td>
+<td>期望横向索合力的绝对值上限，单位N。</td>
+</tr>
+<tr>
+<td><code>P.lateralPositionGain_Npm</code></td>
+<td>8</td>
+<td>横向位移反馈增益，单位N/m；偏向左侧时提出向右回中的力。</td>
+</tr>
+<tr>
+<td><code>P.lateralVelocityGain_Nspm</code></td>
+<td>10</td>
+<td>横向速度反馈增益，单位N·s/m；抑制横向运动。</td>
+</tr>
+<tr>
+<td><code>P.yawAngleGain_NpRad</code></td>
+<td>4</td>
+<td>偏航角反馈增益，单位N/rad；符号需结合尾钩位于质心后方的力矩关系理解。</td>
+</tr>
+<tr>
+<td><code>P.yawRateGain_NspRad</code></td>
+<td>3</td>
+<td>偏航角速度反馈增益，单位N·s/rad。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Step05_Lateral_Guidance_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-y_msid-104">01. 横向位置（y_m）（SID 104）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：横向位置（y_m） [out:1] → 横向位移反馈增益（K_y） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-vy_mpssid-105">02. 横向速度（vy_mps）（SID 105）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：横向速度（vy_mps） [out:1] → 横向速度反馈增益（K_vy） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-psi_radsid-106">03. 偏航角（psi_rad）（SID 106）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 3；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：偏航角（psi_rad） [out:1] → 偏航角反馈增益（K_psi） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-yawrate_radpssid-107">04. 偏航角速度（yawRate_radps）（SID 107）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 4；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：偏航角速度（yawRate_radps） [out:1] → 偏航角速度反馈增益（K_r） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-controlmodesid-108">05. 控制模式（controlMode）（SID 108）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 5；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：控制模式（controlMode） [out:1] → 仅模式2启用（Enable_Only_Mode2） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-apply_enablesid-116">06. 按模式启用（Apply_Enable）（SID 116）</h3>
+<p>类型：乘除运算（<code>Product</code>）。按规则 2 对输入逐项乘/除；用于投影、功率或使能门控，注意乘法与除法端口顺序。</p>
+<p>输入来源：横向力限幅（Limit_Lateral_Force） [out:1] → 按模式启用（Apply_Enable） [in:1]；仅模式2启用（Enable_Only_Mode2） [out:1] → 按模式启用（Apply_Enable） [in:2]</p>
+<p>输出去向：按模式启用（Apply_Enable） [out:1] → 横向力参考（lateralForceReference_N） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-2enable_only_mode2sid-115">07. 仅模式2启用（Enable_Only_Mode2）（SID 115）</h3>
+<p>类型：库引用块（<code>Reference</code>）。库链接块 ；比较阈值/关系等掩码参数见下表，不把它当成自定义控制算法。</p>
+<p>输入来源：控制模式（controlMode） [out:1] → 仅模式2启用（Enable_Only_Mode2） [in:1]</p>
+<p>输出去向：仅模式2启用（Enable_Only_Mode2） [out:1] → 按模式启用（Apply_Enable） [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>const</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>relop</td>
+<td>&gt;=</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-k_psisid-111">08. 偏航角反馈增益（K_psi）（SID 111）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 P.yawAngleGain_NpRad。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：偏航角（psi_rad） [out:1] → 偏航角反馈增益（K_psi） [in:1]</p>
+<p>输出去向：偏航角反馈增益（K_psi） [out:1] → 横向状态反馈合计（Sum_State_Feedback） [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.yawAngleGain_NpRad</td>
+<td>4</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-k_rsid-112">09. 偏航角速度反馈增益（K_r）（SID 112）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 P.yawRateGain_NspRad。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：偏航角速度（yawRate_radps） [out:1] → 偏航角速度反馈增益（K_r） [in:1]</p>
+<p>输出去向：偏航角速度反馈增益（K_r） [out:1] → 横向状态反馈合计（Sum_State_Feedback） [in:4]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.yawRateGain_NspRad</td>
+<td>3</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-k_vysid-110">10. 横向速度反馈增益（K_vy）（SID 110）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 -P.lateralVelocityGain_Nspm。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：横向速度（vy_mps） [out:1] → 横向速度反馈增益（K_vy） [in:1]</p>
+<p>输出去向：横向速度反馈增益（K_vy） [out:1] → 横向状态反馈合计（Sum_State_Feedback） [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>-P.lateralVelocityGain_Nspm</td>
+<td>-10</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-k_ysid-109">11. 横向位移反馈增益（K_y）（SID 109）</h3>
+<p>类型：增益（<code>Gain</code>）。输出=输入×增益 -P.lateralPositionGain_Npm。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：横向位置（y_m） [out:1] → 横向位移反馈增益（K_y） [in:1]</p>
+<p>输出去向：横向位移反馈增益（K_y） [out:1] → 横向状态反馈合计（Sum_State_Feedback） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>-P.lateralPositionGain_Npm</td>
+<td>-8</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-limit_lateral_forcesid-114">12. 横向力限幅（Limit_Lateral_Force）（SID 114）</h3>
+<p>类型：限幅（<code>Saturate</code>）。把输入裁剪至[-P.lateralForceMax_N,P.lateralForceMax_N]；检查是执行器限制、非负约束还是数值保护，不能把所有限值都解释为额定载荷。</p>
+<p>输入来源：横向状态反馈合计（Sum_State_Feedback） [out:1] → 横向力限幅（Limit_Lateral_Force） [in:1]</p>
+<p>输出去向：横向力限幅（Limit_Lateral_Force） [out:1] → 按模式启用（Apply_Enable） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerLimit</td>
+<td>-P.lateralForceMax_N</td>
+<td>-12</td>
+</tr>
+<tr>
+<td>UpperLimit</td>
+<td>P.lateralForceMax_N</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-sum_state_feedbacksid-113">13. 横向状态反馈合计（Sum_State_Feedback）（SID 113）</h3>
+<p>类型：求和或求差（<code>Sum</code>）。按输入端口顺序执行 ++++；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：偏航角速度反馈增益（K_r） [out:1] → 横向状态反馈合计（Sum_State_Feedback） [in:4]；偏航角反馈增益（K_psi） [out:1] → 横向状态反馈合计（Sum_State_Feedback） [in:3]；横向速度反馈增益（K_vy） [out:1] → 横向状态反馈合计（Sum_State_Feedback） [in:2]；横向位移反馈增益（K_y） [out:1] → 横向状态反馈合计（Sum_State_Feedback） [in:1]</p>
+<p>输出去向：横向状态反馈合计（Sum_State_Feedback） [out:1] → 横向力限幅（Limit_Lateral_Force） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>++++</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-lateralforcereference_nsid-117">14. 横向力参考（lateralForceReference_N）（SID 117）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：按模式启用（Apply_Enable） [out:1] → 横向力参考（lateralForceReference_N） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横向位置（y_m） [out:1]</td>
+<td>横向位移反馈增益（K_y） [in:1]</td>
+</tr>
+<tr>
+<td>偏航角速度反馈增益（K_r） [out:1]</td>
+<td>横向状态反馈合计（Sum_State_Feedback） [in:4]</td>
+</tr>
+<tr>
+<td>横向速度（vy_mps） [out:1]</td>
+<td>横向速度反馈增益（K_vy） [in:1]</td>
+</tr>
+<tr>
+<td>偏航角反馈增益（K_psi） [out:1]</td>
+<td>横向状态反馈合计（Sum_State_Feedback） [in:3]</td>
+</tr>
+<tr>
+<td>控制模式（controlMode） [out:1]</td>
+<td>仅模式2启用（Enable_Only_Mode2） [in:1]</td>
+</tr>
+<tr>
+<td>横向速度反馈增益（K_vy） [out:1]</td>
+<td>横向状态反馈合计（Sum_State_Feedback） [in:2]</td>
+</tr>
+<tr>
+<td>横向位移反馈增益（K_y） [out:1]</td>
+<td>横向状态反馈合计（Sum_State_Feedback） [in:1]</td>
+</tr>
+<tr>
+<td>横向力限幅（Limit_Lateral_Force） [out:1]</td>
+<td>按模式启用（Apply_Enable） [in:1]</td>
+</tr>
+<tr>
+<td>偏航角速度（yawRate_radps） [out:1]</td>
+<td>偏航角速度反馈增益（K_r） [in:1]</td>
+</tr>
+<tr>
+<td>按模式启用（Apply_Enable） [out:1]</td>
+<td>横向力参考（lateralForceReference_N） [in:1]</td>
+</tr>
+<tr>
+<td>偏航角（psi_rad） [out:1]</td>
+<td>偏航角反馈增益（K_psi） [in:1]</td>
+</tr>
+<tr>
+<td>横向状态反馈合计（Sum_State_Feedback） [out:1]</td>
+<td>横向力限幅（Limit_Lateral_Force） [in:1]</td>
+</tr>
+<tr>
+<td>仅模式2启用（Enable_Only_Mode2） [out:1]</td>
+<td>按模式启用（Apply_Enable） [in:2]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>同时看横向位置（y）、偏航角（psi）、Fy_ref；横偏变小不代表偏航峰值也一定变小。</p>
+<p>建议一次只在软件副本改变一个参数：比较控制模式（controlMode）=1与2，确认仅模式2启用此纠偏通路。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

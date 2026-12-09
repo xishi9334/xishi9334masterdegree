@@ -1,0 +1,54 @@
+STATIC_PARSE_PASS 63 files; analyzer suggestions 27
+EQUATION 01_CurrentFromForce error=0 tolerance=1e-12 pass=1
+EQUATION 01_AnalyticVelocity error=2.0001778e-12 tolerance=1e-06 pass=1
+EQUATION 01_AnalyticPosition error=9.29389898e-12 tolerance=1e-05 pass=1
+EQUATION 01_StoppingThresholdTime error=0.000311473917 tolerance=0.00101 pass=1
+EQUATION 01_WorkEnergyWithResidualKineticEnergy error=3.64707375e-10 tolerance=0.0001 pass=1
+EQUATION 02_piData_NewtonBalance error=3.49245965e-10 tolerance=1e-06 pass=1
+EQUATION 02_pidData_NewtonBalance error=3.49245965e-10 tolerance=1e-06 pass=1
+EQUATION 04_piData_NewtonBalance error=2.13162821e-14 tolerance=1e-06 pass=1
+EQUATION 04_pidData_NewtonBalance error=2.13162821e-14 tolerance=1e-06 pass=1
+EQUATION 03_Mode0_NewtonBalance error=1.42108547e-14 tolerance=1e-08 pass=1
+EQUATION 03_Mode1_NewtonBalance error=1.41969769e-14 tolerance=1e-08 pass=1
+EQUATION 03_Mode2_NewtonBalance error=1.41830991e-14 tolerance=1e-08 pass=1
+EQUATION 03_GeometricLengthRateFiniteDifference error=4.18512869e-09 tolerance=1e-07 pass=1
+EQUATION 03_UnitCableDirections error=2.22044605e-16 tolerance=1e-12 pass=1
+EQUATION 03_LeftRightReflection error=0 tolerance=1e-10 pass=1
+EQUATION 03_YawMomentIndependentCrossProduct error=0 tolerance=1e-12 pass=1
+EQUATION 05_Method0_NewtonBalance error=1.41865686e-14 tolerance=1e-08 pass=1
+EQUATION 05_Method0_TimeWeightedSpeedRMSE error=0 tolerance=1e-12 pass=1
+EQUATION 05_Method1_NewtonBalance error=1.41692214e-14 tolerance=1e-08 pass=1
+EQUATION 05_Method1_TimeWeightedSpeedRMSE error=0 tolerance=1e-12 pass=1
+EQUATION 05_Method2_NewtonBalance error=1.42108547e-14 tolerance=1e-08 pass=1
+EQUATION 05_Method2_TimeWeightedSpeedRMSE error=0 tolerance=1e-12 pass=1
+EQUATION 05_Method3_NewtonBalance error=1.42108547e-14 tolerance=1e-08 pass=1
+EQUATION 05_Method3_TimeWeightedSpeedRMSE error=0 tolerance=1e-12 pass=1
+EQUATION 05_Method4_NewtonBalance error=1.42108547e-14 tolerance=1e-08 pass=1
+EQUATION 05_Method4_TimeWeightedSpeedRMSE error=0 tolerance=1e-12 pass=1
+EQUATION 05_Method5_NewtonBalance error=1.41830991e-14 tolerance=1e-08 pass=1
+EQUATION 05_Method5_TimeWeightedSpeedRMSE error=0 tolerance=1e-12 pass=1
+INDEPENDENT_EQUATION_ALL_PASS 28
+ALGORITHM_CHECKS_OK 19/19
+VALIDATION 镜像偏心 method=0
+VALIDATION 镜像偏心 method=1
+VALIDATION 镜像偏心 method=2
+VALIDATION 镜像偏心 method=3
+VALIDATION 镜像偏心 method=4
+VALIDATION 镜像偏心 method=5
+VALIDATION 质量与柔性参数变化 method=0
+VALIDATION 质量与柔性参数变化 method=1
+VALIDATION 质量与柔性参数变化 method=2
+VALIDATION 质量与柔性参数变化 method=3
+VALIDATION 质量与柔性参数变化 method=4
+VALIDATION 质量与柔性参数变化 method=5
+VALIDATION 恒定横向扰动力 method=0
+VALIDATION 恒定横向扰动力 method=1
+VALIDATION 恒定横向扰动力 method=2
+VALIDATION 恒定横向扰动力 method=3
+VALIDATION 恒定横向扰动力 method=4
+VALIDATION 恒定横向扰动力 method=5
+VALIDATION 电流受限 method=0
+VALIDATION 电流受限 method=5
+ADVANCED_VALIDATION_OK: 19 algorithm checks, 20 changed scenarios, 6 step-refined runs
+MPC_ADDITIONAL_CHECKS_OK 3 scenarios
+CONTROL_REPORT_UPDATED

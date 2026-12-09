@@ -1,0 +1,544 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step08_Right_Tension_PI：张力误差经过前馈PI变成电流</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="step08_right_tension_pipi">Step08_Right_Tension_PI：张力误差经过前馈PI变成电流</h1>
+<p>对应模型：<code>Detailed_Dual_Brake_Arresting.slx</code>；层级：<code>Detailed_Dual_Brake_Arresting/Step08_Right_Tension_PI</code>。本页依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Detailed_Dual_Brake_Arresting_9.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>参考减滤波测量得到误差；比例支路立即响应，积分支路累积误差；参考张力另经半径、转矩电流系数和效率换算成前馈电流。三项求和后限幅。饱和后“限幅输出减未限幅输出”经反算增益反馈积分输入，积分器本身另有限幅。</p>
+<pre><code class="language-text">Iraw=Iff+Kp·e+z；Iff=Tref·r/(Kτ·η)；z[k+1]=限幅(z[k]+Ts·(Ki·e+Kaw·(Isat−Iraw)))。具体离散积分方法以块参数为准。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>tensionReference_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>tensionMeasured_N</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>currentCommand_A</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.brakeTorqueConstant_NmPerA</code></td>
+<td>7.5</td>
+<td>转矩对电流的一阶比例系数，单位N·m/A；由参考额定点估算；右侧计算表达式在下一物理行继续。</td>
+</tr>
+<tr>
+<td><code>P.controllerSampleTime_s</code></td>
+<td>0.005</td>
+<td>数字张力控制器采样周期，单位s；与物理积分步长不是同一概念。</td>
+</tr>
+<tr>
+<td><code>P.currentCommandMax_A</code></td>
+<td>0.4</td>
+<td>每侧电流命令下限或上限，单位A；不直接等同于驱动器绝对额定能力。</td>
+</tr>
+<tr>
+<td><code>P.currentCommandMin_A</code></td>
+<td>0</td>
+<td>每侧电流命令下限或上限，单位A；不直接等同于驱动器绝对额定能力。</td>
+</tr>
+<tr>
+<td><code>P.drumRadius_m</code></td>
+<td>0.1</td>
+<td>卷筒有效半径，单位m；在张力与转矩、放索速度与角速度之间换算。</td>
+</tr>
+<tr>
+<td><code>P.tensionAntiWindupGain_pS</code></td>
+<td>20</td>
+<td>电流饱和反算增益，单位1/s；把饱和前后命令差反馈至积分器。</td>
+</tr>
+<tr>
+<td><code>P.tensionIntegratorMax_A</code></td>
+<td>0.4</td>
+<td>张力控制器积分电流状态的边界，单位A。</td>
+</tr>
+<tr>
+<td><code>P.tensionIntegratorMin_A</code></td>
+<td>-0.2</td>
+<td>张力控制器积分电流状态的边界，单位A。</td>
+</tr>
+<tr>
+<td><code>P.tensionKi_ApNs</code></td>
+<td>0.012</td>
+<td>张力PI积分增益，单位A/(N·s)；积累张力误差以减小稳态偏差。</td>
+</tr>
+<tr>
+<td><code>P.tensionKp_ApN</code></td>
+<td>0.0025</td>
+<td>张力PI比例增益，单位A/N；将瞬时张力误差转成电流修正。</td>
+</tr>
+<tr>
+<td><code>P.transmissionEfficiency</code></td>
+<td>0.95</td>
+<td>无量纲传动效率；用于张力前馈到制动电流的换算。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Step08_Right_Tension_PI_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-tensionreference_nsid-149">01. tensionReference_N（SID 149）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：tensionReference_N [out:1] → Tension_Error [in:1]；tensionReference_N [out:1] → Torque_Feedforward [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-tensionmeasured_nsid-150">02. tensionMeasured_N（SID 150）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：tensionMeasured_N [out:1] → Tension_Error [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-back_calculationsid-160">03. Back_Calculation（SID 160）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.tensionAntiWindupGain_pS。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Saturation_Difference [out:1] → Back_Calculation [in:1]</p>
+<p>输出去向：Back_Calculation [out:1] → Integrator_Input [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.tensionAntiWindupGain_pS</td>
+<td>20</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-current_saturationsid-158">04. Current_Saturation（SID 158）</h3>
+<p>类型：<code>Saturate</code>。把输入裁剪至[P.currentCommandMin_A,P.currentCommandMax_A]；检查是执行器限制、非负约束还是数值保护，不能把所有限值都解释为额定载荷。</p>
+<p>输入来源：Unsaturated_Current [out:1] → Current_Saturation [in:1]</p>
+<p>输出去向：Current_Saturation [out:1] → currentCommand_A [in:1]；Current_Saturation [out:1] → Saturation_Difference [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerLimit</td>
+<td>P.currentCommandMin_A</td>
+<td>0</td>
+</tr>
+<tr>
+<td>UpperLimit</td>
+<td>P.currentCommandMax_A</td>
+<td>0.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-integral_gainsid-153">05. Integral_Gain（SID 153）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.tensionKi_ApNs。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Tension_Error [out:1] → Integral_Gain [in:1]</p>
+<p>输出去向：Integral_Gain [out:1] → Integrator_Input [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.tensionKi_ApNs</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-integratorsid-156">06. Integrator（SID 156）</h3>
+<p>类型：<code>DiscreteIntegrator</code>。按采样周期 P.controllerSampleTime_s 累积输入；检查初值、积分方法和状态限幅，区别于连续积分器。</p>
+<p>输入来源：Integrator_Input [out:1] → Integrator [in:1]</p>
+<p>输出去向：Integrator [out:1] → Unsaturated_Current [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>P.tensionIntegratorMin_A</td>
+<td>-0.2</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>P.tensionIntegratorMax_A</td>
+<td>0.4</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>on</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>P.controllerSampleTime_s</td>
+<td>0.005</td>
+</tr>
+<tr>
+<td>gainval</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-integrator_inputsid-155">07. Integrator_Input（SID 155）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 ++；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Integral_Gain [out:1] → Integrator_Input [in:1]；Back_Calculation [out:1] → Integrator_Input [in:2]</p>
+<p>输出去向：Integrator_Input [out:1] → Integrator [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>++</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-proportionalsid-152">08. Proportional（SID 152）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.tensionKp_ApN。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Tension_Error [out:1] → Proportional [in:1]</p>
+<p>输出去向：Proportional [out:1] → Unsaturated_Current [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.tensionKp_ApN</td>
+<td>0.0025</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-saturation_differencesid-159">09. Saturation_Difference（SID 159）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +-；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Current_Saturation [out:1] → Saturation_Difference [in:1]；Unsaturated_Current [out:1] → Saturation_Difference [in:2]</p>
+<p>输出去向：Saturation_Difference [out:1] → Back_Calculation [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+-</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-tension_errorsid-151">10. Tension_Error（SID 151）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +-；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：tensionReference_N [out:1] → Tension_Error [in:1]；tensionMeasured_N [out:1] → Tension_Error [in:2]</p>
+<p>输出去向：Tension_Error [out:1] → Integral_Gain [in:1]；Tension_Error [out:1] → Proportional [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+-</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-torque_feedforwardsid-154">11. Torque_Feedforward（SID 154）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.drumRadius_m/(P.brakeTorqueConstant_NmPerA*P.transmissionEfficiency)。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：tensionReference_N [out:1] → Torque_Feedforward [in:1]</p>
+<p>输出去向：Torque_Feedforward [out:1] → Unsaturated_Current [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.drumRadius_m/(P.brakeTorqueConstant_NmPerA*P.transmissionEfficiency)</td>
+<td>0.014035087719298246</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-unsaturated_currentsid-157">12. Unsaturated_Current（SID 157）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +++；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Proportional [out:1] → Unsaturated_Current [in:1]；Torque_Feedforward [out:1] → Unsaturated_Current [in:3]；Integrator [out:1] → Unsaturated_Current [in:2]</p>
+<p>输出去向：Unsaturated_Current [out:1] → Saturation_Difference [in:2]；Unsaturated_Current [out:1] → Current_Saturation [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+++</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-currentcommand_asid-161">13. currentCommand_A（SID 161）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Current_Saturation [out:1] → currentCommand_A [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tensionReference_N [out:1]</td>
+<td>Tension_Error [in:1]</td>
+</tr>
+<tr>
+<td>tensionReference_N [out:1]</td>
+<td>Torque_Feedforward [in:1]</td>
+</tr>
+<tr>
+<td>Current_Saturation [out:1]</td>
+<td>currentCommand_A [in:1]</td>
+</tr>
+<tr>
+<td>Current_Saturation [out:1]</td>
+<td>Saturation_Difference [in:1]</td>
+</tr>
+<tr>
+<td>Integral_Gain [out:1]</td>
+<td>Integrator_Input [in:1]</td>
+</tr>
+<tr>
+<td>Back_Calculation [out:1]</td>
+<td>Integrator_Input [in:2]</td>
+</tr>
+<tr>
+<td>Tension_Error [out:1]</td>
+<td>Integral_Gain [in:1]</td>
+</tr>
+<tr>
+<td>Tension_Error [out:1]</td>
+<td>Proportional [in:1]</td>
+</tr>
+<tr>
+<td>Proportional [out:1]</td>
+<td>Unsaturated_Current [in:1]</td>
+</tr>
+<tr>
+<td>Integrator_Input [out:1]</td>
+<td>Integrator [in:1]</td>
+</tr>
+<tr>
+<td>tensionMeasured_N [out:1]</td>
+<td>Tension_Error [in:2]</td>
+</tr>
+<tr>
+<td>Unsaturated_Current [out:1]</td>
+<td>Saturation_Difference [in:2]</td>
+</tr>
+<tr>
+<td>Unsaturated_Current [out:1]</td>
+<td>Current_Saturation [in:1]</td>
+</tr>
+<tr>
+<td>Torque_Feedforward [out:1]</td>
+<td>Unsaturated_Current [in:3]</td>
+</tr>
+<tr>
+<td>Saturation_Difference [out:1]</td>
+<td>Back_Calculation [in:1]</td>
+</tr>
+<tr>
+<td>Integrator [out:1]</td>
+<td>Unsaturated_Current [in:2]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>同时看Tension_Error、Unsaturated_Current、Current_Saturation、Integrator。饱和后误差仍存在时，应检查积分是否继续顶在边界。</p>
+<p>建议一次只在软件副本改变一个参数：在默认工况副本中短暂降低电流上限，观察饱和差值为负时积分增长受到抑制；完成后恢复参数。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p>
+<h2 id="9">9. 用默认参数手算一个瞬时控制点</h2>
+<p>假设本步Tref=20N、滤波测量为15N、旧积分电流为0，误差为5N。使用本页默认r=0.1m、Kτ=7.5Nm/A、eta=0.95，前馈为20×0.1/(7.5×0.95)=0.280702A；比例项为0.0025×5=0.0125A；本步未饱和命令约0.293202A，低于0.4A上限，因此饱和差为0。这是一个用于理解三个支路的计算点，不是默认轨迹的某个实测样本。下一步积分如何变化，还应按本块的实际积分方法与采样周期计算。</p></body></html>

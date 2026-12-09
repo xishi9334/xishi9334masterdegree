@@ -1,0 +1,242 @@
+            found: 0
+     settingsPath: ''
+          enabled: 0
+         dataRoot: ''
+         gatePass: 1
+      kgIndexPath: ''
+    librariesPath: ''
+       policyPath: ''
+             tier: ''
+
+status: ok
+model: Arresting_Advanced_Control
+scope: root
+token_estimate: 3129
+blocks: 
+  algorithm: 
+    - id: blk_378
+      Name: Cable_And_Test_Force
+      BlockType: Sum
+      derived_info: 
+        expression: "y1 = u1 + u2 where u1=blk_43.forceY_N, u2=blk_377.y1"
+    - id: blk_363
+      Name: Commands_And_References
+      BlockType: Demux
+      derived_info: 
+        expression: "[y1, y2, y3, y4, y5, y6, y7, y8, y9] = u1 where u1=blk_358.commandsAndReferences"
+    - id: blk_364
+      Name: Controller_Diagnostics
+      BlockType: ToWorkspace
+      derived_info: 
+        expression: ToWorkspace(u1) where u1=blk_358.commandsAndReferences
+    - id: blk_366
+      Name: Diagnostics_Observed
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_363.y9
+    - id: blk_357
+      Name: Measured_State
+      BlockType: Mux
+      derived_info: 
+        expression: "y1 = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12] where u1=blk_7.measured_tensionLeft_N, u2=blk_7.measured_tensionRight_N, u3=blk_7.measured_x_m, u4=blk_7.measured_y_m, u5=blk_7.measured_vx_mps, u6=blk_7.measured_vy_mps, u7=blk_7.measured_psi_rad, u8=blk_7.measured_yawRate_radps, u9=blk_37.drumSpeed_radps, u10=blk_40.drumSpeed_radps, u11=blk_31.temperature_degC, u12=blk_34.temperature_degC"
+    - id: blk_1
+      Name: Step01_UAV_Planar_Dynamics
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps, ax_mps2, ay_mps2, yawAccel_radps2] = Step01_UAV_Planar_Dynamics(cableForceX_N, cableForceY_N, yawMoment_Nm) where cableForceX_N=blk_43.forceX_N, cableForceY_N=blk_378.y1, yawMoment_Nm=blk_43.yawMoment_Nm"
+    - id: blk_4
+      Name: Step02_Cable_Geometry
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[lengthLeft_m, lengthRight_m, lengthRateLeft_mps, lengthRateRight_mps, uLx, uLy, uRx, uRy, xHook_m, yHook_m] = Step02_Cable_Geometry(x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps) where x_m=blk_1.x_m, y_m=blk_1.y_m, vx_mps=blk_1.vx_mps, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps"
+    - id: blk_7
+      Name: Step03_Sensors
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[measured_tensionLeft_N, measured_tensionRight_N, measured_x_m, measured_y_m, measured_vx_mps, measured_vy_mps, measured_psi_rad, measured_yawRate_radps] = Step03_Sensors(tensionLeft_N, tensionRight_N, x_m, y_m, vx_mps, vy_mps, psi_rad, yawRate_radps) where tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, x_m=blk_1.x_m, y_m=blk_1.y_m, vx_mps=blk_1.vx_mps, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps"
+    - id: blk_358
+      Name: Step04_Advanced_Controller
+      BlockType: SubSystem
+      derived_info: 
+        expression: commandsAndReferences = Step04_Advanced_Controller(measuredState) where measuredState=blk_357.y1
+    - id: blk_28
+      Name: Step10_Safety_Limiter
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[safeCurrentLeft_A, safeCurrentRight_A, faultCode] = Step10_Safety_Limiter(currentLeft_A, currentRight_A, tensionLeft_N, tensionRight_N, omegaLeft_radps, omegaRight_radps, tempLeft_degC, tempRight_degC) where currentLeft_A=blk_363.y1, currentRight_A=blk_363.y2, tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, omegaLeft_radps=blk_37.drumSpeed_radps, omegaRight_radps=blk_40.drumSpeed_radps, tempLeft_degC=blk_31.temperature_degC, tempRight_degC=blk_34.temperature_degC"
+    - id: blk_31
+      Name: Step11_Left_Brake_Actuator
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[actualCurrent_A, brakeTorque_Nm, temperature_degC, power_W, commandVoltage_V] = Step11_Left_Brake_Actuator(currentCommand_A, drumSpeed_radps) where currentCommand_A=blk_28.safeCurrentLeft_A, drumSpeed_radps=blk_37.drumSpeed_radps"
+    - id: blk_34
+      Name: Step12_Right_Brake_Actuator
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[actualCurrent_A, brakeTorque_Nm, temperature_degC, power_W, commandVoltage_V] = Step12_Right_Brake_Actuator(currentCommand_A, drumSpeed_radps) where currentCommand_A=blk_28.safeCurrentRight_A, drumSpeed_radps=blk_40.drumSpeed_radps"
+    - id: blk_37
+      Name: Step13_Left_Cable_Drum
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[tension_N, drumSpeed_radps, payout_m, extension_m] = Step13_Left_Cable_Drum(geometricLength_m, lengthRate_mps, brakeTorque_Nm) where geometricLength_m=blk_4.lengthLeft_m, lengthRate_mps=blk_4.lengthRateLeft_mps, brakeTorque_Nm=blk_31.brakeTorque_Nm"
+    - id: blk_40
+      Name: Step14_Right_Cable_Drum
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[tension_N, drumSpeed_radps, payout_m, extension_m] = Step14_Right_Cable_Drum(geometricLength_m, lengthRate_mps, brakeTorque_Nm) where geometricLength_m=blk_4.lengthRight_m, lengthRate_mps=blk_4.lengthRateRight_mps, brakeTorque_Nm=blk_34.brakeTorque_Nm"
+    - id: blk_43
+      Name: Step15_Force_Resolution
+      BlockType: SubSystem
+      derived_info: 
+        expression: "[forceX_N, forceY_N, yawMoment_Nm, forceMagnitude_N] = Step15_Force_Resolution(tensionLeft_N, tensionRight_N, uLx, uLy, uRx, uRy, psi_rad) where tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, uLx=blk_4.uLx, uLy=blk_4.uLy, uRx=blk_4.uRx, uRy=blk_4.uRy, psi_rad=blk_1.psi_rad"
+    - id: blk_46
+      Name: Step16_Data_Logging
+      BlockType: SubSystem
+      derived_info: 
+        expression: "Step16_Data_Logging(travel_m, vx_mps, vRef_mps, ax_mps2, y_m, vy_mps, psi_rad, yawRate_radps, tensionLeft_N, tensionRight_N, tensionRefLeft_N, tensionRefRight_N, currentLeft_A, currentRight_A, omegaLeft_radps, omegaRight_radps, tempLeft_degC, tempRight_degC, forceX_N, forceY_N, forceYRef_N, faultCode, engagementBlend, allocationError_N, voltageLeft_V, voltageRight_V, payoutLeft_m, payoutRight_m) where travel_m=blk_365.y1, vx_mps=blk_1.vx_mps, vRef_mps=blk_363.y5, ax_mps2=blk_1.ax_mps2, y_m=blk_1.y_m, vy_mps=blk_1.vy_mps, psi_rad=blk_1.psi_rad, yawRate_radps=blk_1.yawRate_radps, tensionLeft_N=blk_37.tension_N, tensionRight_N=blk_40.tension_N, tensionRefLeft_N=blk_363.y3, tensionRefRight_N=blk_363.y4, currentLeft_A=blk_31.actualCurrent_A, currentRight_A=blk_34.actualCurrent_A, omegaLeft_radps=blk_37.drumSpeed_radps, omegaRight_radps=blk_40.drumSpeed_radps, tempLeft_degC=blk_31.temperature_degC, tempRight_degC=blk_34.temperature_degC, forceX_N=blk_43.forceX_N, forceY_N=blk_43.forceY_N, forceYRef_N=blk_363.y6, faultCode=blk_28.faultCode, engagementBlend=blk_363.y7, allocationError_N=blk_363.y8, voltageLeft_V=blk_31.commandVoltage_V, voltageRight_V=blk_34.commandVoltage_V, payoutLeft_m=blk_37.payout_m, payoutRight_m=blk_40.payout_m"
+    - id: blk_377
+      Name: Test_Lateral_Disturbance
+      BlockType: Constant
+      derived_info: 
+        expression: y1 = Value where Value=P.externalLateralForce_N
+    - id: blk_365
+      Name: Travel_From_CG
+      BlockType: Bias
+      derived_info: 
+        expression: y1 = Bias(u1) where u1=blk_1.x_m
+    - id: blk_372
+      Name: unused_100_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_31.power_W
+    - id: blk_373
+      Name: unused_123_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_34.power_W
+    - id: blk_374
+      Name: unused_146_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_37.extension_m
+    - id: blk_375
+      Name: unused_169_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_40.extension_m
+    - id: blk_376
+      Name: unused_192_4
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_43.forceMagnitude_N
+    - id: blk_371
+      Name: unused_36_10
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_4.yHook_m
+    - id: blk_370
+      Name: unused_36_9
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_4.xHook_m
+    - id: blk_368
+      Name: unused_5_8
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_1.ay_mps2
+    - id: blk_369
+      Name: unused_5_9
+      BlockType: Terminator
+      derived_info: 
+        expression: Terminator(u1) where u1=blk_1.yawAccel_radps2
+connections: 
+  - id: "blk_1.yawAccel_radps2 -> blk_369.u1"
+  - id: "blk_1.ay_mps2 -> blk_368.u1"
+  - id: "blk_1.vx_mps -> blk_4.vx_mps,blk_46.vx_mps,blk_7.vx_mps"
+  - id: "blk_43.forceX_N -> blk_1.cableForceX_N,blk_46.forceX_N"
+  - id: "blk_1.psi_rad -> blk_46.psi_rad,blk_4.psi_rad,blk_43.psi_rad,blk_7.psi_rad"
+  - id: "blk_1.ax_mps2 -> blk_46.ax_mps2"
+  - id: "blk_43.forceY_N -> blk_46.forceY_N,blk_378.u1"
+  - id: "blk_1.x_m -> blk_4.x_m,blk_7.x_m,blk_365.u1"
+  - id: "blk_1.vy_mps -> blk_4.vy_mps,blk_46.vy_mps,blk_7.vy_mps"
+  - id: "blk_1.y_m -> blk_4.y_m,blk_46.y_m,blk_7.y_m"
+  - id: "blk_1.yawRate_radps -> blk_4.yawRate_radps,blk_46.yawRate_radps,blk_7.yawRate_radps"
+  - id: "blk_43.yawMoment_Nm -> blk_1.yawMoment_Nm"
+  - id: "blk_377.y1 -> blk_378.u2"
+  - id: "blk_378.y1 -> blk_1.cableForceY_N"
+  - id: "blk_4.uLx -> blk_43.uLx"
+  - id: "blk_4.uLy -> blk_43.uLy"
+  - id: "blk_4.uRx -> blk_43.uRx"
+  - id: "blk_4.uRy -> blk_43.uRy"
+  - id: "blk_31.brakeTorque_Nm -> blk_37.brakeTorque_Nm"
+  - id: "blk_28.safeCurrentLeft_A -> blk_31.currentCommand_A"
+  - id: "blk_31.temperature_degC -> blk_357.u11,blk_28.tempLeft_degC,blk_46.tempLeft_degC"
+  - id: "blk_40.payout_m -> blk_46.payoutRight_m"
+  - id: "blk_40.drumSpeed_radps -> blk_28.omegaRight_radps,blk_34.drumSpeed_radps,blk_357.u10,blk_46.omegaRight_radps"
+  - id: "blk_40.tension_N -> blk_43.tensionRight_N,blk_46.tensionRight_N,blk_28.tensionRight_N,blk_7.tensionRight_N"
+  - id: "blk_37.payout_m -> blk_46.payoutLeft_m"
+  - id: "blk_37.drumSpeed_radps -> blk_31.drumSpeed_radps,blk_357.u9,blk_28.omegaLeft_radps,blk_46.omegaLeft_radps"
+  - id: "blk_37.tension_N -> blk_28.tensionLeft_N,blk_7.tensionLeft_N,blk_46.tensionLeft_N,blk_43.tensionLeft_N"
+  - id: "blk_31.actualCurrent_A -> blk_46.currentLeft_A"
+  - id: "blk_4.lengthRateRight_mps -> blk_40.lengthRate_mps"
+  - id: "blk_4.lengthRight_m -> blk_40.geometricLength_m"
+  - id: "blk_31.commandVoltage_V -> blk_46.voltageLeft_V"
+  - id: "blk_4.lengthLeft_m -> blk_37.geometricLength_m"
+  - id: "blk_4.lengthRateLeft_mps -> blk_37.lengthRate_mps"
+  - id: "blk_34.brakeTorque_Nm -> blk_40.brakeTorque_Nm"
+  - id: "blk_4.xHook_m -> blk_370.u1"
+  - id: "blk_4.yHook_m -> blk_371.u1"
+  - id: "blk_31.power_W -> blk_372.u1"
+  - id: "blk_34.power_W -> blk_373.u1"
+  - id: "blk_37.extension_m -> blk_374.u1"
+  - id: "blk_40.extension_m -> blk_375.u1"
+  - id: "blk_43.forceMagnitude_N -> blk_376.u1"
+  - id: "blk_34.actualCurrent_A -> blk_46.currentRight_A"
+  - id: "blk_28.safeCurrentRight_A -> blk_34.currentCommand_A"
+  - id: "blk_28.faultCode -> blk_46.faultCode"
+  - id: "blk_34.temperature_degC -> blk_28.tempRight_degC,blk_46.tempRight_degC,blk_357.u12"
+  - id: "blk_34.commandVoltage_V -> blk_46.voltageRight_V"
+  - id: "blk_7.measured_tensionLeft_N -> blk_357.u1"
+  - id: "blk_7.measured_tensionRight_N -> blk_357.u2"
+  - id: "blk_7.measured_x_m -> blk_357.u3"
+  - id: "blk_7.measured_y_m -> blk_357.u4"
+  - id: "blk_7.measured_vx_mps -> blk_357.u5"
+  - id: "blk_7.measured_vy_mps -> blk_357.u6"
+  - id: "blk_7.measured_psi_rad -> blk_357.u7"
+  - id: "blk_7.measured_yawRate_radps -> blk_357.u8"
+  - id: "blk_357.y1 -> blk_358.measuredState"
+  - id: "blk_358.commandsAndReferences -> blk_363.u1,blk_364.u1"
+  - id: "blk_363.y9 -> blk_366.u1"
+  - id: "blk_363.y1 -> blk_28.currentLeft_A"
+  - id: "blk_363.y2 -> blk_28.currentRight_A"
+  - id: "blk_365.y1 -> blk_46.travel_m"
+  - id: "blk_363.y3 -> blk_46.tensionRefLeft_N"
+  - id: "blk_363.y4 -> blk_46.tensionRefRight_N"
+  - id: "blk_363.y5 -> blk_46.vRef_mps"
+  - id: "blk_363.y6 -> blk_46.forceYRef_N"
+  - id: "blk_363.y7 -> blk_46.engagementBlend"
+  - id: "blk_363.y8 -> blk_46.allocationError_N"
+annotations: 
+  - type: note
+    text: |
+      Detailed dual-brake arresting model
+      Mode 0: constant current | Mode 1: longitudinal tension control | Mode 2: active differential correction
+      Blue: physics  Yellow/orange: control  Magenta: electromagnetic brake  Red: safety
+      Change parameters only in detailed_arresting_params.m before editing individual blocks.
+
+block_type_descriptions: 
+  ToWorkspace: Write data to workspace variable
+  Terminator: Terminate unconnected output port
+  SubSystem: Group blocks into subsystem for model hierarchy
+  Bias: Add constant bias to input signal
+[Autolayout] skip: model=Arresting_Advanced_Control, scope=root, empty_accumulated
+status: ok
+model: Arresting_Advanced_Control
+scope: root
+status: healthy
+validation_scope: root
+checks_run: 
+  - unconnected_ports
+  - unconnected_lines
+CONTROL_REPORT_UPDATED
+FINAL_PACKAGE_CHECK_OK: 28 MATLAB files; connectivity healthy; reports regenerated

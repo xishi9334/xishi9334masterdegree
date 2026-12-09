@@ -1,0 +1,803 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step14_Right_Cable_Drum：索伸长产生张力并带动卷筒</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="step14_right_cable_drum">Step14_Right_Cable_Drum：索伸长产生张力并带动卷筒</h1>
+<p>对应模型：<code>Detailed_Dual_Brake_Arresting.slx</code>；层级：<code>Detailed_Dual_Brake_Arresting/Step14_Right_Cable_Drum</code>。本页依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Detailed_Dual_Brake_Arresting_15.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>几何索长减初始索长及放索量得到伸长；索长变化率减卷筒表面速度得到伸长速度。弹性与阻尼力相加后经非负和数值上限裁剪，形成张力。张力转矩减制动转矩及卷筒黏性损耗，经逆惯量和积分器得到角速度，表面速度再积分成放索量。</p>
+<pre><code class="language-text">e=l−l0−s；eDot=lDot−rω；T=clip(ke+c·eDot,0,Tnum)；JωDot=rT−τ−bω；sDot=rω。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>geometricLength_m</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>lengthRate_mps</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">3</td>
+<td>brakeTorque_Nm</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>tension_N</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">2</td>
+<td>drumSpeed_radps</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">3</td>
+<td>payout_m</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">4</td>
+<td>extension_m</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.cableDamping_Nspm</code></td>
+<td>5</td>
+<td>等效索的轴向阻尼，单位N·s/m；将相对伸长速度转成阻尼力。</td>
+</tr>
+<tr>
+<td><code>P.cableRestRight_m</code></td>
+<td>5.468598426254234</td>
+<td>相应侧初始索路长度，单位m；用作柔性索伸长的零点参考；右侧计算表达式在下一物理行继续。</td>
+</tr>
+<tr>
+<td><code>P.cableStiffness_Npm</code></td>
+<td>800</td>
+<td>等效索及串联缓冲器的轴向刚度，单位N/m；尚需拉伸试验辨识。</td>
+</tr>
+<tr>
+<td><code>P.cableTensionNumericalMax_N</code></td>
+<td>200</td>
+<td>索张力数值保护上限，单位N；不是材料额定强度或已经验证的安全载荷。</td>
+</tr>
+<tr>
+<td><code>P.drumInertia_kgm2</code></td>
+<td>0.003</td>
+<td>卷筒及传动折算惯量，单位kg·m²；显著影响接索瞬间的放索响应。</td>
+</tr>
+<tr>
+<td><code>P.drumRadius_m</code></td>
+<td>0.1</td>
+<td>卷筒有效半径，单位m；在张力与转矩、放索速度与角速度之间换算。</td>
+</tr>
+<tr>
+<td><code>P.drumViscous_NmspRad</code></td>
+<td>0.002</td>
+<td>卷筒黏性阻尼，单位N·m·s/rad；产生反向损耗转矩。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Step14_Right_Cable_Drum_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-geometriclength_msid-256">01. geometricLength_m（SID 256）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：geometricLength_m [out:1] → Cable_Extension [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-lengthrate_mpssid-257">02. lengthRate_mps（SID 257）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：lengthRate_mps [out:1] → Extension_Rate [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-braketorque_nmsid-258">03. brakeTorque_Nm（SID 258）</h3>
+<p>类型：<code>Inport</code>。本层输入接口，端口号 3；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：brakeTorque_Nm [out:1] → Net_Drum_Torque [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-cable_extensionsid-260">04. Cable_Extension（SID 260）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +--；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Cable_Payout [out:1] → Cable_Extension [in:3]；geometricLength_m [out:1] → Cable_Extension [in:1]；Initial_Rest_Length [out:1] → Cable_Extension [in:2]</p>
+<p>输出去向：Cable_Extension [out:1] → Elastic_Force [in:1]；Cable_Extension [out:1] → extension_m [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+--</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-cable_payoutsid-273">05. Cable_Payout（SID 273）</h3>
+<p>类型：<code>Integrator</code>。把输入按时间积分为连续状态；初值=0。积分下限/上限可能限制状态，不表示输入本身已经清零。</p>
+<p>输入来源：Payout_Rate [out:1] → Cable_Payout [in:1]</p>
+<p>输出去向：Cable_Payout [out:1] → Cable_Extension [in:3]；Cable_Payout [out:1] → payout_m [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>on</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-damping_forcesid-264">06. Damping_Force（SID 264）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.cableDamping_Nspm。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Extension_Rate [out:1] → Damping_Force [in:1]</p>
+<p>输出去向：Damping_Force [out:1] → Raw_Tension [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.cableDamping_Nspm</td>
+<td>5</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-drum_speedsid-271">07. Drum_Speed（SID 271）</h3>
+<p>类型：<code>Integrator</code>。把输入按时间积分为连续状态；初值=0。积分下限/上限可能限制状态，不表示输入本身已经清零。</p>
+<p>输入来源：Inverse_Drum_Inertia [out:1] → Drum_Speed [in:1]</p>
+<p>输出去向：Drum_Speed [out:1] → Drum_Surface_Speed [in:1]；Drum_Speed [out:1] → Payout_Rate [in:1]；Drum_Speed [out:1] → drumSpeed_radps [in:1]；Drum_Speed [out:1] → Viscous_Drum_Torque [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitialCondition</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerSaturationLimit</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperSaturationLimit</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LimitOutput</td>
+<td>on</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-drum_surface_speedsid-262">08. Drum_Surface_Speed（SID 262）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.drumRadius_m。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Drum_Speed [out:1] → Drum_Surface_Speed [in:1]</p>
+<p>输出去向：Drum_Surface_Speed [out:1] → Extension_Rate [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.drumRadius_m</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-elastic_forcesid-261">09. Elastic_Force（SID 261）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.cableStiffness_Npm。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Cable_Extension [out:1] → Elastic_Force [in:1]</p>
+<p>输出去向：Elastic_Force [out:1] → Raw_Tension [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.cableStiffness_Npm</td>
+<td>800</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-extension_ratesid-263">10. Extension_Rate（SID 263）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +-；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：lengthRate_mps [out:1] → Extension_Rate [in:1]；Drum_Surface_Speed [out:1] → Extension_Rate [in:2]</p>
+<p>输出去向：Extension_Rate [out:1] → Damping_Force [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+-</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-initial_rest_lengthsid-259">11. Initial_Rest_Length（SID 259）</h3>
+<p>类型：<code>Constant</code>。持续输出 P.cableRestRight_m；若表达式引用P，应修改参数函数并刷新本阶段START，而不是误改基础工作区。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Initial_Rest_Length [out:1] → Cable_Extension [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>P.cableRestRight_m</td>
+<td>5.468598426254234</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-inverse_drum_inertiasid-270">12. Inverse_Drum_Inertia（SID 270）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 1/P.drumInertia_kgm2。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Net_Drum_Torque [out:1] → Inverse_Drum_Inertia [in:1]</p>
+<p>输出去向：Inverse_Drum_Inertia [out:1] → Drum_Speed [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>1/P.drumInertia_kgm2</td>
+<td>333.3333333333333</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-net_drum_torquesid-269">13. Net_Drum_Torque（SID 269）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 +--；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Tension_to_Drum_Torque [out:1] → Net_Drum_Torque [in:1]；brakeTorque_Nm [out:1] → Net_Drum_Torque [in:2]；Viscous_Drum_Torque [out:1] → Net_Drum_Torque [in:3]</p>
+<p>输出去向：Net_Drum_Torque [out:1] → Inverse_Drum_Inertia [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>+--</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-payout_ratesid-272">14. Payout_Rate（SID 272）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.drumRadius_m。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Drum_Speed [out:1] → Payout_Rate [in:1]</p>
+<p>输出去向：Payout_Rate [out:1] → Cable_Payout [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.drumRadius_m</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-raw_tensionsid-265">15. Raw_Tension（SID 265）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 ++；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Elastic_Force [out:1] → Raw_Tension [in:1]；Damping_Force [out:1] → Raw_Tension [in:2]</p>
+<p>输出去向：Raw_Tension [out:1] → Tension_Only_Cable [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>++</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-tension_only_cablesid-266">16. Tension_Only_Cable（SID 266）</h3>
+<p>类型：<code>Saturate</code>。把输入裁剪至[0,P.cableTensionNumericalMax_N]；检查是执行器限制、非负约束还是数值保护，不能把所有限值都解释为额定载荷。</p>
+<p>输入来源：Raw_Tension [out:1] → Tension_Only_Cable [in:1]</p>
+<p>输出去向：Tension_Only_Cable [out:1] → Tension_to_Drum_Torque [in:1]；Tension_Only_Cable [out:1] → tension_N [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>LowerLimit</td>
+<td>0</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>UpperLimit</td>
+<td>P.cableTensionNumericalMax_N</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-tension_to_drum_torquesid-267">17. Tension_to_Drum_Torque（SID 267）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.drumRadius_m。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Tension_Only_Cable [out:1] → Tension_to_Drum_Torque [in:1]</p>
+<p>输出去向：Tension_to_Drum_Torque [out:1] → Net_Drum_Torque [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.drumRadius_m</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-viscous_drum_torquesid-268">18. Viscous_Drum_Torque（SID 268）</h3>
+<p>类型：<code>Gain</code>。输出=输入×增益 P.drumViscous_NmspRad。用于单位换算或物理系数，不是独立状态。</p>
+<p>输入来源：Drum_Speed [out:1] → Viscous_Drum_Torque [in:1]</p>
+<p>输出去向：Viscous_Drum_Torque [out:1] → Net_Drum_Torque [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>P.drumViscous_NmspRad</td>
+<td>0.002</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="19-tension_nsid-274">19. tension_N（SID 274）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Tension_Only_Cable [out:1] → tension_N [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="20-drumspeed_radpssid-275">20. drumSpeed_radps（SID 275）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 2；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Drum_Speed [out:1] → drumSpeed_radps [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-payout_msid-276">21. payout_m（SID 276）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 3；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Cable_Payout [out:1] → payout_m [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-extension_msid-277">22. extension_m（SID 277）</h3>
+<p>类型：<code>Outport</code>。本层输出接口，端口号 4；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：Cable_Extension [out:1] → extension_m [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tension_to_Drum_Torque [out:1]</td>
+<td>Net_Drum_Torque [in:1]</td>
+</tr>
+<tr>
+<td>Drum_Speed [out:1]</td>
+<td>Drum_Surface_Speed [in:1]</td>
+</tr>
+<tr>
+<td>Drum_Speed [out:1]</td>
+<td>Payout_Rate [in:1]</td>
+</tr>
+<tr>
+<td>Drum_Speed [out:1]</td>
+<td>drumSpeed_radps [in:1]</td>
+</tr>
+<tr>
+<td>Drum_Speed [out:1]</td>
+<td>Viscous_Drum_Torque [in:1]</td>
+</tr>
+<tr>
+<td>lengthRate_mps [out:1]</td>
+<td>Extension_Rate [in:1]</td>
+</tr>
+<tr>
+<td>brakeTorque_Nm [out:1]</td>
+<td>Net_Drum_Torque [in:2]</td>
+</tr>
+<tr>
+<td>Viscous_Drum_Torque [out:1]</td>
+<td>Net_Drum_Torque [in:3]</td>
+</tr>
+<tr>
+<td>Payout_Rate [out:1]</td>
+<td>Cable_Payout [in:1]</td>
+</tr>
+<tr>
+<td>Inverse_Drum_Inertia [out:1]</td>
+<td>Drum_Speed [in:1]</td>
+</tr>
+<tr>
+<td>Drum_Surface_Speed [out:1]</td>
+<td>Extension_Rate [in:2]</td>
+</tr>
+<tr>
+<td>Net_Drum_Torque [out:1]</td>
+<td>Inverse_Drum_Inertia [in:1]</td>
+</tr>
+<tr>
+<td>Extension_Rate [out:1]</td>
+<td>Damping_Force [in:1]</td>
+</tr>
+<tr>
+<td>Cable_Payout [out:1]</td>
+<td>Cable_Extension [in:3]</td>
+</tr>
+<tr>
+<td>Cable_Payout [out:1]</td>
+<td>payout_m [in:1]</td>
+</tr>
+<tr>
+<td>geometricLength_m [out:1]</td>
+<td>Cable_Extension [in:1]</td>
+</tr>
+<tr>
+<td>Initial_Rest_Length [out:1]</td>
+<td>Cable_Extension [in:2]</td>
+</tr>
+<tr>
+<td>Elastic_Force [out:1]</td>
+<td>Raw_Tension [in:1]</td>
+</tr>
+<tr>
+<td>Damping_Force [out:1]</td>
+<td>Raw_Tension [in:2]</td>
+</tr>
+<tr>
+<td>Raw_Tension [out:1]</td>
+<td>Tension_Only_Cable [in:1]</td>
+</tr>
+<tr>
+<td>Tension_Only_Cable [out:1]</td>
+<td>Tension_to_Drum_Torque [in:1]</td>
+</tr>
+<tr>
+<td>Tension_Only_Cable [out:1]</td>
+<td>tension_N [in:1]</td>
+</tr>
+<tr>
+<td>Cable_Extension [out:1]</td>
+<td>Elastic_Force [in:1]</td>
+</tr>
+<tr>
+<td>Cable_Extension [out:1]</td>
+<td>extension_m [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>同时看Cable_Extension、Raw_Tension、Tension_Only_Cable、Drum_Speed、Cable_Payout。第4输出extension_m是m，第1张力是N，二者不可互换。</p>
+<p>建议一次只在软件副本改变一个参数：只增大卷筒惯量，比较接索峰值和放索加速；不要同时调小索刚度来掩盖影响。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

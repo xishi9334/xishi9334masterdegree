@@ -1,0 +1,74 @@
+AUDIT_OK ConstCurrent_Arrest_20kg, disconnected signal ports=0
+AUDIT_OK EM_Arresting_PID, disconnected signal ports=0
+AUDIT_OK EM_Arresting_Prelim, disconnected signal ports=0
+AUDIT_OK Detailed_Dual_Brake_Arresting, disconnected signal ports=8
+AUDIT_OK EM_Arresting_PID_20kg, disconnected signal ports=0
+AUDIT_OK EM_Arresting_PI_20kg, disconnected signal ports=0
+
+当前学习阶段：01_恒流动力学入门
+参数入口：const_current_arrest_params.m
+说明：D:\ai\coedx\masterdegree\reviewed_simulink\01_恒流动力学入门\01_原理与操作说明\00_本阶段学习步骤.md
+Stop time (v <= 0.010 m/s): 9.9953 s
+Stop distance: 100.000 m
+Constant current per brake: 0.470580 A
+Provisional 0-5 V command: 3.137 V
+Cable tension per side: 18.823 N
+Peak deceleration: 2.0000 m/s^2 (0.2039 g)
+Energy: initial 4000.00 J, brake 3764.64 J, rolling 235.36 J, sum 4000.00 J
+
+本次曲线和MAT数据：D:\ai\coedx\masterdegree\reviewed_simulink\01_恒流动力学入门\03_结果与分析
+
+当前学习阶段：02_论文PI与PID对比
+参数入口：em_arresting_params.m
+说明：D:\ai\coedx\masterdegree\reviewed_simulink\02_论文PI与PID对比\01_原理与操作说明\00_本阶段学习步骤.md
+              Metric                  PI           PID        PID_vs_PI_percent
+    __________________________    __________    __________    _________________
+
+    "StopTime_s"                      3.0203        3.0205        0.0058272    
+    "StopDistance_m"                  120.97        120.89        -0.066673    
+    "PeakTension_N"               4.4268e+05    4.3655e+05          -1.3841    
+    "PeakMeanRatio_0p15_2p70s"        1.2219        1.2062          -1.2863    
+    "SpeedRMSE_mps"                   2.1102        2.0775          -1.5516    
+    "PeakDeceleration_g"              3.4507        3.4149          -1.0372    
+    "PeakAbsTorque_Nm"            3.2855e+05    3.2949e+05          0.28652    
+
+PI stop time: 3.020 s; PID stop time: 3.020 s
+Peak tension change: -1.38 %
+Speed RMSE change: -1.55 %
+Peak deceleration change: -1.04 %
+
+本次曲线和MAT数据：D:\ai\coedx\masterdegree\reviewed_simulink\02_论文PI与PID对比\03_结果与分析
+
+当前学习阶段：03_双侧张力与纠偏
+参数入口：detailed_arresting_params.m
+说明：D:\ai\coedx\masterdegree\reviewed_simulink\03_双侧张力与纠偏\01_原理与操作说明\00_本阶段学习步骤.md
+
+Detailed dual-brake arresting comparison
+Mode | stop time(s) | distance(m) | peak T(N) | peak I(A) | final y(m) | final yaw(deg)
+ 0   |      9.440 |      93.091 |    61.211 |     0.251 |     -0.306 |         -0.013
+ 1   |      9.897 |     100.401 |    47.914 |     0.347 |      0.437 |         -0.730
+ 2   |      9.897 |     100.401 |    47.914 |     0.352 |     -0.007 |          0.346
+
+本次曲线和MAT数据：D:\ai\coedx\masterdegree\reviewed_simulink\03_双侧张力与纠偏\03_结果与分析
+
+当前学习阶段：04_20kg_PI与PID对比
+参数入口：em_arresting_20kg_params.m
+说明：D:\ai\coedx\masterdegree\reviewed_simulink\04_20kg_PI与PID对比\01_原理与操作说明\00_本阶段学习步骤.md
+             Metric                 PI         PID       PID_vs_PI_percent
+    _________________________    ________    ________    _________________
+
+    "StopTime_s"                   9.9151      9.9144         -0.007211   
+    "StopDistance_m"               100.01      100.01         0.0011172   
+    "PeakTension_N"                96.244      96.244       -0.00072622   
+    "PeakDeceleration_mps2"        2.9463       3.173            7.6945   
+    "SpeedRMSE_mps"              0.093755    0.091642           -2.2538   
+    "PeakAbsTorque_Nm"                  3           3                 0   
+    "SettledPeakMeanRatio"          1.285      1.2968           0.91981   
+    "BrakeSaturation_percent"      1.2809      1.2915           0.82513   
+
+NUMERICAL_CHECKS_OK: 9/9
+Actual stop: PI 9.91511 s / 100.013 m; PID 9.91439 s / 100.015 m
+Results: D:\ai\coedx\masterdegree\reviewed_simulink\04_20kg_PI与PID对比\02_模型与参数\..\03_结果与分析
+
+本次曲线和MAT数据：D:\ai\coedx\masterdegree\reviewed_simulink\04_20kg_PI与PID对比\03_结果与分析
+ALL_CHECKS_PASSED: 6 models, 8 simulations, relocated paths and numeric metrics

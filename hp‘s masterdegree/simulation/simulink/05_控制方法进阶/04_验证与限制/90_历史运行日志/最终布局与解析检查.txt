@@ -1,0 +1,6 @@
+status: healthy
+validation_scope: root
+checks_run: 
+  - unconnected_ports
+  - unconnected_lines
+FINAL_LAYOUT_AND_PARSE_OK

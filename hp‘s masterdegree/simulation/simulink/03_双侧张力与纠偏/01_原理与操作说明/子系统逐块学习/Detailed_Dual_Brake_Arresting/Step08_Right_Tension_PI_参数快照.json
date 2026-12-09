@@ -1,0 +1,16 @@
+{
+  "P": {
+    "brakeTorqueConstant_NmPerA": 7.5,
+    "controllerSampleTime_s": 0.005,
+    "currentCommandMax_A": 0.4,
+    "currentCommandMin_A": 0,
+    "drumRadius_m": 0.1,
+    "tensionAntiWindupGain_pS": 20,
+    "tensionIntegratorMax_A": 0.4,
+    "tensionIntegratorMin_A": -0.2,
+    "tensionKi_ApNs": 0.012,
+    "tensionKp_ApN": 0.0025,
+    "transmissionEfficiency": 0.95
+  },
+  "C": {}
+}

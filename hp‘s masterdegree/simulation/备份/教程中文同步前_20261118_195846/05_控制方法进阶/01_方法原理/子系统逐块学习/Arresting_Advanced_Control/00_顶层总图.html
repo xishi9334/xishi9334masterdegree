@@ -1,0 +1,3208 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arresting_Advanced_Control：顶层各部件怎样组成闭环</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="arresting_advanced_control">Arresting_Advanced_Control：顶层各部件怎样组成闭环</h1>
+<p>对应模型：<code>Arresting_Advanced_Control.slx</code>；层级：<code>Arresting_Advanced_Control</code>。本页依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Arresting_Advanced_Control_1.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>按本页真实连接表从控制输入追到物理对象，再沿测量反馈返回控制器；顶层子系统只显示接口，内部细节请打开下方对应学习文件。01没有额外子系统，因此本页直接覆盖全部基本部件。</p>
+<pre><code class="language-text">01默认：I→KτI→张力→总阻力→−F/m→速度积分→位置积分；其他阶段按各子系统分工形成闭环。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>顶层</td>
+<td align="right">—</td>
+<td>顶层没有Inport/Outport接口</td>
+<td>信号来自常量、状态和子系统；参见逐块说明</td>
+</tr>
+</tbody>
+</table>
+<p>进入下一层：</p>
+<ul>
+<li><a href="Step01_UAV_Planar_Dynamics.md">Step01_UAV_Planar_Dynamics</a></li>
+<li><a href="Step02_Cable_Geometry.md">Step02_Cable_Geometry</a></li>
+<li><a href="Step03_Sensors.md">Step03_Sensors</a></li>
+<li><a href="Step04_Advanced_Controller.md">Step04_Advanced_Controller</a></li>
+<li><a href="Step10_Safety_Limiter.md">Step10_Safety_Limiter</a></li>
+<li><a href="Step11_Left_Brake_Actuator.md">Step11_Left_Brake_Actuator</a></li>
+<li><a href="Step12_Right_Brake_Actuator.md">Step12_Right_Brake_Actuator</a></li>
+<li><a href="Step13_Left_Cable_Drum.md">Step13_Left_Cable_Drum</a></li>
+<li><a href="Step14_Right_Cable_Drum.md">Step14_Right_Cable_Drum</a></li>
+<li><a href="Step15_Force_Resolution.md">Step15_Force_Resolution</a></li>
+<li><a href="Step16_Data_Logging.md">Step16_Data_Logging</a></li>
+</ul>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.externalLateralForce_N</code></td>
+<td>0</td>
+<td>施加在质心处的额外横向测试力，单位N；默认0，不直接施加尾钩偏航力矩。</td>
+</tr>
+<tr>
+<td><code>P.initialCGX_m</code></td>
+<td>0.5991777208527442</td>
+<td>根据初始偏航与尾钩力臂确定质心纵向初位置，使尾钩位于接索横跨线。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="00_顶层总图_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-cable_and_test_forcesid-378">01. Cable_And_Test_Force（SID 378）</h3>
+<p>类型：<code>Sum</code>。按输入端口顺序执行 ++；每个符号对应一个输入，负号方向决定反馈与物理力方向。</p>
+<p>输入来源：Route_Cable_And_Test_Force_2 [out:1] → Cable_And_Test_Force [in:2]；Step15_Force_Resolution [out:2] → Cable_And_Test_Force [in:1]</p>
+<p>输出去向：Cable_And_Test_Force [out:1] → Step01_UAV_Planar_Dynamics [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>++</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-commands_and_referencessid-363">02. Commands_And_References（SID 363）</h3>
+<p>类型：<code>Demux</code>。按Outputs=[1 1 1 1 1 1 1 1 8] 将向量拆分为端口；顺序错位会把不同单位的信号接错。</p>
+<p>输入来源：Step04_Advanced_Controller [out:1] → Commands_And_References [in:1]</p>
+<p>输出去向：Commands_And_References [out:5] → Route_Source_33 [in:1]；Commands_And_References [out:1] → Step10_Safety_Limiter [in:1]；Commands_And_References [out:2] → Step10_Safety_Limiter [in:2]；Commands_And_References [out:3] → Route_Source_41 [in:1]；Commands_And_References [out:4] → Route_Source_42 [in:1]；Commands_And_References [out:6] → Route_Source_51 [in:1]；Commands_And_References [out:7] → Route_Source_53 [in:1]；Commands_And_References [out:8] → Route_Source_54 [in:1]；Commands_And_References [out:9] → Diagnostics_Observed [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outputs</td>
+<td>[1 1 1 1 1 1 1 1 8]</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-controller_diagnosticssid-364">03. Controller_Diagnostics（SID 364）</h3>
+<p>类型：<code>ToWorkspace</code>。按VariableName=controller_data 保存输入及时间；只记录，不反向影响物理对象。</p>
+<p>输入来源：Step04_Advanced_Controller [out:1] → Controller_Diagnostics [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>VariableName</td>
+<td>controller_data</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SaveFormat</td>
+<td>Structure With Time</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-diagnostics_observedsid-366">04. Diagnostics_Observed（SID 366）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Commands_And_References [out:9] → Diagnostics_Observed [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="05-measured_statesid-357">05. Measured_State（SID 357）</h3>
+<p>类型：<code>Mux</code>。按输入端口1、2、3…的顺序组成向量；后续函数u(k)与这个顺序逐项对应。</p>
+<p>输入来源：Route_Measured_State_11 [out:1] → Measured_State [in:11]；Route_Measured_State_4 [out:1] → Measured_State [in:4]；Route_Measured_State_2 [out:1] → Measured_State [in:2]；Route_Measured_State_1 [out:1] → Measured_State [in:1]；Route_Measured_State_12 [out:1] → Measured_State [in:12]；Route_Measured_State_10 [out:1] → Measured_State [in:10]；Route_Measured_State_5 [out:1] → Measured_State [in:5]；Route_Measured_State_3 [out:1] → Measured_State [in:3]；Route_Measured_State_8 [out:1] → Measured_State [in:8]；Route_Measured_State_6 [out:1] → Measured_State [in:6]；Route_Measured_State_9 [out:1] → Measured_State [in:9]；Route_Measured_State_7 [out:1] → Measured_State [in:7]</p>
+<p>输出去向：Measured_State [out:1] → Step04_Advanced_Controller [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>12</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-route_cable_and_test_force_2sid-380">06. Route_Cable_And_Test_Force_2（SID 380）</h3>
+<p>类型：<code>From</code>。接收标签 S377_Test_Lateral_Disturbance_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_1。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Cable_And_Test_Force_2 [out:1] → Cable_And_Test_Force [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S377_Test_Lateral_Disturbance_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-route_measured_state_1sid-382">07. Route_Measured_State_1（SID 382）</h3>
+<p>类型：<code>From</code>。接收标签 S7_measured_tensionLeft_N_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_2。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_1 [out:1] → Measured_State [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_tensionLeft_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-route_measured_state_10sid-400">08. Route_Measured_State_10（SID 400）</h3>
+<p>类型：<code>From</code>。接收标签 S40_drumSpeed_radps_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_11。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_10 [out:1] → Measured_State [in:10]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-route_measured_state_11sid-402">09. Route_Measured_State_11（SID 402）</h3>
+<p>类型：<code>From</code>。接收标签 S31_temperature_degC_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_12。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_11 [out:1] → Measured_State [in:11]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S31_temperature_degC_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-route_measured_state_12sid-404">10. Route_Measured_State_12（SID 404）</h3>
+<p>类型：<code>From</code>。接收标签 S34_temperature_degC_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_13。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_12 [out:1] → Measured_State [in:12]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S34_temperature_degC_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-route_measured_state_2sid-384">11. Route_Measured_State_2（SID 384）</h3>
+<p>类型：<code>From</code>。接收标签 S7_measured_tensionRight_N_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_3。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_2 [out:1] → Measured_State [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_tensionRight_N_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-route_measured_state_3sid-386">12. Route_Measured_State_3（SID 386）</h3>
+<p>类型：<code>From</code>。接收标签 S7_measured_x_m_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_4。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_3 [out:1] → Measured_State [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_x_m_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-route_measured_state_4sid-388">13. Route_Measured_State_4（SID 388）</h3>
+<p>类型：<code>From</code>。接收标签 S7_measured_y_m_4 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_5。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_4 [out:1] → Measured_State [in:4]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_y_m_4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-route_measured_state_5sid-390">14. Route_Measured_State_5（SID 390）</h3>
+<p>类型：<code>From</code>。接收标签 S7_measured_vx_mps_5 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_6。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_5 [out:1] → Measured_State [in:5]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_vx_mps_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-route_measured_state_6sid-392">15. Route_Measured_State_6（SID 392）</h3>
+<p>类型：<code>From</code>。接收标签 S7_measured_vy_mps_6 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_7。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_6 [out:1] → Measured_State [in:6]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_vy_mps_6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-route_measured_state_7sid-394">16. Route_Measured_State_7（SID 394）</h3>
+<p>类型：<code>From</code>。接收标签 S7_measured_psi_rad_7 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_8。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_7 [out:1] → Measured_State [in:7]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_psi_rad_7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-route_measured_state_8sid-396">17. Route_Measured_State_8（SID 396）</h3>
+<p>类型：<code>From</code>。接收标签 S7_measured_yawRate_radps_8 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_9。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_8 [out:1] → Measured_State [in:8]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_yawRate_radps_8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-route_measured_state_9sid-398">18. Route_Measured_State_9（SID 398）</h3>
+<p>类型：<code>From</code>。接收标签 S37_drumSpeed_radps_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_10。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Measured_State_9 [out:1] → Measured_State [in:9]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="19-route_source_1sid-379">19. Route_Source_1（SID 379）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S377_Test_Lateral_Disturbance_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Test_Lateral_Disturbance [out:1] → Route_Source_1 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S377_Test_Lateral_Disturbance_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="20-route_source_10sid-397">20. Route_Source_10（SID 397）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S37_drumSpeed_radps_2 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step13_Left_Cable_Drum [out:2] → Route_Source_10 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-route_source_11sid-399">21. Route_Source_11（SID 399）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S40_drumSpeed_radps_2 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step14_Right_Cable_Drum [out:2] → Route_Source_11 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-route_source_12sid-401">22. Route_Source_12（SID 401）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S31_temperature_degC_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step11_Left_Brake_Actuator [out:3] → Route_Source_12 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S31_temperature_degC_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-route_source_13sid-403">23. Route_Source_13（SID 403）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S34_temperature_degC_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step12_Right_Brake_Actuator [out:3] → Route_Source_13 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S34_temperature_degC_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-route_source_14sid-405">24. Route_Source_14（SID 405）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S37_tension_N_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step13_Left_Cable_Drum [out:1] → Route_Source_14 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_tension_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-route_source_15sid-407">25. Route_Source_15（SID 407）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S40_tension_N_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step14_Right_Cable_Drum [out:1] → Route_Source_15 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_tension_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-route_source_2sid-381">26. Route_Source_2（SID 381）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S7_measured_tensionLeft_N_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step03_Sensors [out:1] → Route_Source_2 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_tensionLeft_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="27-route_source_22sid-415">27. Route_Source_22（SID 415）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S4_lengthLeft_m_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step02_Cable_Geometry [out:1] → Route_Source_22 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_lengthLeft_m_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="28-route_source_23sid-417">28. Route_Source_23（SID 417）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S4_lengthRateLeft_mps_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step02_Cable_Geometry [out:3] → Route_Source_23 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_lengthRateLeft_mps_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="29-route_source_24sid-419">29. Route_Source_24（SID 419）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S4_lengthRight_m_2 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step02_Cable_Geometry [out:2] → Route_Source_24 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_lengthRight_m_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="30-route_source_25sid-421">30. Route_Source_25（SID 421）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S4_lengthRateRight_mps_4 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step02_Cable_Geometry [out:4] → Route_Source_25 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_lengthRateRight_mps_4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-route_source_26sid-423">31. Route_Source_26（SID 423）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S4_uLx_5 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step02_Cable_Geometry [out:5] → Route_Source_26 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_uLx_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-route_source_27sid-425">32. Route_Source_27（SID 425）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S4_uLy_6 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step02_Cable_Geometry [out:6] → Route_Source_27 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_uLy_6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-route_source_28sid-427">33. Route_Source_28（SID 427）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S4_uRx_7 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step02_Cable_Geometry [out:7] → Route_Source_28 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_uRx_7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-route_source_29sid-429">34. Route_Source_29（SID 429）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S4_uRy_8 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step02_Cable_Geometry [out:8] → Route_Source_29 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_uRy_8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-route_source_3sid-383">35. Route_Source_3（SID 383）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S7_measured_tensionRight_N_2 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step03_Sensors [out:2] → Route_Source_3 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_tensionRight_N_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="36-route_source_30sid-431">36. Route_Source_30（SID 431）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S1_psi_rad_5 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:5] → Route_Source_30 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_psi_rad_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="37-route_source_31sid-433">37. Route_Source_31（SID 433）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S365_Travel_From_CG_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Travel_From_CG [out:1] → Route_Source_31 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S365_Travel_From_CG_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="38-route_source_32sid-435">38. Route_Source_32（SID 435）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S1_vx_mps_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:3] → Route_Source_32 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_vx_mps_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="39-route_source_33sid-437">39. Route_Source_33（SID 437）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S363_Commands_And_References_5 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Commands_And_References [out:5] → Route_Source_33 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="40-route_source_34sid-439">40. Route_Source_34（SID 439）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S1_ax_mps2_7 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:7] → Route_Source_34 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_ax_mps2_7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-route_source_35sid-441">41. Route_Source_35（SID 441）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S1_y_m_2 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:2] → Route_Source_35 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_y_m_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-route_source_36sid-443">42. Route_Source_36（SID 443）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S1_vy_mps_4 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:4] → Route_Source_36 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_vy_mps_4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-route_source_38sid-446">43. Route_Source_38（SID 446）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S1_yawRate_radps_6 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:6] → Route_Source_38 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_yawRate_radps_6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-route_source_4sid-385">44. Route_Source_4（SID 385）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S7_measured_x_m_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step03_Sensors [out:3] → Route_Source_4 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_x_m_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-route_source_41sid-450">45. Route_Source_41（SID 450）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S363_Commands_And_References_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Commands_And_References [out:3] → Route_Source_41 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="46-route_source_42sid-452">46. Route_Source_42（SID 452）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S363_Commands_And_References_4 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Commands_And_References [out:4] → Route_Source_42 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="47-route_source_43sid-454">47. Route_Source_43（SID 454）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S31_actualCurrent_A_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step11_Left_Brake_Actuator [out:1] → Route_Source_43 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S31_actualCurrent_A_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="48-route_source_44sid-456">48. Route_Source_44（SID 456）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S34_actualCurrent_A_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step12_Right_Brake_Actuator [out:1] → Route_Source_44 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S34_actualCurrent_A_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="49-route_source_49sid-462">49. Route_Source_49（SID 462）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S43_forceX_N_1 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step15_Force_Resolution [out:1] → Route_Source_49 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S43_forceX_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="50-route_source_5sid-387">50. Route_Source_5（SID 387）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S7_measured_y_m_4 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step03_Sensors [out:4] → Route_Source_5 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_y_m_4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="51-route_source_50sid-464">51. Route_Source_50（SID 464）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S43_forceY_N_2 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step15_Force_Resolution [out:2] → Route_Source_50 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S43_forceY_N_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-route_source_51sid-466">52. Route_Source_51（SID 466）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S363_Commands_And_References_6 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Commands_And_References [out:6] → Route_Source_51 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-route_source_52sid-468">53. Route_Source_52（SID 468）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S28_faultCode_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step10_Safety_Limiter [out:3] → Route_Source_52 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S28_faultCode_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-route_source_53sid-470">54. Route_Source_53（SID 470）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S363_Commands_And_References_7 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Commands_And_References [out:7] → Route_Source_53 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-route_source_54sid-472">55. Route_Source_54（SID 472）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S363_Commands_And_References_8 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Commands_And_References [out:8] → Route_Source_54 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="56-route_source_55sid-474">56. Route_Source_55（SID 474）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S31_commandVoltage_V_5 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step11_Left_Brake_Actuator [out:5] → Route_Source_55 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S31_commandVoltage_V_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="57-route_source_56sid-476">57. Route_Source_56（SID 476）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S34_commandVoltage_V_5 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step12_Right_Brake_Actuator [out:5] → Route_Source_56 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S34_commandVoltage_V_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="58-route_source_57sid-478">58. Route_Source_57（SID 478）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S37_payout_m_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step13_Left_Cable_Drum [out:3] → Route_Source_57 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_payout_m_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="59-route_source_58sid-480">59. Route_Source_58（SID 480）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S40_payout_m_3 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step14_Right_Cable_Drum [out:3] → Route_Source_58 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_payout_m_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="60-route_source_6sid-389">60. Route_Source_6（SID 389）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S7_measured_vx_mps_5 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step03_Sensors [out:5] → Route_Source_6 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_vx_mps_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="61-route_source_7sid-391">61. Route_Source_7（SID 391）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S7_measured_vy_mps_6 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step03_Sensors [out:6] → Route_Source_7 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_vy_mps_6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-route_source_8sid-393">62. Route_Source_8（SID 393）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S7_measured_psi_rad_7 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step03_Sensors [out:7] → Route_Source_8 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_psi_rad_7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-route_source_9sid-395">63. Route_Source_9（SID 395）</h3>
+<p>类型：<code>Goto</code>。把输入发送到同标签 S7_measured_yawRate_radps_8 的From块；这是路由，没有额外采样或延迟。</p>
+<p>输入来源：Step03_Sensors [out:8] → Route_Source_9 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S7_measured_yawRate_radps_8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>TagVisibility</td>
+<td>local</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-route_step10_safety_limiter_3sid-406">64. Route_Step10_Safety_Limiter_3（SID 406）</h3>
+<p>类型：<code>From</code>。接收标签 S37_tension_N_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_14。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step10_Safety_Limiter_3 [out:1] → Step10_Safety_Limiter [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_tension_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="65-route_step10_safety_limiter_4sid-408">65. Route_Step10_Safety_Limiter_4（SID 408）</h3>
+<p>类型：<code>From</code>。接收标签 S40_tension_N_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_15。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step10_Safety_Limiter_4 [out:1] → Step10_Safety_Limiter [in:4]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_tension_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="66-route_step10_safety_limiter_5sid-409">66. Route_Step10_Safety_Limiter_5（SID 409）</h3>
+<p>类型：<code>From</code>。接收标签 S37_drumSpeed_radps_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_10。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step10_Safety_Limiter_5 [out:1] → Step10_Safety_Limiter [in:5]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="67-route_step10_safety_limiter_6sid-410">67. Route_Step10_Safety_Limiter_6（SID 410）</h3>
+<p>类型：<code>From</code>。接收标签 S40_drumSpeed_radps_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_11。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step10_Safety_Limiter_6 [out:1] → Step10_Safety_Limiter [in:6]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="68-route_step10_safety_limiter_7sid-411">68. Route_Step10_Safety_Limiter_7（SID 411）</h3>
+<p>类型：<code>From</code>。接收标签 S31_temperature_degC_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_12。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step10_Safety_Limiter_7 [out:1] → Step10_Safety_Limiter [in:7]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S31_temperature_degC_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="69-route_step10_safety_limiter_8sid-412">69. Route_Step10_Safety_Limiter_8（SID 412）</h3>
+<p>类型：<code>From</code>。接收标签 S34_temperature_degC_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_13。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step10_Safety_Limiter_8 [out:1] → Step10_Safety_Limiter [in:8]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S34_temperature_degC_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="70-route_step11_left_brake_actuator_2sid-413">70. Route_Step11_Left_Brake_Actuator_2（SID 413）</h3>
+<p>类型：<code>From</code>。接收标签 S37_drumSpeed_radps_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_10。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step11_Left_Brake_Actuator_2 [out:1] → Step11_Left_Brake_Actuator [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-route_step12_right_brake_actuator_2sid-414">71. Route_Step12_Right_Brake_Actuator_2（SID 414）</h3>
+<p>类型：<code>From</code>。接收标签 S40_drumSpeed_radps_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_11。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step12_Right_Brake_Actuator_2 [out:1] → Step12_Right_Brake_Actuator [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-route_step13_left_cable_drum_1sid-416">72. Route_Step13_Left_Cable_Drum_1（SID 416）</h3>
+<p>类型：<code>From</code>。接收标签 S4_lengthLeft_m_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_22。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step13_Left_Cable_Drum_1 [out:1] → Step13_Left_Cable_Drum [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_lengthLeft_m_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-route_step13_left_cable_drum_2sid-418">73. Route_Step13_Left_Cable_Drum_2（SID 418）</h3>
+<p>类型：<code>From</code>。接收标签 S4_lengthRateLeft_mps_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_23。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step13_Left_Cable_Drum_2 [out:1] → Step13_Left_Cable_Drum [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_lengthRateLeft_mps_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-route_step14_right_cable_drum_1sid-420">74. Route_Step14_Right_Cable_Drum_1（SID 420）</h3>
+<p>类型：<code>From</code>。接收标签 S4_lengthRight_m_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_24。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step14_Right_Cable_Drum_1 [out:1] → Step14_Right_Cable_Drum [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_lengthRight_m_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="75-route_step14_right_cable_drum_2sid-422">75. Route_Step14_Right_Cable_Drum_2（SID 422）</h3>
+<p>类型：<code>From</code>。接收标签 S4_lengthRateRight_mps_4 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_25。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step14_Right_Cable_Drum_2 [out:1] → Step14_Right_Cable_Drum [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_lengthRateRight_mps_4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="76-route_step15_force_resolution_3sid-424">76. Route_Step15_Force_Resolution_3（SID 424）</h3>
+<p>类型：<code>From</code>。接收标签 S4_uLx_5 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_26。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step15_Force_Resolution_3 [out:1] → Step15_Force_Resolution [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_uLx_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="77-route_step15_force_resolution_4sid-426">77. Route_Step15_Force_Resolution_4（SID 426）</h3>
+<p>类型：<code>From</code>。接收标签 S4_uLy_6 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_27。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step15_Force_Resolution_4 [out:1] → Step15_Force_Resolution [in:4]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_uLy_6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="78-route_step15_force_resolution_5sid-428">78. Route_Step15_Force_Resolution_5（SID 428）</h3>
+<p>类型：<code>From</code>。接收标签 S4_uRx_7 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_28。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step15_Force_Resolution_5 [out:1] → Step15_Force_Resolution [in:5]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_uRx_7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="79-route_step15_force_resolution_6sid-430">79. Route_Step15_Force_Resolution_6（SID 430）</h3>
+<p>类型：<code>From</code>。接收标签 S4_uRy_8 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_29。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step15_Force_Resolution_6 [out:1] → Step15_Force_Resolution [in:6]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S4_uRy_8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="80-route_step15_force_resolution_7sid-432">80. Route_Step15_Force_Resolution_7（SID 432）</h3>
+<p>类型：<code>From</code>。接收标签 S1_psi_rad_5 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_30。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step15_Force_Resolution_7 [out:1] → Step15_Force_Resolution [in:7]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_psi_rad_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="81-route_step16_data_logging_1sid-434">81. Route_Step16_Data_Logging_1（SID 434）</h3>
+<p>类型：<code>From</code>。接收标签 S365_Travel_From_CG_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_31。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_1 [out:1] → Step16_Data_Logging [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S365_Travel_From_CG_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-route_step16_data_logging_10sid-449">82. Route_Step16_Data_Logging_10（SID 449）</h3>
+<p>类型：<code>From</code>。接收标签 S40_tension_N_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_15。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_10 [out:1] → Step16_Data_Logging [in:10]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_tension_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-route_step16_data_logging_11sid-451">83. Route_Step16_Data_Logging_11（SID 451）</h3>
+<p>类型：<code>From</code>。接收标签 S363_Commands_And_References_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_41。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_11 [out:1] → Step16_Data_Logging [in:11]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-route_step16_data_logging_12sid-453">84. Route_Step16_Data_Logging_12（SID 453）</h3>
+<p>类型：<code>From</code>。接收标签 S363_Commands_And_References_4 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_42。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_12 [out:1] → Step16_Data_Logging [in:12]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="85-route_step16_data_logging_13sid-455">85. Route_Step16_Data_Logging_13（SID 455）</h3>
+<p>类型：<code>From</code>。接收标签 S31_actualCurrent_A_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_43。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_13 [out:1] → Step16_Data_Logging [in:13]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S31_actualCurrent_A_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="86-route_step16_data_logging_14sid-457">86. Route_Step16_Data_Logging_14（SID 457）</h3>
+<p>类型：<code>From</code>。接收标签 S34_actualCurrent_A_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_44。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_14 [out:1] → Step16_Data_Logging [in:14]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S34_actualCurrent_A_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="87-route_step16_data_logging_15sid-458">87. Route_Step16_Data_Logging_15（SID 458）</h3>
+<p>类型：<code>From</code>。接收标签 S37_drumSpeed_radps_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_10。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_15 [out:1] → Step16_Data_Logging [in:15]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="88-route_step16_data_logging_16sid-459">88. Route_Step16_Data_Logging_16（SID 459）</h3>
+<p>类型：<code>From</code>。接收标签 S40_drumSpeed_radps_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_11。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_16 [out:1] → Step16_Data_Logging [in:16]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_drumSpeed_radps_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="89-route_step16_data_logging_17sid-460">89. Route_Step16_Data_Logging_17（SID 460）</h3>
+<p>类型：<code>From</code>。接收标签 S31_temperature_degC_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_12。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_17 [out:1] → Step16_Data_Logging [in:17]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S31_temperature_degC_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="90-route_step16_data_logging_18sid-461">90. Route_Step16_Data_Logging_18（SID 461）</h3>
+<p>类型：<code>From</code>。接收标签 S34_temperature_degC_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_13。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_18 [out:1] → Step16_Data_Logging [in:18]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S34_temperature_degC_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="91-route_step16_data_logging_19sid-463">91. Route_Step16_Data_Logging_19（SID 463）</h3>
+<p>类型：<code>From</code>。接收标签 S43_forceX_N_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_49。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_19 [out:1] → Step16_Data_Logging [in:19]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S43_forceX_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-route_step16_data_logging_2sid-436">92. Route_Step16_Data_Logging_2（SID 436）</h3>
+<p>类型：<code>From</code>。接收标签 S1_vx_mps_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_32。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_2 [out:1] → Step16_Data_Logging [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_vx_mps_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-route_step16_data_logging_20sid-465">93. Route_Step16_Data_Logging_20（SID 465）</h3>
+<p>类型：<code>From</code>。接收标签 S43_forceY_N_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_50。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_20 [out:1] → Step16_Data_Logging [in:20]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S43_forceY_N_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="94-route_step16_data_logging_21sid-467">94. Route_Step16_Data_Logging_21（SID 467）</h3>
+<p>类型：<code>From</code>。接收标签 S363_Commands_And_References_6 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_51。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_21 [out:1] → Step16_Data_Logging [in:21]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="95-route_step16_data_logging_22sid-469">95. Route_Step16_Data_Logging_22（SID 469）</h3>
+<p>类型：<code>From</code>。接收标签 S28_faultCode_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_52。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_22 [out:1] → Step16_Data_Logging [in:22]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S28_faultCode_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="96-route_step16_data_logging_23sid-471">96. Route_Step16_Data_Logging_23（SID 471）</h3>
+<p>类型：<code>From</code>。接收标签 S363_Commands_And_References_7 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_53。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_23 [out:1] → Step16_Data_Logging [in:23]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="97-route_step16_data_logging_24sid-473">97. Route_Step16_Data_Logging_24（SID 473）</h3>
+<p>类型：<code>From</code>。接收标签 S363_Commands_And_References_8 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_54。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_24 [out:1] → Step16_Data_Logging [in:24]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="98-route_step16_data_logging_25sid-475">98. Route_Step16_Data_Logging_25（SID 475）</h3>
+<p>类型：<code>From</code>。接收标签 S31_commandVoltage_V_5 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_55。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_25 [out:1] → Step16_Data_Logging [in:25]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S31_commandVoltage_V_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="99-route_step16_data_logging_26sid-477">99. Route_Step16_Data_Logging_26（SID 477）</h3>
+<p>类型：<code>From</code>。接收标签 S34_commandVoltage_V_5 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_56。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_26 [out:1] → Step16_Data_Logging [in:26]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S34_commandVoltage_V_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="100-route_step16_data_logging_27sid-479">100. Route_Step16_Data_Logging_27（SID 479）</h3>
+<p>类型：<code>From</code>。接收标签 S37_payout_m_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_57。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_27 [out:1] → Step16_Data_Logging [in:27]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_payout_m_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="101-route_step16_data_logging_28sid-481">101. Route_Step16_Data_Logging_28（SID 481）</h3>
+<p>类型：<code>From</code>。接收标签 S40_payout_m_3 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_58。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_28 [out:1] → Step16_Data_Logging [in:28]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S40_payout_m_3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-route_step16_data_logging_3sid-438">102. Route_Step16_Data_Logging_3（SID 438）</h3>
+<p>类型：<code>From</code>。接收标签 S363_Commands_And_References_5 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_33。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_3 [out:1] → Step16_Data_Logging [in:3]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S363_Commands_And_References_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103-route_step16_data_logging_4sid-440">103. Route_Step16_Data_Logging_4（SID 440）</h3>
+<p>类型：<code>From</code>。接收标签 S1_ax_mps2_7 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_34。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_4 [out:1] → Step16_Data_Logging [in:4]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_ax_mps2_7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="104-route_step16_data_logging_5sid-442">104. Route_Step16_Data_Logging_5（SID 442）</h3>
+<p>类型：<code>From</code>。接收标签 S1_y_m_2 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_35。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_5 [out:1] → Step16_Data_Logging [in:5]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_y_m_2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="105-route_step16_data_logging_6sid-444">105. Route_Step16_Data_Logging_6（SID 444）</h3>
+<p>类型：<code>From</code>。接收标签 S1_vy_mps_4 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_36。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_6 [out:1] → Step16_Data_Logging [in:6]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_vy_mps_4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="106-route_step16_data_logging_7sid-445">106. Route_Step16_Data_Logging_7（SID 445）</h3>
+<p>类型：<code>From</code>。接收标签 S1_psi_rad_5 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_30。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_7 [out:1] → Step16_Data_Logging [in:7]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_psi_rad_5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="107-route_step16_data_logging_8sid-447">107. Route_Step16_Data_Logging_8（SID 447）</h3>
+<p>类型：<code>From</code>。接收标签 S1_yawRate_radps_6 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_38。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_8 [out:1] → Step16_Data_Logging [in:8]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S1_yawRate_radps_6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="108-route_step16_data_logging_9sid-448">108. Route_Step16_Data_Logging_9（SID 448）</h3>
+<p>类型：<code>From</code>。接收标签 S37_tension_N_1 对应Goto发送的信号；请用本页标签表定位来源，而不是认为它凭空产生信号。</p>
+<p>同层标签来源：Route_Source_14。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Route_Step16_Data_Logging_9 [out:1] → Step16_Data_Logging [in:9]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GotoTag</td>
+<td>S37_tension_N_1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="109-step01_uav_planar_dynamicssid-1">109. Step01_UAV_Planar_Dynamics（SID 1）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step15_Force_Resolution [out:1] → Step01_UAV_Planar_Dynamics [in:1]；Step15_Force_Resolution [out:3] → Step01_UAV_Planar_Dynamics [in:3]；Cable_And_Test_Force [out:1] → Step01_UAV_Planar_Dynamics [in:2]</p>
+<p>输出去向：Step01_UAV_Planar_Dynamics [out:1] → Travel_From_CG [in:1]；Step01_UAV_Planar_Dynamics [out:1] → Step02_Cable_Geometry [in:1]；Step01_UAV_Planar_Dynamics [out:1] → Step03_Sensors [in:3]；Step01_UAV_Planar_Dynamics [out:2] → Route_Source_35 [in:1]；Step01_UAV_Planar_Dynamics [out:2] → Step03_Sensors [in:4]；Step01_UAV_Planar_Dynamics [out:2] → Step02_Cable_Geometry [in:2]；Step01_UAV_Planar_Dynamics [out:3] → Route_Source_32 [in:1]；Step01_UAV_Planar_Dynamics [out:3] → Step03_Sensors [in:5]；Step01_UAV_Planar_Dynamics [out:3] → Step02_Cable_Geometry [in:3]；Step01_UAV_Planar_Dynamics [out:4] → Route_Source_36 [in:1]；Step01_UAV_Planar_Dynamics [out:4] → Step02_Cable_Geometry [in:4]；Step01_UAV_Planar_Dynamics [out:4] → Step03_Sensors [in:6]；Step01_UAV_Planar_Dynamics [out:5] → Route_Source_30 [in:1]；Step01_UAV_Planar_Dynamics [out:5] → Step02_Cable_Geometry [in:5]；Step01_UAV_Planar_Dynamics [out:5] → Step03_Sensors [in:7]；Step01_UAV_Planar_Dynamics [out:6] → Step02_Cable_Geometry [in:6]；Step01_UAV_Planar_Dynamics [out:6] → Step03_Sensors [in:8]；Step01_UAV_Planar_Dynamics [out:6] → Route_Source_38 [in:1]；Step01_UAV_Planar_Dynamics [out:7] → Route_Source_34 [in:1]；Step01_UAV_Planar_Dynamics [out:8] → unused_5_8 [in:1]；Step01_UAV_Planar_Dynamics [out:9] → unused_5_9 [in:1]</p>
+<h3 id="110-step02_cable_geometrysid-4">110. Step02_Cable_Geometry（SID 4）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:1] → Step02_Cable_Geometry [in:1]；Step01_UAV_Planar_Dynamics [out:2] → Step02_Cable_Geometry [in:2]；Step01_UAV_Planar_Dynamics [out:3] → Step02_Cable_Geometry [in:3]；Step01_UAV_Planar_Dynamics [out:4] → Step02_Cable_Geometry [in:4]；Step01_UAV_Planar_Dynamics [out:5] → Step02_Cable_Geometry [in:5]；Step01_UAV_Planar_Dynamics [out:6] → Step02_Cable_Geometry [in:6]</p>
+<p>输出去向：Step02_Cable_Geometry [out:10] → unused_36_10 [in:1]；Step02_Cable_Geometry [out:7] → Route_Source_28 [in:1]；Step02_Cable_Geometry [out:3] → Route_Source_23 [in:1]；Step02_Cable_Geometry [out:8] → Route_Source_29 [in:1]；Step02_Cable_Geometry [out:6] → Route_Source_27 [in:1]；Step02_Cable_Geometry [out:2] → Route_Source_24 [in:1]；Step02_Cable_Geometry [out:1] → Route_Source_22 [in:1]；Step02_Cable_Geometry [out:4] → Route_Source_25 [in:1]；Step02_Cable_Geometry [out:5] → Route_Source_26 [in:1]；Step02_Cable_Geometry [out:9] → unused_36_9 [in:1]</p>
+<h3 id="111-step03_sensorssid-7">111. Step03_Sensors（SID 7）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step13_Left_Cable_Drum [out:1] → Step03_Sensors [in:1]；Step14_Right_Cable_Drum [out:1] → Step03_Sensors [in:2]；Step01_UAV_Planar_Dynamics [out:1] → Step03_Sensors [in:3]；Step01_UAV_Planar_Dynamics [out:2] → Step03_Sensors [in:4]；Step01_UAV_Planar_Dynamics [out:3] → Step03_Sensors [in:5]；Step01_UAV_Planar_Dynamics [out:4] → Step03_Sensors [in:6]；Step01_UAV_Planar_Dynamics [out:5] → Step03_Sensors [in:7]；Step01_UAV_Planar_Dynamics [out:6] → Step03_Sensors [in:8]</p>
+<p>输出去向：Step03_Sensors [out:1] → Route_Source_2 [in:1]；Step03_Sensors [out:3] → Route_Source_4 [in:1]；Step03_Sensors [out:4] → Route_Source_5 [in:1]；Step03_Sensors [out:2] → Route_Source_3 [in:1]；Step03_Sensors [out:5] → Route_Source_6 [in:1]；Step03_Sensors [out:6] → Route_Source_7 [in:1]；Step03_Sensors [out:7] → Route_Source_8 [in:1]；Step03_Sensors [out:8] → Route_Source_9 [in:1]</p>
+<h3 id="112-step04_advanced_controllersid-358">112. Step04_Advanced_Controller（SID 358）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Measured_State [out:1] → Step04_Advanced_Controller [in:1]</p>
+<p>输出去向：Step04_Advanced_Controller [out:1] → Controller_Diagnostics [in:1]；Step04_Advanced_Controller [out:1] → Commands_And_References [in:1]</p>
+<h3 id="113-step10_safety_limitersid-28">113. Step10_Safety_Limiter（SID 28）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Route_Step10_Safety_Limiter_7 [out:1] → Step10_Safety_Limiter [in:7]；Route_Step10_Safety_Limiter_5 [out:1] → Step10_Safety_Limiter [in:5]；Route_Step10_Safety_Limiter_3 [out:1] → Step10_Safety_Limiter [in:3]；Route_Step10_Safety_Limiter_8 [out:1] → Step10_Safety_Limiter [in:8]；Route_Step10_Safety_Limiter_6 [out:1] → Step10_Safety_Limiter [in:6]；Route_Step10_Safety_Limiter_4 [out:1] → Step10_Safety_Limiter [in:4]；Commands_And_References [out:1] → Step10_Safety_Limiter [in:1]；Commands_And_References [out:2] → Step10_Safety_Limiter [in:2]</p>
+<p>输出去向：Step10_Safety_Limiter [out:3] → Route_Source_52 [in:1]；Step10_Safety_Limiter [out:1] → Step11_Left_Brake_Actuator [in:1]；Step10_Safety_Limiter [out:2] → Step12_Right_Brake_Actuator [in:1]</p>
+<h3 id="114-step11_left_brake_actuatorsid-31">114. Step11_Left_Brake_Actuator（SID 31）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Route_Step11_Left_Brake_Actuator_2 [out:1] → Step11_Left_Brake_Actuator [in:2]；Step10_Safety_Limiter [out:1] → Step11_Left_Brake_Actuator [in:1]</p>
+<p>输出去向：Step11_Left_Brake_Actuator [out:4] → unused_100_4 [in:1]；Step11_Left_Brake_Actuator [out:3] → Route_Source_12 [in:1]；Step11_Left_Brake_Actuator [out:1] → Route_Source_43 [in:1]；Step11_Left_Brake_Actuator [out:2] → Step13_Left_Cable_Drum [in:3]；Step11_Left_Brake_Actuator [out:5] → Route_Source_55 [in:1]</p>
+<h3 id="115-step12_right_brake_actuatorsid-34">115. Step12_Right_Brake_Actuator（SID 34）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step10_Safety_Limiter [out:2] → Step12_Right_Brake_Actuator [in:1]；Route_Step12_Right_Brake_Actuator_2 [out:1] → Step12_Right_Brake_Actuator [in:2]</p>
+<p>输出去向：Step12_Right_Brake_Actuator [out:3] → Route_Source_13 [in:1]；Step12_Right_Brake_Actuator [out:1] → Route_Source_44 [in:1]；Step12_Right_Brake_Actuator [out:2] → Step14_Right_Cable_Drum [in:3]；Step12_Right_Brake_Actuator [out:4] → unused_123_4 [in:1]；Step12_Right_Brake_Actuator [out:5] → Route_Source_56 [in:1]</p>
+<h3 id="116-step13_left_cable_drumsid-37">116. Step13_Left_Cable_Drum（SID 37）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Route_Step13_Left_Cable_Drum_1 [out:1] → Step13_Left_Cable_Drum [in:1]；Route_Step13_Left_Cable_Drum_2 [out:1] → Step13_Left_Cable_Drum [in:2]；Step11_Left_Brake_Actuator [out:2] → Step13_Left_Cable_Drum [in:3]</p>
+<p>输出去向：Step13_Left_Cable_Drum [out:1] → Step03_Sensors [in:1]；Step13_Left_Cable_Drum [out:1] → Route_Source_14 [in:1]；Step13_Left_Cable_Drum [out:1] → Step15_Force_Resolution [in:1]；Step13_Left_Cable_Drum [out:2] → Route_Source_10 [in:1]；Step13_Left_Cable_Drum [out:3] → Route_Source_57 [in:1]；Step13_Left_Cable_Drum [out:4] → unused_146_4 [in:1]</p>
+<h3 id="117-step14_right_cable_drumsid-40">117. Step14_Right_Cable_Drum（SID 40）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Route_Step14_Right_Cable_Drum_1 [out:1] → Step14_Right_Cable_Drum [in:1]；Route_Step14_Right_Cable_Drum_2 [out:1] → Step14_Right_Cable_Drum [in:2]；Step12_Right_Brake_Actuator [out:2] → Step14_Right_Cable_Drum [in:3]</p>
+<p>输出去向：Step14_Right_Cable_Drum [out:3] → Route_Source_58 [in:1]；Step14_Right_Cable_Drum [out:1] → Route_Source_15 [in:1]；Step14_Right_Cable_Drum [out:1] → Step03_Sensors [in:2]；Step14_Right_Cable_Drum [out:1] → Step15_Force_Resolution [in:2]；Step14_Right_Cable_Drum [out:2] → Route_Source_11 [in:1]；Step14_Right_Cable_Drum [out:4] → unused_169_4 [in:1]</p>
+<h3 id="118-step15_force_resolutionsid-43">118. Step15_Force_Resolution（SID 43）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step13_Left_Cable_Drum [out:1] → Step15_Force_Resolution [in:1]；Step14_Right_Cable_Drum [out:1] → Step15_Force_Resolution [in:2]；Route_Step15_Force_Resolution_3 [out:1] → Step15_Force_Resolution [in:3]；Route_Step15_Force_Resolution_4 [out:1] → Step15_Force_Resolution [in:4]；Route_Step15_Force_Resolution_5 [out:1] → Step15_Force_Resolution [in:5]；Route_Step15_Force_Resolution_6 [out:1] → Step15_Force_Resolution [in:6]；Route_Step15_Force_Resolution_7 [out:1] → Step15_Force_Resolution [in:7]</p>
+<p>输出去向：Step15_Force_Resolution [out:4] → unused_192_4 [in:1]；Step15_Force_Resolution [out:1] → Step01_UAV_Planar_Dynamics [in:1]；Step15_Force_Resolution [out:1] → Route_Source_49 [in:1]；Step15_Force_Resolution [out:2] → Route_Source_50 [in:1]；Step15_Force_Resolution [out:2] → Cable_And_Test_Force [in:1]；Step15_Force_Resolution [out:3] → Step01_UAV_Planar_Dynamics [in:3]</p>
+<h3 id="119-step16_data_loggingsid-46">119. Step16_Data_Logging（SID 46）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Route_Step16_Data_Logging_7 [out:1] → Step16_Data_Logging [in:7]；Route_Step16_Data_Logging_6 [out:1] → Step16_Data_Logging [in:6]；Route_Step16_Data_Logging_9 [out:1] → Step16_Data_Logging [in:9]；Route_Step16_Data_Logging_5 [out:1] → Step16_Data_Logging [in:5]；Route_Step16_Data_Logging_8 [out:1] → Step16_Data_Logging [in:8]；Route_Step16_Data_Logging_4 [out:1] → Step16_Data_Logging [in:4]；Route_Step16_Data_Logging_13 [out:1] → Step16_Data_Logging [in:13]；Route_Step16_Data_Logging_11 [out:1] → Step16_Data_Logging [in:11]；Route_Step16_Data_Logging_1 [out:1] → Step16_Data_Logging [in:1]；Route_Step16_Data_Logging_21 [out:1] → Step16_Data_Logging [in:21]；Route_Step16_Data_Logging_18 [out:1] → Step16_Data_Logging [in:18]；Route_Step16_Data_Logging_16 [out:1] → Step16_Data_Logging [in:16]；Route_Step16_Data_Logging_2 [out:1] → Step16_Data_Logging [in:2]；Route_Step16_Data_Logging_27 [out:1] → Step16_Data_Logging [in:27]；Route_Step16_Data_Logging_25 [out:1] → Step16_Data_Logging [in:25]；Route_Step16_Data_Logging_23 [out:1] → Step16_Data_Logging [in:23]；Route_Step16_Data_Logging_3 [out:1] → Step16_Data_Logging [in:3]；Route_Step16_Data_Logging_14 [out:1] → Step16_Data_Logging [in:14]；Route_Step16_Data_Logging_12 [out:1] → Step16_Data_Logging [in:12]；Route_Step16_Data_Logging_10 [out:1] → Step16_Data_Logging [in:10]；Route_Step16_Data_Logging_20 [out:1] → Step16_Data_Logging [in:20]；Route_Step16_Data_Logging_19 [out:1] → Step16_Data_Logging [in:19]；Route_Step16_Data_Logging_17 [out:1] → Step16_Data_Logging [in:17]；Route_Step16_Data_Logging_15 [out:1] → Step16_Data_Logging [in:15]；Route_Step16_Data_Logging_28 [out:1] → Step16_Data_Logging [in:28]；Route_Step16_Data_Logging_26 [out:1] → Step16_Data_Logging [in:26]；Route_Step16_Data_Logging_24 [out:1] → Step16_Data_Logging [in:24]；Route_Step16_Data_Logging_22 [out:1] → Step16_Data_Logging [in:22]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="120-test_lateral_disturbancesid-377">120. Test_Lateral_Disturbance（SID 377）</h3>
+<p>类型：<code>Constant</code>。持续输出 P.externalLateralForce_N；若表达式引用P，应修改参数函数并刷新本阶段START，而不是误改基础工作区。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Test_Lateral_Disturbance [out:1] → Route_Source_1 [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>P.externalLateralForce_N</td>
+<td>0</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="121-travel_from_cgsid-365">121. Travel_From_CG（SID 365）</h3>
+<p>类型：<code>Bias</code>。输出=输入+-P.initialCGX_m；这里常用于将绝对位置转换成从初始位置起算的行程。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:1] → Travel_From_CG [in:1]</p>
+<p>输出去向：Travel_From_CG [out:1] → Route_Source_31 [in:1]</p>
+<h3 id="122-unused_100_4sid-372">122. unused_100_4（SID 372）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step11_Left_Brake_Actuator [out:4] → unused_100_4 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="123-unused_123_4sid-373">123. unused_123_4（SID 373）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step12_Right_Brake_Actuator [out:4] → unused_123_4 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="124-unused_146_4sid-374">124. unused_146_4（SID 374）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step13_Left_Cable_Drum [out:4] → unused_146_4 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="125-unused_169_4sid-375">125. unused_169_4（SID 375）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step14_Right_Cable_Drum [out:4] → unused_169_4 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="126-unused_192_4sid-376">126. unused_192_4（SID 376）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step15_Force_Resolution [out:4] → unused_192_4 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="127-unused_36_10sid-371">127. unused_36_10（SID 371）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step02_Cable_Geometry [out:10] → unused_36_10 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="128-unused_36_9sid-370">128. unused_36_9（SID 370）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step02_Cable_Geometry [out:9] → unused_36_9 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="129-unused_5_8sid-368">129. unused_5_8（SID 368）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:8] → unused_5_8 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h3 id="130-unused_5_9sid-369">130. unused_5_9（SID 369）</h3>
+<p>类型：<code>Terminator</code>。显式端接当前不使用的输出，既不反馈也不保存该信号；需区分其他日志是否另外保存了同一量。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:9] → unused_5_9 [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step03_Sensors [out:1]</td>
+<td>Route_Source_2 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_7 [out:1]</td>
+<td>Step16_Data_Logging [in:7]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_6 [out:1]</td>
+<td>Step16_Data_Logging [in:6]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_9 [out:1]</td>
+<td>Step16_Data_Logging [in:9]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_5 [out:1]</td>
+<td>Step16_Data_Logging [in:5]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:3]</td>
+<td>Route_Source_4 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_8 [out:1]</td>
+<td>Step16_Data_Logging [in:8]</td>
+</tr>
+<tr>
+<td>Test_Lateral_Disturbance [out:1]</td>
+<td>Route_Source_1 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_4 [out:1]</td>
+<td>Step16_Data_Logging [in:4]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_13 [out:1]</td>
+<td>Step16_Data_Logging [in:13]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_11 [out:1]</td>
+<td>Step16_Data_Logging [in:11]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_1 [out:1]</td>
+<td>Step16_Data_Logging [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_21 [out:1]</td>
+<td>Step16_Data_Logging [in:21]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_18 [out:1]</td>
+<td>Step16_Data_Logging [in:18]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_16 [out:1]</td>
+<td>Step16_Data_Logging [in:16]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_2 [out:1]</td>
+<td>Step16_Data_Logging [in:2]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_27 [out:1]</td>
+<td>Step16_Data_Logging [in:27]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_25 [out:1]</td>
+<td>Step16_Data_Logging [in:25]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_23 [out:1]</td>
+<td>Step16_Data_Logging [in:23]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_3 [out:1]</td>
+<td>Step16_Data_Logging [in:3]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_14 [out:1]</td>
+<td>Step16_Data_Logging [in:14]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_12 [out:1]</td>
+<td>Step16_Data_Logging [in:12]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:10]</td>
+<td>unused_36_10 [in:1]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:4]</td>
+<td>unused_100_4 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_10 [out:1]</td>
+<td>Step16_Data_Logging [in:10]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_20 [out:1]</td>
+<td>Step16_Data_Logging [in:20]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_19 [out:1]</td>
+<td>Step16_Data_Logging [in:19]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_17 [out:1]</td>
+<td>Step16_Data_Logging [in:17]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_15 [out:1]</td>
+<td>Step16_Data_Logging [in:15]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_28 [out:1]</td>
+<td>Step16_Data_Logging [in:28]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_26 [out:1]</td>
+<td>Step16_Data_Logging [in:26]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_24 [out:1]</td>
+<td>Step16_Data_Logging [in:24]</td>
+</tr>
+<tr>
+<td>Route_Step16_Data_Logging_22 [out:1]</td>
+<td>Step16_Data_Logging [in:22]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_11 [out:1]</td>
+<td>Measured_State [in:11]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_4 [out:1]</td>
+<td>Measured_State [in:4]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_2 [out:1]</td>
+<td>Measured_State [in:2]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:3]</td>
+<td>Route_Source_13 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_1 [out:1]</td>
+<td>Measured_State [in:1]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_12 [out:1]</td>
+<td>Measured_State [in:12]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_10 [out:1]</td>
+<td>Measured_State [in:10]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_5 [out:1]</td>
+<td>Measured_State [in:5]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_3 [out:1]</td>
+<td>Measured_State [in:3]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:7]</td>
+<td>Route_Source_28 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_8 [out:1]</td>
+<td>Measured_State [in:8]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_6 [out:1]</td>
+<td>Measured_State [in:6]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:3]</td>
+<td>Route_Source_23 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_9 [out:1]</td>
+<td>Measured_State [in:9]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:3]</td>
+<td>Route_Source_12 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Measured_State_7 [out:1]</td>
+<td>Measured_State [in:7]</td>
+</tr>
+<tr>
+<td>Step10_Safety_Limiter [out:3]</td>
+<td>Route_Source_52 [in:1]</td>
+</tr>
+<tr>
+<td>Measured_State [out:1]</td>
+<td>Step04_Advanced_Controller [in:1]</td>
+</tr>
+<tr>
+<td>Step04_Advanced_Controller [out:1]</td>
+<td>Controller_Diagnostics [in:1]</td>
+</tr>
+<tr>
+<td>Step04_Advanced_Controller [out:1]</td>
+<td>Commands_And_References [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step11_Left_Brake_Actuator_2 [out:1]</td>
+<td>Step11_Left_Brake_Actuator [in:2]</td>
+</tr>
+<tr>
+<td>Route_Step10_Safety_Limiter_7 [out:1]</td>
+<td>Step10_Safety_Limiter [in:7]</td>
+</tr>
+<tr>
+<td>Route_Step10_Safety_Limiter_5 [out:1]</td>
+<td>Step10_Safety_Limiter [in:5]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:3]</td>
+<td>Route_Source_58 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step10_Safety_Limiter_3 [out:1]</td>
+<td>Step10_Safety_Limiter [in:3]</td>
+</tr>
+<tr>
+<td>Route_Step10_Safety_Limiter_8 [out:1]</td>
+<td>Step10_Safety_Limiter [in:8]</td>
+</tr>
+<tr>
+<td>Route_Step10_Safety_Limiter_6 [out:1]</td>
+<td>Step10_Safety_Limiter [in:6]</td>
+</tr>
+<tr>
+<td>Route_Step10_Safety_Limiter_4 [out:1]</td>
+<td>Step10_Safety_Limiter [in:4]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:5]</td>
+<td>Route_Source_33 [in:1]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:1]</td>
+<td>Step10_Safety_Limiter [in:1]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:2]</td>
+<td>Step10_Safety_Limiter [in:2]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:4]</td>
+<td>unused_192_4 [in:1]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:3]</td>
+<td>Route_Source_41 [in:1]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:4]</td>
+<td>Route_Source_42 [in:1]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:6]</td>
+<td>Route_Source_51 [in:1]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:7]</td>
+<td>Route_Source_53 [in:1]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:8]</td>
+<td>Route_Source_54 [in:1]</td>
+</tr>
+<tr>
+<td>Commands_And_References [out:9]</td>
+<td>Diagnostics_Observed [in:1]</td>
+</tr>
+<tr>
+<td>Step10_Safety_Limiter [out:1]</td>
+<td>Step11_Left_Brake_Actuator [in:1]</td>
+</tr>
+<tr>
+<td>Step10_Safety_Limiter [out:2]</td>
+<td>Step12_Right_Brake_Actuator [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step12_Right_Brake_Actuator_2 [out:1]</td>
+<td>Step12_Right_Brake_Actuator [in:2]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:1]</td>
+<td>Route_Source_44 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step13_Left_Cable_Drum_1 [out:1]</td>
+<td>Step13_Left_Cable_Drum [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step13_Left_Cable_Drum_2 [out:1]</td>
+<td>Step13_Left_Cable_Drum [in:2]</td>
+</tr>
+<tr>
+<td>Route_Step14_Right_Cable_Drum_1 [out:1]</td>
+<td>Step14_Right_Cable_Drum [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step14_Right_Cable_Drum_2 [out:1]</td>
+<td>Step14_Right_Cable_Drum [in:2]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:1]</td>
+<td>Step01_UAV_Planar_Dynamics [in:1]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:1]</td>
+<td>Route_Source_49 [in:1]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:1]</td>
+<td>Route_Source_43 [in:1]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:8]</td>
+<td>Route_Source_29 [in:1]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:2]</td>
+<td>Step13_Left_Cable_Drum [in:3]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:5]</td>
+<td>Route_Source_55 [in:1]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:2]</td>
+<td>Step14_Right_Cable_Drum [in:3]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:4]</td>
+<td>unused_123_4 [in:1]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:5]</td>
+<td>Route_Source_56 [in:1]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:1]</td>
+<td>Step03_Sensors [in:1]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:1]</td>
+<td>Route_Source_14 [in:1]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:1]</td>
+<td>Step15_Force_Resolution [in:1]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:2]</td>
+<td>Route_Source_10 [in:1]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:3]</td>
+<td>Route_Source_57 [in:1]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:4]</td>
+<td>unused_146_4 [in:1]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:1]</td>
+<td>Route_Source_15 [in:1]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:1]</td>
+<td>Step03_Sensors [in:2]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:1]</td>
+<td>Step15_Force_Resolution [in:2]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:2]</td>
+<td>Route_Source_11 [in:1]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:4]</td>
+<td>unused_169_4 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step15_Force_Resolution_3 [out:1]</td>
+<td>Step15_Force_Resolution [in:3]</td>
+</tr>
+<tr>
+<td>Route_Step15_Force_Resolution_4 [out:1]</td>
+<td>Step15_Force_Resolution [in:4]</td>
+</tr>
+<tr>
+<td>Route_Step15_Force_Resolution_5 [out:1]</td>
+<td>Step15_Force_Resolution [in:5]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:6]</td>
+<td>Route_Source_27 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step15_Force_Resolution_6 [out:1]</td>
+<td>Step15_Force_Resolution [in:6]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:2]</td>
+<td>Route_Source_24 [in:1]</td>
+</tr>
+<tr>
+<td>Route_Step15_Force_Resolution_7 [out:1]</td>
+<td>Step15_Force_Resolution [in:7]</td>
+</tr>
+<tr>
+<td>Route_Cable_And_Test_Force_2 [out:1]</td>
+<td>Cable_And_Test_Force [in:2]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:2]</td>
+<td>Route_Source_50 [in:1]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:2]</td>
+<td>Cable_And_Test_Force [in:1]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:3]</td>
+<td>Step01_UAV_Planar_Dynamics [in:3]</td>
+</tr>
+<tr>
+<td>Cable_And_Test_Force [out:1]</td>
+<td>Step01_UAV_Planar_Dynamics [in:2]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:1]</td>
+<td>Travel_From_CG [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:1]</td>
+<td>Step02_Cable_Geometry [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:1]</td>
+<td>Step03_Sensors [in:3]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:2]</td>
+<td>Route_Source_35 [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:2]</td>
+<td>Step03_Sensors [in:4]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:2]</td>
+<td>Step02_Cable_Geometry [in:2]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:3]</td>
+<td>Route_Source_32 [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:3]</td>
+<td>Step03_Sensors [in:5]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:3]</td>
+<td>Step02_Cable_Geometry [in:3]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:4]</td>
+<td>Route_Source_36 [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:4]</td>
+<td>Step02_Cable_Geometry [in:4]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:4]</td>
+<td>Step03_Sensors [in:6]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:5]</td>
+<td>Route_Source_30 [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:5]</td>
+<td>Step02_Cable_Geometry [in:5]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:5]</td>
+<td>Step03_Sensors [in:7]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:6]</td>
+<td>Step02_Cable_Geometry [in:6]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:6]</td>
+<td>Step03_Sensors [in:8]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:6]</td>
+<td>Route_Source_38 [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:7]</td>
+<td>Route_Source_34 [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:8]</td>
+<td>unused_5_8 [in:1]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:4]</td>
+<td>Route_Source_5 [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:9]</td>
+<td>unused_5_9 [in:1]</td>
+</tr>
+<tr>
+<td>Travel_From_CG [out:1]</td>
+<td>Route_Source_31 [in:1]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:2]</td>
+<td>Route_Source_3 [in:1]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:5]</td>
+<td>Route_Source_6 [in:1]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:6]</td>
+<td>Route_Source_7 [in:1]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:7]</td>
+<td>Route_Source_8 [in:1]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:8]</td>
+<td>Route_Source_9 [in:1]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:1]</td>
+<td>Route_Source_22 [in:1]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:4]</td>
+<td>Route_Source_25 [in:1]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:5]</td>
+<td>Route_Source_26 [in:1]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:9]</td>
+<td>unused_36_9 [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>先看实际速度、位移、张力和命令，再进入造成变化的那一个子系统。</p>
+<p>建议一次只在软件副本改变一个参数：先使用默认参数运行一次，选一条信号从来源到日志完整追踪，不在第一次就同时改多个参数。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

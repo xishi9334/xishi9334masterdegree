@@ -1,0 +1,246 @@
+[
+  {
+    "stage": 3,
+    "model": "Detailed_Dual_Brake_Arresting",
+    "file": "D:\\masterdegree\\simulation\\simulink\\03_双侧张力与纠偏\\02_模型与参数\\Detailed_Dual_Brake_Arresting.slx",
+    "current_A": [
+      0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "speed_radps": [
+      0,
+      100,
+      250,
+      500,
+      800,
+      1256.6370614359173
+    ],
+    "torque_Nm": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375
+      ],
+      [
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75
+      ],
+      [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      [
+        2.25,
+        2.25,
+        2.25,
+        2.25,
+        2.25,
+        2.25
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "maxTorqueChangeAtFixedCurrent_Nm": 0,
+    "sweepCurrent_A": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "sweepSpeed_radps": [
+      0,
+      100,
+      250,
+      500,
+      800,
+      1256.6370614359173
+    ],
+    "sweepTorque_Nm": [
+      [
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75
+      ],
+      [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      [
+        2.25,
+        2.25,
+        2.25,
+        2.25,
+        2.25,
+        2.25
+      ]
+    ],
+    "leftStructure": "status: ok\nmodel: Detailed_Dual_Brake_Arresting\nscope: blk_31\ntoken_estimate: 993\nblocks: \n  interface: \n    Inport: \n      - id: blk_187 #u1\n        Name: currentCommand_A\n      - id: blk_188 #u2\n        Name: drumSpeed_radps\n    Outport: \n      - id: blk_204 #y1\n        Name: actualCurrent_A\n      - id: blk_205 #y2\n        Name: brakeTorque_Nm\n      - id: blk_206 #y3\n        Name: temperature_degC\n      - id: blk_207 #y4\n        Name: power_W\n      - id: blk_208 #y5\n        Name: commandVoltage_V\n  algorithm: \n    - id: blk_192\n      Name: Absolute_Speed\n      BlockType: Abs\n      derived_info: \n        expression: y1 = abs(u1) where u1=blk_188.y1\n    - id: blk_191\n      Name: Actual_Current_Limit\n      BlockType: Saturate\n      derived_info: \n        expression: \"y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_190.y1, LowerLimit=0, UpperLimit=P.controllerRatedCurrent_A\"\n    - id: blk_197\n      Name: Ambient_Temperature\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.ambientTemperature_degC\n    - id: blk_195\n      Name: Apply_Derating\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_193.y1, u2=blk_194.y1\"\n    - id: blk_202\n      Name: Brake_Temperature\n      BlockType: Integrator\n      derived_info: \n        expression: y1 = ∫u1 dt where u1=blk_201.y1\n    - id: blk_189\n      Name: Command_Slew_Limit\n      BlockType: RateLimiter\n      derived_info: \n        expression: \"y1 = ratelimit(u1, RisingSlewLimit, FallingSlewLimit) where u1=blk_187.y1, FallingSlewLimit=P.currentFallRate_Aps, RisingSlewLimit=P.currentRiseRate_Aps\"\n    - id: blk_199\n      Name: Cooling_Conductance\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_198.y1, Gain=1/P.brakeThermalResistance_KpW\"\n    - id: blk_190\n      Name: Current_Dynamics\n      BlockType: TransferFcn\n      derived_info: \n        expression: y1 = TransferFcn(u1) where u1=blk_189.y1\n    - id: blk_203\n      Name: Current_to_0_5V\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_189.y1, Gain=P.commandVoltageMax_V/P.controllerRatedCurrent_A\"\n    - id: blk_201\n      Name: Inverse_Thermal_Capacity\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_200.y1, Gain=1/P.brakeThermalCapacity_JpK\"\n    - id: blk_196\n      Name: Mechanical_Power\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_195.y1, u2=blk_192.y1\"\n    - id: blk_200\n      Name: Net_Heat_Flow\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 - u2 where u1=blk_196.y1, u2=blk_199.y1\"\n    - id: blk_194\n      Name: Temperature_Derating\n      BlockType: MATLABFcn\n      derived_info: \n        expression: y1 = MATLABFcn(u1) where u1=blk_202.y1\n    - id: blk_198\n      Name: Temperature_Rise\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 - u2 where u1=blk_202.y1, u2=blk_197.y1\"\n    - id: blk_193\n      Name: Torque_Map_2D\n      BlockType: \"Lookup_n-D\"\n      derived_info: \n        expression: \"y1 = Lookup_n-D(u1, u2) where u1=blk_191.y1, u2=blk_192.y1\"\nconnections: \n  - id: \"blk_202.y1 -> blk_206.u1,blk_198.u1,blk_194.u1\"\n  - id: \"blk_199.y1 -> blk_200.u2\"\n  - id: \"blk_198.y1 -> blk_199.u1\"\n  - id: \"blk_195.y1 -> blk_205.u1,blk_196.u1\"\n  - id: \"blk_194.y1 -> blk_195.u2\"\n  - id: \"blk_193.y1 -> blk_195.u1\"\n  - id: \"blk_203.y1 -> blk_208.u1\"\n  - id: \"blk_192.y1 -> blk_193.u2,blk_196.u2\"\n  - id: \"blk_187.y1 -> blk_189.u1\"\n  - id: \"blk_201.y1 -> blk_202.u1\"\n  - id: \"blk_189.y1 -> blk_203.u1,blk_190.u1\"\n  - id: \"blk_196.y1 -> blk_207.u1,blk_200.u1\"\n  - id: \"blk_188.y1 -> blk_192.u1\"\n  - id: \"blk_190.y1 -> blk_191.u1\"\n  - id: \"blk_197.y1 -> blk_198.u2\"\n  - id: \"blk_191.y1 -> blk_204.u1,blk_193.u1\"\n  - id: \"blk_200.y1 -> blk_201.u1\"\nannotations: \n  - type: note\n    text: Left：0–5 V给定等效为电流指令，经过斜率限制和一阶动态，再查二维转矩表并计算功率、温升和热降额。\n\nblock_type_descriptions: \n  TransferFcn: \"Implement continuous-time transfer function\"\n  MATLABFcn: \"Apply MATLAB function or expression to input (deprecated, use MATLAB Function)\"",
+    "rightStructure": "status: ok\nmodel: Detailed_Dual_Brake_Arresting\nscope: blk_34\ntoken_estimate: 993\nblocks: \n  interface: \n    Inport: \n      - id: blk_210 #u1\n        Name: currentCommand_A\n      - id: blk_211 #u2\n        Name: drumSpeed_radps\n    Outport: \n      - id: blk_227 #y1\n        Name: actualCurrent_A\n      - id: blk_228 #y2\n        Name: brakeTorque_Nm\n      - id: blk_229 #y3\n        Name: temperature_degC\n      - id: blk_230 #y4\n        Name: power_W\n      - id: blk_231 #y5\n        Name: commandVoltage_V\n  algorithm: \n    - id: blk_215\n      Name: Absolute_Speed\n      BlockType: Abs\n      derived_info: \n        expression: y1 = abs(u1) where u1=blk_211.y1\n    - id: blk_214\n      Name: Actual_Current_Limit\n      BlockType: Saturate\n      derived_info: \n        expression: \"y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_213.y1, LowerLimit=0, UpperLimit=P.controllerRatedCurrent_A\"\n    - id: blk_220\n      Name: Ambient_Temperature\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.ambientTemperature_degC\n    - id: blk_218\n      Name: Apply_Derating\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_216.y1, u2=blk_217.y1\"\n    - id: blk_225\n      Name: Brake_Temperature\n      BlockType: Integrator\n      derived_info: \n        expression: y1 = ∫u1 dt where u1=blk_224.y1\n    - id: blk_212\n      Name: Command_Slew_Limit\n      BlockType: RateLimiter\n      derived_info: \n        expression: \"y1 = ratelimit(u1, RisingSlewLimit, FallingSlewLimit) where u1=blk_210.y1, FallingSlewLimit=P.currentFallRate_Aps, RisingSlewLimit=P.currentRiseRate_Aps\"\n    - id: blk_222\n      Name: Cooling_Conductance\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_221.y1, Gain=1/P.brakeThermalResistance_KpW\"\n    - id: blk_213\n      Name: Current_Dynamics\n      BlockType: TransferFcn\n      derived_info: \n        expression: y1 = TransferFcn(u1) where u1=blk_212.y1\n    - id: blk_226\n      Name: Current_to_0_5V\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_212.y1, Gain=P.commandVoltageMax_V/P.controllerRatedCurrent_A\"\n    - id: blk_224\n      Name: Inverse_Thermal_Capacity\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_223.y1, Gain=1/P.brakeThermalCapacity_JpK\"\n    - id: blk_219\n      Name: Mechanical_Power\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_218.y1, u2=blk_215.y1\"\n    - id: blk_223\n      Name: Net_Heat_Flow\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 - u2 where u1=blk_219.y1, u2=blk_222.y1\"\n    - id: blk_217\n      Name: Temperature_Derating\n      BlockType: MATLABFcn\n      derived_info: \n        expression: y1 = MATLABFcn(u1) where u1=blk_225.y1\n    - id: blk_221\n      Name: Temperature_Rise\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 - u2 where u1=blk_225.y1, u2=blk_220.y1\"\n    - id: blk_216\n      Name: Torque_Map_2D\n      BlockType: \"Lookup_n-D\"\n      derived_info: \n        expression: \"y1 = Lookup_n-D(u1, u2) where u1=blk_214.y1, u2=blk_215.y1\"\nconnections: \n  - id: \"blk_225.y1 -> blk_229.u1,blk_221.u1,blk_217.u1\"\n  - id: \"blk_224.y1 -> blk_225.u1\"\n  - id: \"blk_222.y1 -> blk_223.u2\"\n  - id: \"blk_221.y1 -> blk_222.u1\"\n  - id: \"blk_218.y1 -> blk_228.u1,blk_219.u1\"\n  - id: \"blk_217.y1 -> blk_218.u2\"\n  - id: \"blk_226.y1 -> blk_231.u1\"\n  - id: \"blk_215.y1 -> blk_216.u2,blk_219.u2\"\n  - id: \"blk_211.y1 -> blk_215.u1\"\n  - id: \"blk_213.y1 -> blk_214.u1\"\n  - id: \"blk_220.y1 -> blk_221.u2\"\n  - id: \"blk_214.y1 -> blk_227.u1,blk_216.u1\"\n  - id: \"blk_210.y1 -> blk_212.u1\"\n  - id: \"blk_223.y1 -> blk_224.u1\"\n  - id: \"blk_216.y1 -> blk_218.u1\"\n  - id: \"blk_212.y1 -> blk_226.u1,blk_213.u1\"\n  - id: \"blk_219.y1 -> blk_230.u1,blk_223.u1\"\nannotations: \n  - type: note\n    text: Right：0–5 V给定等效为电流指令，经过斜率限制和一阶动态，再查二维转矩表并计算功率、温升和热降额。\n\nblock_type_descriptions: \n  TransferFcn: \"Implement continuous-time transfer function\"\n  MATLABFcn: \"Apply MATLAB function or expression to input (deprecated, use MATLAB Function)\""
+  },
+  {
+    "stage": 5,
+    "model": "Arresting_Advanced_Control",
+    "file": "D:\\masterdegree\\simulation\\simulink\\05_控制方法进阶\\02_模型与程序\\Arresting_Advanced_Control.slx",
+    "current_A": [
+      0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "speed_radps": [
+      0,
+      100,
+      250,
+      500,
+      800,
+      1256.6370614359173
+    ],
+    "torque_Nm": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375
+      ],
+      [
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75
+      ],
+      [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      [
+        2.25,
+        2.25,
+        2.25,
+        2.25,
+        2.25,
+        2.25
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "maxTorqueChangeAtFixedCurrent_Nm": 0,
+    "sweepCurrent_A": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "sweepSpeed_radps": [
+      0,
+      100,
+      250,
+      500,
+      800,
+      1256.6370614359173
+    ],
+    "sweepTorque_Nm": [
+      [
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75
+      ],
+      [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      [
+        2.25,
+        2.25,
+        2.25,
+        2.25,
+        2.25,
+        2.25
+      ]
+    ],
+    "leftStructure": "status: ok\nmodel: Arresting_Advanced_Control\nscope: blk_31\ntoken_estimate: 992\nblocks: \n  interface: \n    Inport: \n      - id: blk_187 #u1\n        Name: currentCommand_A\n      - id: blk_188 #u2\n        Name: drumSpeed_radps\n    Outport: \n      - id: blk_204 #y1\n        Name: actualCurrent_A\n      - id: blk_205 #y2\n        Name: brakeTorque_Nm\n      - id: blk_206 #y3\n        Name: temperature_degC\n      - id: blk_207 #y4\n        Name: power_W\n      - id: blk_208 #y5\n        Name: commandVoltage_V\n  algorithm: \n    - id: blk_192\n      Name: Absolute_Speed\n      BlockType: Abs\n      derived_info: \n        expression: y1 = abs(u1) where u1=blk_188.y1\n    - id: blk_191\n      Name: Actual_Current_Limit\n      BlockType: Saturate\n      derived_info: \n        expression: \"y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_190.y1, LowerLimit=0, UpperLimit=P.controllerRatedCurrent_A\"\n    - id: blk_197\n      Name: Ambient_Temperature\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.ambientTemperature_degC\n    - id: blk_195\n      Name: Apply_Derating\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_193.y1, u2=blk_194.y1\"\n    - id: blk_202\n      Name: Brake_Temperature\n      BlockType: Integrator\n      derived_info: \n        expression: y1 = ∫u1 dt where u1=blk_201.y1\n    - id: blk_189\n      Name: Command_Slew_Limit\n      BlockType: RateLimiter\n      derived_info: \n        expression: \"y1 = ratelimit(u1, RisingSlewLimit, FallingSlewLimit) where u1=blk_187.y1, FallingSlewLimit=P.currentFallRate_Aps, RisingSlewLimit=P.currentRiseRate_Aps\"\n    - id: blk_199\n      Name: Cooling_Conductance\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_198.y1, Gain=1/P.brakeThermalResistance_KpW\"\n    - id: blk_190\n      Name: Current_Dynamics\n      BlockType: TransferFcn\n      derived_info: \n        expression: y1 = TransferFcn(u1) where u1=blk_189.y1\n    - id: blk_203\n      Name: Current_to_0_5V\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_189.y1, Gain=P.commandVoltageMax_V/P.controllerRatedCurrent_A\"\n    - id: blk_201\n      Name: Inverse_Thermal_Capacity\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_200.y1, Gain=1/P.brakeThermalCapacity_JpK\"\n    - id: blk_196\n      Name: Mechanical_Power\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_195.y1, u2=blk_192.y1\"\n    - id: blk_200\n      Name: Net_Heat_Flow\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 - u2 where u1=blk_196.y1, u2=blk_199.y1\"\n    - id: blk_194\n      Name: Temperature_Derating\n      BlockType: MATLABFcn\n      derived_info: \n        expression: y1 = MATLABFcn(u1) where u1=blk_202.y1\n    - id: blk_198\n      Name: Temperature_Rise\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 - u2 where u1=blk_202.y1, u2=blk_197.y1\"\n    - id: blk_193\n      Name: Torque_Map_2D\n      BlockType: \"Lookup_n-D\"\n      derived_info: \n        expression: \"y1 = Lookup_n-D(u1, u2) where u1=blk_191.y1, u2=blk_192.y1\"\nconnections: \n  - id: \"blk_202.y1 -> blk_206.u1,blk_198.u1,blk_194.u1\"\n  - id: \"blk_199.y1 -> blk_200.u2\"\n  - id: \"blk_198.y1 -> blk_199.u1\"\n  - id: \"blk_195.y1 -> blk_205.u1,blk_196.u1\"\n  - id: \"blk_194.y1 -> blk_195.u2\"\n  - id: \"blk_193.y1 -> blk_195.u1\"\n  - id: \"blk_203.y1 -> blk_208.u1\"\n  - id: \"blk_192.y1 -> blk_193.u2,blk_196.u2\"\n  - id: \"blk_187.y1 -> blk_189.u1\"\n  - id: \"blk_201.y1 -> blk_202.u1\"\n  - id: \"blk_189.y1 -> blk_203.u1,blk_190.u1\"\n  - id: \"blk_196.y1 -> blk_207.u1,blk_200.u1\"\n  - id: \"blk_188.y1 -> blk_192.u1\"\n  - id: \"blk_190.y1 -> blk_191.u1\"\n  - id: \"blk_197.y1 -> blk_198.u2\"\n  - id: \"blk_191.y1 -> blk_204.u1,blk_193.u1\"\n  - id: \"blk_200.y1 -> blk_201.u1\"\nannotations: \n  - type: note\n    text: Left：0–5 V给定等效为电流指令，经过斜率限制和一阶动态，再查二维转矩表并计算功率、温升和热降额。\n\nblock_type_descriptions: \n  TransferFcn: \"Implement continuous-time transfer function\"\n  MATLABFcn: \"Apply MATLAB function or expression to input (deprecated, use MATLAB Function)\"",
+    "rightStructure": "status: ok\nmodel: Arresting_Advanced_Control\nscope: blk_34\ntoken_estimate: 992\nblocks: \n  interface: \n    Inport: \n      - id: blk_210 #u1\n        Name: currentCommand_A\n      - id: blk_211 #u2\n        Name: drumSpeed_radps\n    Outport: \n      - id: blk_227 #y1\n        Name: actualCurrent_A\n      - id: blk_228 #y2\n        Name: brakeTorque_Nm\n      - id: blk_229 #y3\n        Name: temperature_degC\n      - id: blk_230 #y4\n        Name: power_W\n      - id: blk_231 #y5\n        Name: commandVoltage_V\n  algorithm: \n    - id: blk_215\n      Name: Absolute_Speed\n      BlockType: Abs\n      derived_info: \n        expression: y1 = abs(u1) where u1=blk_211.y1\n    - id: blk_214\n      Name: Actual_Current_Limit\n      BlockType: Saturate\n      derived_info: \n        expression: \"y1 = clamp(u1, LowerLimit, UpperLimit) where u1=blk_213.y1, LowerLimit=0, UpperLimit=P.controllerRatedCurrent_A\"\n    - id: blk_220\n      Name: Ambient_Temperature\n      BlockType: Constant\n      derived_info: \n        expression: y1 = Value where Value=P.ambientTemperature_degC\n    - id: blk_218\n      Name: Apply_Derating\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_216.y1, u2=blk_217.y1\"\n    - id: blk_225\n      Name: Brake_Temperature\n      BlockType: Integrator\n      derived_info: \n        expression: y1 = ∫u1 dt where u1=blk_224.y1\n    - id: blk_212\n      Name: Command_Slew_Limit\n      BlockType: RateLimiter\n      derived_info: \n        expression: \"y1 = ratelimit(u1, RisingSlewLimit, FallingSlewLimit) where u1=blk_210.y1, FallingSlewLimit=P.currentFallRate_Aps, RisingSlewLimit=P.currentRiseRate_Aps\"\n    - id: blk_222\n      Name: Cooling_Conductance\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_221.y1, Gain=1/P.brakeThermalResistance_KpW\"\n    - id: blk_213\n      Name: Current_Dynamics\n      BlockType: TransferFcn\n      derived_info: \n        expression: y1 = TransferFcn(u1) where u1=blk_212.y1\n    - id: blk_226\n      Name: Current_to_0_5V\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_212.y1, Gain=P.commandVoltageMax_V/P.controllerRatedCurrent_A\"\n    - id: blk_224\n      Name: Inverse_Thermal_Capacity\n      BlockType: Gain\n      derived_info: \n        expression: \"y1 = Gain * u1 where u1=blk_223.y1, Gain=1/P.brakeThermalCapacity_JpK\"\n    - id: blk_219\n      Name: Mechanical_Power\n      BlockType: Product\n      derived_info: \n        expression: \"y1 = u1 * u2 where u1=blk_218.y1, u2=blk_215.y1\"\n    - id: blk_223\n      Name: Net_Heat_Flow\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 - u2 where u1=blk_219.y1, u2=blk_222.y1\"\n    - id: blk_217\n      Name: Temperature_Derating\n      BlockType: MATLABFcn\n      derived_info: \n        expression: y1 = MATLABFcn(u1) where u1=blk_225.y1\n    - id: blk_221\n      Name: Temperature_Rise\n      BlockType: Sum\n      derived_info: \n        expression: \"y1 = u1 - u2 where u1=blk_225.y1, u2=blk_220.y1\"\n    - id: blk_216\n      Name: Torque_Map_2D\n      BlockType: \"Lookup_n-D\"\n      derived_info: \n        expression: \"y1 = Lookup_n-D(u1, u2) where u1=blk_214.y1, u2=blk_215.y1\"\nconnections: \n  - id: \"blk_225.y1 -> blk_229.u1,blk_221.u1,blk_217.u1\"\n  - id: \"blk_224.y1 -> blk_225.u1\"\n  - id: \"blk_222.y1 -> blk_223.u2\"\n  - id: \"blk_221.y1 -> blk_222.u1\"\n  - id: \"blk_218.y1 -> blk_228.u1,blk_219.u1\"\n  - id: \"blk_217.y1 -> blk_218.u2\"\n  - id: \"blk_226.y1 -> blk_231.u1\"\n  - id: \"blk_215.y1 -> blk_216.u2,blk_219.u2\"\n  - id: \"blk_211.y1 -> blk_215.u1\"\n  - id: \"blk_213.y1 -> blk_214.u1\"\n  - id: \"blk_220.y1 -> blk_221.u2\"\n  - id: \"blk_214.y1 -> blk_227.u1,blk_216.u1\"\n  - id: \"blk_210.y1 -> blk_212.u1\"\n  - id: \"blk_223.y1 -> blk_224.u1\"\n  - id: \"blk_216.y1 -> blk_218.u1\"\n  - id: \"blk_212.y1 -> blk_226.u1,blk_213.u1\"\n  - id: \"blk_219.y1 -> blk_230.u1,blk_223.u1\"\nannotations: \n  - type: note\n    text: Right：0–5 V给定等效为电流指令，经过斜率限制和一阶动态，再查二维转矩表并计算功率、温升和热降额。\n\nblock_type_descriptions: \n  TransferFcn: \"Implement continuous-time transfer function\"\n  MATLABFcn: \"Apply MATLAB function or expression to input (deprecated, use MATLAB Function)\""
+  }
+]

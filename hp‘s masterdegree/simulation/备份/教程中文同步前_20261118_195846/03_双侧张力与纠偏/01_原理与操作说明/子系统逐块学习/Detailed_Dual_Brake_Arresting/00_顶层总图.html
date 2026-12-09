@@ -1,0 +1,542 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Detailed_Dual_Brake_Arresting：顶层各部件怎样组成闭环</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="detailed_dual_brake_arresting">Detailed_Dual_Brake_Arresting：顶层各部件怎样组成闭环</h1>
+<p>对应模型：<code>Detailed_Dual_Brake_Arresting.slx</code>；层级：<code>Detailed_Dual_Brake_Arresting</code>。本页依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Detailed_Dual_Brake_Arresting_1.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>按本页真实连接表从控制输入追到物理对象，再沿测量反馈返回控制器；顶层子系统只显示接口，内部细节请打开下方对应学习文件。01没有额外子系统，因此本页直接覆盖全部基本部件。</p>
+<pre><code class="language-text">01默认：I→KτI→张力→总阻力→−F/m→速度积分→位置积分；其他阶段按各子系统分工形成闭环。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>顶层</td>
+<td align="right">—</td>
+<td>顶层没有Inport/Outport接口</td>
+<td>信号来自常量、状态和子系统；参见逐块说明</td>
+</tr>
+</tbody>
+</table>
+<p>进入下一层：</p>
+<ul>
+<li><a href="Step01_UAV_Planar_Dynamics.md">Step01_UAV_Planar_Dynamics</a></li>
+<li><a href="Step02_Cable_Geometry.md">Step02_Cable_Geometry</a></li>
+<li><a href="Step03_Sensors.md">Step03_Sensors</a></li>
+<li><a href="Step04_Longitudinal_Reference.md">Step04_Longitudinal_Reference</a></li>
+<li><a href="Step05_Lateral_Guidance.md">Step05_Lateral_Guidance</a></li>
+<li><a href="Step06_Tension_Allocator.md">Step06_Tension_Allocator</a></li>
+<li><a href="Step07_Left_Tension_PI.md">Step07_Left_Tension_PI</a></li>
+<li><a href="Step08_Right_Tension_PI.md">Step08_Right_Tension_PI</a></li>
+<li><a href="Step09_Mode_Selector.md">Step09_Mode_Selector</a></li>
+<li><a href="Step10_Safety_Limiter.md">Step10_Safety_Limiter</a></li>
+<li><a href="Step11_Left_Brake_Actuator.md">Step11_Left_Brake_Actuator</a></li>
+<li><a href="Step12_Right_Brake_Actuator.md">Step12_Right_Brake_Actuator</a></li>
+<li><a href="Step13_Left_Cable_Drum.md">Step13_Left_Cable_Drum</a></li>
+<li><a href="Step14_Right_Cable_Drum.md">Step14_Right_Cable_Drum</a></li>
+<li><a href="Step15_Force_Resolution.md">Step15_Force_Resolution</a></li>
+<li><a href="Step16_Data_Logging.md">Step16_Data_Logging</a></li>
+</ul>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.controlMode</code></td>
+<td>2</td>
+<td>旧双侧模型控制模式：0恒流、1纵向闭环、2纵向闭环加差动纠偏。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="00_顶层总图_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-control_modesid-49">01. Control_Mode（SID 49）</h3>
+<p>类型：<code>Constant</code>。持续输出 P.controlMode；若表达式引用P，应修改参数函数并刷新本阶段START，而不是误改基础工作区。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：Control_Mode [out:1] → Step05_Lateral_Guidance [in:5]；Control_Mode [out:1] → Step09_Mode_Selector [in:1]；Control_Mode [out:1] → Step06_Tension_Allocator [in:8]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>P.controlMode</td>
+<td>2</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>inf</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-step01_uav_planar_dynamicssid-1">02. Step01_UAV_Planar_Dynamics（SID 1）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step15_Force_Resolution [out:3] → Step01_UAV_Planar_Dynamics [in:3]；Step15_Force_Resolution [out:1] → Step01_UAV_Planar_Dynamics [in:1]；Step15_Force_Resolution [out:2] → Step01_UAV_Planar_Dynamics [in:2]</p>
+<p>输出去向：Step01_UAV_Planar_Dynamics [out:3] → Step02_Cable_Geometry [in:3]；Step01_UAV_Planar_Dynamics [out:3] → Step03_Sensors [in:5]；Step01_UAV_Planar_Dynamics [out:3] → Step16_Data_Logging [in:2]；Step01_UAV_Planar_Dynamics [out:5] → Step02_Cable_Geometry [in:5]；Step01_UAV_Planar_Dynamics [out:5] → Step03_Sensors [in:7]；Step01_UAV_Planar_Dynamics [out:5] → Step16_Data_Logging [in:7]；Step01_UAV_Planar_Dynamics [out:5] → Step15_Force_Resolution [in:7]；Step01_UAV_Planar_Dynamics [out:7] → Step16_Data_Logging [in:4]；Step01_UAV_Planar_Dynamics [out:1] → Step03_Sensors [in:3]；Step01_UAV_Planar_Dynamics [out:1] → Step02_Cable_Geometry [in:1]；Step01_UAV_Planar_Dynamics [out:4] → Step02_Cable_Geometry [in:4]；Step01_UAV_Planar_Dynamics [out:4] → Step03_Sensors [in:6]；Step01_UAV_Planar_Dynamics [out:4] → Step16_Data_Logging [in:6]；Step01_UAV_Planar_Dynamics [out:2] → Step02_Cable_Geometry [in:2]；Step01_UAV_Planar_Dynamics [out:2] → Step03_Sensors [in:4]；Step01_UAV_Planar_Dynamics [out:2] → Step16_Data_Logging [in:5]；Step01_UAV_Planar_Dynamics [out:6] → Step16_Data_Logging [in:8]；Step01_UAV_Planar_Dynamics [out:6] → Step02_Cable_Geometry [in:6]；Step01_UAV_Planar_Dynamics [out:6] → Step03_Sensors [in:8]</p>
+<h3 id="03-step02_cable_geometrysid-4">03. Step02_Cable_Geometry（SID 4）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:3] → Step02_Cable_Geometry [in:3]；Step01_UAV_Planar_Dynamics [out:5] → Step02_Cable_Geometry [in:5]；Step01_UAV_Planar_Dynamics [out:1] → Step02_Cable_Geometry [in:1]；Step01_UAV_Planar_Dynamics [out:4] → Step02_Cable_Geometry [in:4]；Step01_UAV_Planar_Dynamics [out:2] → Step02_Cable_Geometry [in:2]；Step01_UAV_Planar_Dynamics [out:6] → Step02_Cable_Geometry [in:6]</p>
+<p>输出去向：Step02_Cable_Geometry [out:3] → Step13_Left_Cable_Drum [in:2]；Step02_Cable_Geometry [out:9] → Step06_Tension_Allocator [in:7]；Step02_Cable_Geometry [out:1] → Step13_Left_Cable_Drum [in:1]；Step02_Cable_Geometry [out:2] → Step14_Right_Cable_Drum [in:1]；Step02_Cable_Geometry [out:4] → Step14_Right_Cable_Drum [in:2]；Step02_Cable_Geometry [out:5] → Step06_Tension_Allocator [in:3]；Step02_Cable_Geometry [out:5] → Step15_Force_Resolution [in:3]；Step02_Cable_Geometry [out:6] → Step15_Force_Resolution [in:4]；Step02_Cable_Geometry [out:6] → Step06_Tension_Allocator [in:4]；Step02_Cable_Geometry [out:7] → Step06_Tension_Allocator [in:5]；Step02_Cable_Geometry [out:7] → Step15_Force_Resolution [in:5]；Step02_Cable_Geometry [out:8] → Step06_Tension_Allocator [in:6]；Step02_Cable_Geometry [out:8] → Step15_Force_Resolution [in:6]</p>
+<h3 id="04-step03_sensorssid-7">04. Step03_Sensors（SID 7）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:3] → Step03_Sensors [in:5]；Step01_UAV_Planar_Dynamics [out:5] → Step03_Sensors [in:7]；Step01_UAV_Planar_Dynamics [out:1] → Step03_Sensors [in:3]；Step01_UAV_Planar_Dynamics [out:4] → Step03_Sensors [in:6]；Step01_UAV_Planar_Dynamics [out:2] → Step03_Sensors [in:4]；Step01_UAV_Planar_Dynamics [out:6] → Step03_Sensors [in:8]；Step13_Left_Cable_Drum [out:1] → Step03_Sensors [in:1]；Step14_Right_Cable_Drum [out:1] → Step03_Sensors [in:2]</p>
+<p>输出去向：Step03_Sensors [out:1] → Step07_Left_Tension_PI [in:2]；Step03_Sensors [out:5] → Step04_Longitudinal_Reference [in:2]；Step03_Sensors [out:7] → Step05_Lateral_Guidance [in:3]；Step03_Sensors [out:2] → Step08_Right_Tension_PI [in:2]；Step03_Sensors [out:3] → Step04_Longitudinal_Reference [in:1]；Step03_Sensors [out:4] → Step05_Lateral_Guidance [in:1]；Step03_Sensors [out:6] → Step05_Lateral_Guidance [in:2]；Step03_Sensors [out:8] → Step05_Lateral_Guidance [in:4]</p>
+<h3 id="05-step04_longitudinal_referencesid-10">05. Step04_Longitudinal_Reference（SID 10）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step03_Sensors [out:5] → Step04_Longitudinal_Reference [in:2]；Step03_Sensors [out:3] → Step04_Longitudinal_Reference [in:1]</p>
+<p>输出去向：Step04_Longitudinal_Reference [out:3] → Step16_Data_Logging [in:1]；Step04_Longitudinal_Reference [out:2] → Step06_Tension_Allocator [in:1]；Step04_Longitudinal_Reference [out:1] → Step16_Data_Logging [in:3]</p>
+<h3 id="06-step05_lateral_guidancesid-13">06. Step05_Lateral_Guidance（SID 13）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step03_Sensors [out:7] → Step05_Lateral_Guidance [in:3]；Control_Mode [out:1] → Step05_Lateral_Guidance [in:5]；Step03_Sensors [out:4] → Step05_Lateral_Guidance [in:1]；Step03_Sensors [out:6] → Step05_Lateral_Guidance [in:2]；Step03_Sensors [out:8] → Step05_Lateral_Guidance [in:4]</p>
+<p>输出去向：Step05_Lateral_Guidance [out:1] → Step16_Data_Logging [in:21]；Step05_Lateral_Guidance [out:1] → Step06_Tension_Allocator [in:2]</p>
+<h3 id="07-step06_tension_allocatorsid-16">07. Step06_Tension_Allocator（SID 16）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step04_Longitudinal_Reference [out:2] → Step06_Tension_Allocator [in:1]；Step02_Cable_Geometry [out:9] → Step06_Tension_Allocator [in:7]；Step02_Cable_Geometry [out:5] → Step06_Tension_Allocator [in:3]；Step02_Cable_Geometry [out:6] → Step06_Tension_Allocator [in:4]；Step02_Cable_Geometry [out:7] → Step06_Tension_Allocator [in:5]；Step02_Cable_Geometry [out:8] → Step06_Tension_Allocator [in:6]；Control_Mode [out:1] → Step06_Tension_Allocator [in:8]；Step05_Lateral_Guidance [out:1] → Step06_Tension_Allocator [in:2]</p>
+<p>输出去向：Step06_Tension_Allocator [out:4] → Step16_Data_Logging [in:24]；Step06_Tension_Allocator [out:2] → Step08_Right_Tension_PI [in:1]；Step06_Tension_Allocator [out:2] → Step16_Data_Logging [in:12]；Step06_Tension_Allocator [out:1] → Step07_Left_Tension_PI [in:1]；Step06_Tension_Allocator [out:1] → Step16_Data_Logging [in:11]；Step06_Tension_Allocator [out:3] → Step16_Data_Logging [in:23]</p>
+<h3 id="08-step07_left_tension_pisid-19">08. Step07_Left_Tension_PI（SID 19）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step03_Sensors [out:1] → Step07_Left_Tension_PI [in:2]；Step06_Tension_Allocator [out:1] → Step07_Left_Tension_PI [in:1]</p>
+<p>输出去向：Step07_Left_Tension_PI [out:1] → Step09_Mode_Selector [in:2]</p>
+<h3 id="09-step08_right_tension_pisid-22">09. Step08_Right_Tension_PI（SID 22）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step06_Tension_Allocator [out:2] → Step08_Right_Tension_PI [in:1]；Step03_Sensors [out:2] → Step08_Right_Tension_PI [in:2]</p>
+<p>输出去向：Step08_Right_Tension_PI [out:1] → Step09_Mode_Selector [in:3]</p>
+<h3 id="10-step09_mode_selectorsid-25">10. Step09_Mode_Selector（SID 25）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Control_Mode [out:1] → Step09_Mode_Selector [in:1]；Step07_Left_Tension_PI [out:1] → Step09_Mode_Selector [in:2]；Step08_Right_Tension_PI [out:1] → Step09_Mode_Selector [in:3]</p>
+<p>输出去向：Step09_Mode_Selector [out:1] → Step10_Safety_Limiter [in:1]；Step09_Mode_Selector [out:2] → Step10_Safety_Limiter [in:2]</p>
+<h3 id="11-step10_safety_limitersid-28">11. Step10_Safety_Limiter（SID 28）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step13_Left_Cable_Drum [out:1] → Step10_Safety_Limiter [in:3]；Step13_Left_Cable_Drum [out:2] → Step10_Safety_Limiter [in:5]；Step14_Right_Cable_Drum [out:1] → Step10_Safety_Limiter [in:4]；Step14_Right_Cable_Drum [out:2] → Step10_Safety_Limiter [in:6]；Step11_Left_Brake_Actuator [out:3] → Step10_Safety_Limiter [in:7]；Step09_Mode_Selector [out:1] → Step10_Safety_Limiter [in:1]；Step09_Mode_Selector [out:2] → Step10_Safety_Limiter [in:2]；Step12_Right_Brake_Actuator [out:3] → Step10_Safety_Limiter [in:8]</p>
+<p>输出去向：Step10_Safety_Limiter [out:2] → Step12_Right_Brake_Actuator [in:1]；Step10_Safety_Limiter [out:1] → Step11_Left_Brake_Actuator [in:1]；Step10_Safety_Limiter [out:3] → Step16_Data_Logging [in:22]</p>
+<h3 id="12-step11_left_brake_actuatorsid-31">12. Step11_Left_Brake_Actuator（SID 31）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step13_Left_Cable_Drum [out:2] → Step11_Left_Brake_Actuator [in:2]；Step10_Safety_Limiter [out:1] → Step11_Left_Brake_Actuator [in:1]</p>
+<p>输出去向：Step11_Left_Brake_Actuator [out:5] → Step16_Data_Logging [in:25]；Step11_Left_Brake_Actuator [out:1] → Step16_Data_Logging [in:13]；Step11_Left_Brake_Actuator [out:3] → Step16_Data_Logging [in:17]；Step11_Left_Brake_Actuator [out:3] → Step10_Safety_Limiter [in:7]；Step11_Left_Brake_Actuator [out:2] → Step13_Left_Cable_Drum [in:3]</p>
+<h3 id="13-step12_right_brake_actuatorsid-34">13. Step12_Right_Brake_Actuator（SID 34）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step10_Safety_Limiter [out:2] → Step12_Right_Brake_Actuator [in:1]；Step14_Right_Cable_Drum [out:2] → Step12_Right_Brake_Actuator [in:2]</p>
+<p>输出去向：Step12_Right_Brake_Actuator [out:1] → Step16_Data_Logging [in:14]；Step12_Right_Brake_Actuator [out:2] → Step14_Right_Cable_Drum [in:3]；Step12_Right_Brake_Actuator [out:3] → Step16_Data_Logging [in:18]；Step12_Right_Brake_Actuator [out:3] → Step10_Safety_Limiter [in:8]；Step12_Right_Brake_Actuator [out:5] → Step16_Data_Logging [in:26]</p>
+<h3 id="14-step13_left_cable_drumsid-37">14. Step13_Left_Cable_Drum（SID 37）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step02_Cable_Geometry [out:3] → Step13_Left_Cable_Drum [in:2]；Step02_Cable_Geometry [out:1] → Step13_Left_Cable_Drum [in:1]；Step11_Left_Brake_Actuator [out:2] → Step13_Left_Cable_Drum [in:3]</p>
+<p>输出去向：Step13_Left_Cable_Drum [out:1] → Step15_Force_Resolution [in:1]；Step13_Left_Cable_Drum [out:1] → Step16_Data_Logging [in:9]；Step13_Left_Cable_Drum [out:1] → Step03_Sensors [in:1]；Step13_Left_Cable_Drum [out:1] → Step10_Safety_Limiter [in:3]；Step13_Left_Cable_Drum [out:2] → Step11_Left_Brake_Actuator [in:2]；Step13_Left_Cable_Drum [out:2] → Step16_Data_Logging [in:15]；Step13_Left_Cable_Drum [out:2] → Step10_Safety_Limiter [in:5]；Step13_Left_Cable_Drum [out:3] → Step16_Data_Logging [in:27]</p>
+<h3 id="15-step14_right_cable_drumsid-40">15. Step14_Right_Cable_Drum（SID 40）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step12_Right_Brake_Actuator [out:2] → Step14_Right_Cable_Drum [in:3]；Step02_Cable_Geometry [out:2] → Step14_Right_Cable_Drum [in:1]；Step02_Cable_Geometry [out:4] → Step14_Right_Cable_Drum [in:2]</p>
+<p>输出去向：Step14_Right_Cable_Drum [out:1] → Step03_Sensors [in:2]；Step14_Right_Cable_Drum [out:1] → Step16_Data_Logging [in:10]；Step14_Right_Cable_Drum [out:1] → Step10_Safety_Limiter [in:4]；Step14_Right_Cable_Drum [out:1] → Step15_Force_Resolution [in:2]；Step14_Right_Cable_Drum [out:2] → Step10_Safety_Limiter [in:6]；Step14_Right_Cable_Drum [out:2] → Step16_Data_Logging [in:16]；Step14_Right_Cable_Drum [out:2] → Step12_Right_Brake_Actuator [in:2]；Step14_Right_Cable_Drum [out:3] → Step16_Data_Logging [in:28]</p>
+<h3 id="16-step15_force_resolutionsid-43">16. Step15_Force_Resolution（SID 43）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step01_UAV_Planar_Dynamics [out:5] → Step15_Force_Resolution [in:7]；Step02_Cable_Geometry [out:5] → Step15_Force_Resolution [in:3]；Step13_Left_Cable_Drum [out:1] → Step15_Force_Resolution [in:1]；Step02_Cable_Geometry [out:6] → Step15_Force_Resolution [in:4]；Step02_Cable_Geometry [out:7] → Step15_Force_Resolution [in:5]；Step02_Cable_Geometry [out:8] → Step15_Force_Resolution [in:6]；Step14_Right_Cable_Drum [out:1] → Step15_Force_Resolution [in:2]</p>
+<p>输出去向：Step15_Force_Resolution [out:3] → Step01_UAV_Planar_Dynamics [in:3]；Step15_Force_Resolution [out:1] → Step01_UAV_Planar_Dynamics [in:1]；Step15_Force_Resolution [out:1] → Step16_Data_Logging [in:19]；Step15_Force_Resolution [out:2] → Step01_UAV_Planar_Dynamics [in:2]；Step15_Force_Resolution [out:2] → Step16_Data_Logging [in:20]</p>
+<h3 id="17-step16_data_loggingsid-46">17. Step16_Data_Logging（SID 46）</h3>
+<p>类型：<code>SubSystem</code>。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：Step04_Longitudinal_Reference [out:3] → Step16_Data_Logging [in:1]；Step01_UAV_Planar_Dynamics [out:3] → Step16_Data_Logging [in:2]；Step12_Right_Brake_Actuator [out:1] → Step16_Data_Logging [in:14]；Step15_Force_Resolution [out:1] → Step16_Data_Logging [in:19]；Step01_UAV_Planar_Dynamics [out:5] → Step16_Data_Logging [in:7]；Step01_UAV_Planar_Dynamics [out:7] → Step16_Data_Logging [in:4]；Step15_Force_Resolution [out:2] → Step16_Data_Logging [in:20]；Step01_UAV_Planar_Dynamics [out:4] → Step16_Data_Logging [in:6]；Step01_UAV_Planar_Dynamics [out:2] → Step16_Data_Logging [in:5]；Step01_UAV_Planar_Dynamics [out:6] → Step16_Data_Logging [in:8]；Step06_Tension_Allocator [out:4] → Step16_Data_Logging [in:24]；Step11_Left_Brake_Actuator [out:5] → Step16_Data_Logging [in:25]；Step11_Left_Brake_Actuator [out:1] → Step16_Data_Logging [in:13]；Step06_Tension_Allocator [out:2] → Step16_Data_Logging [in:12]；Step13_Left_Cable_Drum [out:1] → Step16_Data_Logging [in:9]；Step13_Left_Cable_Drum [out:2] → Step16_Data_Logging [in:15]；Step13_Left_Cable_Drum [out:3] → Step16_Data_Logging [in:27]；Step14_Right_Cable_Drum [out:1] → Step16_Data_Logging [in:10]；Step14_Right_Cable_Drum [out:2] → Step16_Data_Logging [in:16]；Step14_Right_Cable_Drum [out:3] → Step16_Data_Logging [in:28]；Step11_Left_Brake_Actuator [out:3] → Step16_Data_Logging [in:17]；Step04_Longitudinal_Reference [out:1] → Step16_Data_Logging [in:3]；Step05_Lateral_Guidance [out:1] → Step16_Data_Logging [in:21]；Step06_Tension_Allocator [out:1] → Step16_Data_Logging [in:11]；Step10_Safety_Limiter [out:3] → Step16_Data_Logging [in:22]；Step06_Tension_Allocator [out:3] → Step16_Data_Logging [in:23]；Step12_Right_Brake_Actuator [out:3] → Step16_Data_Logging [in:18]；Step12_Right_Brake_Actuator [out:5] → Step16_Data_Logging [in:26]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step04_Longitudinal_Reference [out:3]</td>
+<td>Step16_Data_Logging [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:3]</td>
+<td>Step02_Cable_Geometry [in:3]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:3]</td>
+<td>Step03_Sensors [in:5]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:3]</td>
+<td>Step16_Data_Logging [in:2]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:1]</td>
+<td>Step16_Data_Logging [in:14]</td>
+</tr>
+<tr>
+<td>Step04_Longitudinal_Reference [out:2]</td>
+<td>Step06_Tension_Allocator [in:1]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:3]</td>
+<td>Step01_UAV_Planar_Dynamics [in:3]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:1]</td>
+<td>Step01_UAV_Planar_Dynamics [in:1]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:1]</td>
+<td>Step16_Data_Logging [in:19]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:2]</td>
+<td>Step14_Right_Cable_Drum [in:3]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:3]</td>
+<td>Step13_Left_Cable_Drum [in:2]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:5]</td>
+<td>Step02_Cable_Geometry [in:5]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:5]</td>
+<td>Step03_Sensors [in:7]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:5]</td>
+<td>Step16_Data_Logging [in:7]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:5]</td>
+<td>Step15_Force_Resolution [in:7]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:7]</td>
+<td>Step16_Data_Logging [in:4]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:2]</td>
+<td>Step01_UAV_Planar_Dynamics [in:2]</td>
+</tr>
+<tr>
+<td>Step15_Force_Resolution [out:2]</td>
+<td>Step16_Data_Logging [in:20]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:1]</td>
+<td>Step03_Sensors [in:3]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:1]</td>
+<td>Step02_Cable_Geometry [in:1]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:4]</td>
+<td>Step02_Cable_Geometry [in:4]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:4]</td>
+<td>Step03_Sensors [in:6]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:4]</td>
+<td>Step16_Data_Logging [in:6]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:2]</td>
+<td>Step02_Cable_Geometry [in:2]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:2]</td>
+<td>Step03_Sensors [in:4]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:2]</td>
+<td>Step16_Data_Logging [in:5]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:6]</td>
+<td>Step16_Data_Logging [in:8]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:6]</td>
+<td>Step02_Cable_Geometry [in:6]</td>
+</tr>
+<tr>
+<td>Step01_UAV_Planar_Dynamics [out:6]</td>
+<td>Step03_Sensors [in:8]</td>
+</tr>
+<tr>
+<td>Step06_Tension_Allocator [out:4]</td>
+<td>Step16_Data_Logging [in:24]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:9]</td>
+<td>Step06_Tension_Allocator [in:7]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:1]</td>
+<td>Step13_Left_Cable_Drum [in:1]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:5]</td>
+<td>Step16_Data_Logging [in:25]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:1]</td>
+<td>Step07_Left_Tension_PI [in:2]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:2]</td>
+<td>Step14_Right_Cable_Drum [in:1]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:5]</td>
+<td>Step04_Longitudinal_Reference [in:2]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:4]</td>
+<td>Step14_Right_Cable_Drum [in:2]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:1]</td>
+<td>Step16_Data_Logging [in:13]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:7]</td>
+<td>Step05_Lateral_Guidance [in:3]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:5]</td>
+<td>Step06_Tension_Allocator [in:3]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:5]</td>
+<td>Step15_Force_Resolution [in:3]</td>
+</tr>
+<tr>
+<td>Step06_Tension_Allocator [out:2]</td>
+<td>Step08_Right_Tension_PI [in:1]</td>
+</tr>
+<tr>
+<td>Step06_Tension_Allocator [out:2]</td>
+<td>Step16_Data_Logging [in:12]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:1]</td>
+<td>Step15_Force_Resolution [in:1]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:1]</td>
+<td>Step16_Data_Logging [in:9]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:1]</td>
+<td>Step03_Sensors [in:1]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:1]</td>
+<td>Step10_Safety_Limiter [in:3]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:6]</td>
+<td>Step15_Force_Resolution [in:4]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:6]</td>
+<td>Step06_Tension_Allocator [in:4]</td>
+</tr>
+<tr>
+<td>Step10_Safety_Limiter [out:2]</td>
+<td>Step12_Right_Brake_Actuator [in:1]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:7]</td>
+<td>Step06_Tension_Allocator [in:5]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:7]</td>
+<td>Step15_Force_Resolution [in:5]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:8]</td>
+<td>Step06_Tension_Allocator [in:6]</td>
+</tr>
+<tr>
+<td>Step02_Cable_Geometry [out:8]</td>
+<td>Step15_Force_Resolution [in:6]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:2]</td>
+<td>Step11_Left_Brake_Actuator [in:2]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:2]</td>
+<td>Step16_Data_Logging [in:15]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:2]</td>
+<td>Step10_Safety_Limiter [in:5]</td>
+</tr>
+<tr>
+<td>Step13_Left_Cable_Drum [out:3]</td>
+<td>Step16_Data_Logging [in:27]</td>
+</tr>
+<tr>
+<td>Control_Mode [out:1]</td>
+<td>Step05_Lateral_Guidance [in:5]</td>
+</tr>
+<tr>
+<td>Control_Mode [out:1]</td>
+<td>Step09_Mode_Selector [in:1]</td>
+</tr>
+<tr>
+<td>Control_Mode [out:1]</td>
+<td>Step06_Tension_Allocator [in:8]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:1]</td>
+<td>Step03_Sensors [in:2]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:1]</td>
+<td>Step16_Data_Logging [in:10]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:1]</td>
+<td>Step10_Safety_Limiter [in:4]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:1]</td>
+<td>Step15_Force_Resolution [in:2]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:2]</td>
+<td>Step10_Safety_Limiter [in:6]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:2]</td>
+<td>Step16_Data_Logging [in:16]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:2]</td>
+<td>Step12_Right_Brake_Actuator [in:2]</td>
+</tr>
+<tr>
+<td>Step14_Right_Cable_Drum [out:3]</td>
+<td>Step16_Data_Logging [in:28]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:2]</td>
+<td>Step08_Right_Tension_PI [in:2]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:3]</td>
+<td>Step04_Longitudinal_Reference [in:1]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:4]</td>
+<td>Step05_Lateral_Guidance [in:1]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:3]</td>
+<td>Step16_Data_Logging [in:17]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:3]</td>
+<td>Step10_Safety_Limiter [in:7]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:6]</td>
+<td>Step05_Lateral_Guidance [in:2]</td>
+</tr>
+<tr>
+<td>Step03_Sensors [out:8]</td>
+<td>Step05_Lateral_Guidance [in:4]</td>
+</tr>
+<tr>
+<td>Step04_Longitudinal_Reference [out:1]</td>
+<td>Step16_Data_Logging [in:3]</td>
+</tr>
+<tr>
+<td>Step05_Lateral_Guidance [out:1]</td>
+<td>Step16_Data_Logging [in:21]</td>
+</tr>
+<tr>
+<td>Step05_Lateral_Guidance [out:1]</td>
+<td>Step06_Tension_Allocator [in:2]</td>
+</tr>
+<tr>
+<td>Step10_Safety_Limiter [out:1]</td>
+<td>Step11_Left_Brake_Actuator [in:1]</td>
+</tr>
+<tr>
+<td>Step06_Tension_Allocator [out:1]</td>
+<td>Step07_Left_Tension_PI [in:1]</td>
+</tr>
+<tr>
+<td>Step06_Tension_Allocator [out:1]</td>
+<td>Step16_Data_Logging [in:11]</td>
+</tr>
+<tr>
+<td>Step10_Safety_Limiter [out:3]</td>
+<td>Step16_Data_Logging [in:22]</td>
+</tr>
+<tr>
+<td>Step06_Tension_Allocator [out:3]</td>
+<td>Step16_Data_Logging [in:23]</td>
+</tr>
+<tr>
+<td>Step07_Left_Tension_PI [out:1]</td>
+<td>Step09_Mode_Selector [in:2]</td>
+</tr>
+<tr>
+<td>Step08_Right_Tension_PI [out:1]</td>
+<td>Step09_Mode_Selector [in:3]</td>
+</tr>
+<tr>
+<td>Step11_Left_Brake_Actuator [out:2]</td>
+<td>Step13_Left_Cable_Drum [in:3]</td>
+</tr>
+<tr>
+<td>Step09_Mode_Selector [out:1]</td>
+<td>Step10_Safety_Limiter [in:1]</td>
+</tr>
+<tr>
+<td>Step09_Mode_Selector [out:2]</td>
+<td>Step10_Safety_Limiter [in:2]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:3]</td>
+<td>Step16_Data_Logging [in:18]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:3]</td>
+<td>Step10_Safety_Limiter [in:8]</td>
+</tr>
+<tr>
+<td>Step12_Right_Brake_Actuator [out:5]</td>
+<td>Step16_Data_Logging [in:26]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>先看实际速度、位移、张力和命令，再进入造成变化的那一个子系统。</p>
+<p>建议一次只在软件副本改变一个参数：先使用默认参数运行一次，选一条信号从来源到日志完整追踪，不在第一次就同时改多个参数。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

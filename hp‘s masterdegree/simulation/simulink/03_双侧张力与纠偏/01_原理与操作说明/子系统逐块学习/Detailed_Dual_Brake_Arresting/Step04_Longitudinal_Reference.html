@@ -1,0 +1,425 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step04_Longitudinal_Reference</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="step04_longitudinal_reference">纵向速度与力参考（Step04_Longitudinal_Reference）：按剩余距离生成纵向目标</h1>
+<p>对应模型：<code>Detailed_Dual_Brake_Arresting.slx</code>；层级：<code>Detailed_Dual_Brake_Arresting/Step04_Longitudinal_Reference</code>。中文名称、配图和模块连接说明于2026-11-18同步更新，参数值已与当前模型核对。本页原参数快照依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/Detailed_Dual_Brake_Arresting_5.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>读取质心纵向位置（x）和速度；先减初始位置得到非负行程，按剩余距离生成速度包线。名义减速力扣除滚阻后加速度误差修正，最后限制到允许纵向力；低速释放时清零力要求。</p>
+<pre><code class="language-text">vref=v0·sqrt(max(1−行程/S,0))；Fref=clip(m·a_nom−Frr+Kv(v−vref),0,Fmax)。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="_1">本模块与上层其他部件的实际连接</h2>
+<p>下面按父层模型中的实际连线列出接口，端口编号用于和模型核对。</p>
+<table>
+<thead>
+<tr>
+<th>来源部件</th>
+<th align="right">输出口</th>
+<th>接收部件</th>
+<th align="right">输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纵向速度与力参考</td>
+<td align="right">3</td>
+<td>仿真信号记录</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>纵向速度与力参考</td>
+<td align="right">2</td>
+<td>左右张力分配</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>传感器滤波与采样</td>
+<td align="right">5</td>
+<td>纵向速度与力参考</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>传感器滤波与采样</td>
+<td align="right">3</td>
+<td>纵向速度与力参考</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>纵向速度与力参考</td>
+<td align="right">1</td>
+<td>仿真信号记录</td>
+<td align="right">3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td align="right">1</td>
+<td>纵向位置测量（xMeasured_m）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输入</td>
+<td align="right">2</td>
+<td>纵向速度测量（vxMeasured_mps）</td>
+<td>由父层连线提供；内部去向见连接表</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>参考纵向速度（speedReference_mps）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">2</td>
+<td>纵向力参考（longitudinalForceReference_N）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">3</td>
+<td>拦阻行程（travel_m）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P.gravity_mps2</code></td>
+<td>9.80665</td>
+<td>重力加速度，单位m/s²；用于滚阻和以g为单位的指标换算。</td>
+</tr>
+<tr>
+<td><code>P.initialCGX_m</code></td>
+<td>0.5991777208527442</td>
+<td>根据初始偏航与尾钩力臂确定质心纵向初位置，使尾钩位于接索横跨线。</td>
+</tr>
+<tr>
+<td><code>P.initialSpeed_mps</code></td>
+<td>20</td>
+<td>接索初始纵向速度，单位m/s；决定初始动能和参考停车轨迹。</td>
+</tr>
+<tr>
+<td><code>P.longitudinalForceMax_N</code></td>
+<td>75</td>
+<td>纵向制动力参考上限，单位N；防止速度外层提出过大的制动要求。</td>
+</tr>
+<tr>
+<td><code>P.mass_kg</code></td>
+<td>20</td>
+<td>无人机质量，单位kg；在动力学中把合力换算为加速度。</td>
+</tr>
+<tr>
+<td><code>P.nominalDeceleration_mps2</code></td>
+<td>2</td>
+<td>名义减速度的正幅值，单位m/s²；由v0²/(2×停车距离)计算；右侧计算表达式在下一物理行继续。</td>
+</tr>
+<tr>
+<td><code>P.rollingResistanceCoeff</code></td>
+<td>0.012</td>
+<td>无量纲滚动阻力系数；当前为待滑行试验辨识的工程假设。</td>
+</tr>
+<tr>
+<td><code>P.speedFeedbackGain_Nspm</code></td>
+<td>5</td>
+<td>纵向速度误差转成制动力修正的增益，单位N·s/m。</td>
+</tr>
+<tr>
+<td><code>P.stopSpeedThreshold_mps</code></td>
+<td>0.05</td>
+<td>低速释放及滚阻使能门限，单位m/s；03/05在纵向速度（vx）大于此值时施加滚阻，与0.10m/s停车统计阈值不同。</td>
+</tr>
+<tr>
+<td><code>P.targetStopDistance_m</code></td>
+<td>100</td>
+<td>参考停车距离，单位m；用于距离速度包线和名义减速度计算。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Step04_Longitudinal_Reference_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-xmeasured_msid-95">01. 纵向位置测量（xMeasured_m）（SID 95）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 1；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：纵向位置测量（xMeasured_m） [out:1] → 按端口打包输入（Pack） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-vxmeasured_mpssid-96">02. 纵向速度测量（vxMeasured_mps）（SID 96）</h3>
+<p>类型：输入接口（<code>Inport</code>）。本层输入接口，端口号 2；数值由上层实际连线提供，本块不产生控制计算。</p>
+<p>输入来源：接口/常量/标签/封装块，当前层没有显式输入连线；按块类型和上层接口解释，不能推断为信号值为0。</p>
+<p>输出去向：纵向速度测量（vxMeasured_mps） [out:1] → 按端口打包输入（Pack） [in:2]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-distance_based_profilesid-98">03. 按距离生成速度包线（Distance_Based_Profile）（SID 98）</h3>
+<p>类型：调用MATLAB函数（<code>MATLABFcn</code>）。执行 arrest_reference_manager(u,arresting_model_data('双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）'))；方块不是空壳，实际几何/分配/保护逻辑位于对应.m文件，见本页函数展开。</p>
+<p>输入来源：按端口打包输入（Pack） [out:1] → 按距离生成速度包线（Distance_Based_Profile） [in:1]</p>
+<p>输出去向：按距离生成速度包线（Distance_Based_Profile） [out:1] → 拆分信号（Unpack） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>MATLABFcn</td>
+<td>arrest_reference_manager(u,arresting_model_data('双侧张力与纠偏模型（Detailed_Dual_Brake_Arresting）'))</td>
+<td>运行时表达式，输入到来后才计算</td>
+</tr>
+<tr>
+<td>OutputDimensions</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-packsid-97">04. 按端口打包输入（Pack）（SID 97）</h3>
+<p>类型：信号打包（<code>Mux</code>）。按输入端口1、2、3…的顺序组成向量；后续函数u(k)与这个顺序逐项对应。</p>
+<p>输入来源：纵向速度测量（vxMeasured_mps） [out:1] → 按端口打包输入（Pack） [in:2]；纵向位置测量（xMeasured_m） [out:1] → 按端口打包输入（Pack） [in:1]</p>
+<p>输出去向：按端口打包输入（Pack） [out:1] → 按距离生成速度包线（Distance_Based_Profile） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-unpacksid-99">05. 拆分信号（Unpack）（SID 99）</h3>
+<p>类型：信号拆分（<code>Demux</code>）。按Outputs=3 将向量拆分为端口；顺序错位会把不同单位的信号接错。</p>
+<p>输入来源：按距离生成速度包线（Distance_Based_Profile） [out:1] → 拆分信号（Unpack） [in:1]</p>
+<p>输出去向：拆分信号（Unpack） [out:3] → 拦阻行程（travel_m） [in:1]；拆分信号（Unpack） [out:2] → 纵向力参考（longitudinalForceReference_N） [in:1]；拆分信号（Unpack） [out:1] → 参考纵向速度（speedReference_mps） [in:1]</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outputs</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-speedreference_mpssid-100">06. 参考纵向速度（speedReference_mps）（SID 100）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：拆分信号（Unpack） [out:1] → 参考纵向速度（speedReference_mps） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-longitudinalforcereference_nsid-101">07. 纵向力参考（longitudinalForceReference_N）（SID 101）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 2；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：拆分信号（Unpack） [out:2] → 纵向力参考（longitudinalForceReference_N） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-travel_msid-102">08. 拦阻行程（travel_m）（SID 102）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 3；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：拆分信号（Unpack） [out:3] → 拦阻行程（travel_m） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按距离生成速度包线（Distance_Based_Profile） [out:1]</td>
+<td>拆分信号（Unpack） [in:1]</td>
+</tr>
+<tr>
+<td>纵向速度测量（vxMeasured_mps） [out:1]</td>
+<td>按端口打包输入（Pack） [in:2]</td>
+</tr>
+<tr>
+<td>纵向位置测量（xMeasured_m） [out:1]</td>
+<td>按端口打包输入（Pack） [in:1]</td>
+</tr>
+<tr>
+<td>拆分信号（Unpack） [out:3]</td>
+<td>拦阻行程（travel_m） [in:1]</td>
+</tr>
+<tr>
+<td>拆分信号（Unpack） [out:2]</td>
+<td>纵向力参考（longitudinalForceReference_N） [in:1]</td>
+</tr>
+<tr>
+<td>拆分信号（Unpack） [out:1]</td>
+<td>参考纵向速度（speedReference_mps） [in:1]</td>
+</tr>
+<tr>
+<td>按端口打包输入（Pack） [out:1]</td>
+<td>按距离生成速度包线（Distance_Based_Profile） [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7">7. 函数内部展开</h2>
+<p>下列是当前配套源程序，行尾中文注释说明每步作用。u(k)等位置必须先对照上游Mux的端口顺序；P来自本模型工作区，不能拿别的阶段P来解释。</p>
+<h3 id="arrest_reference_managerm">arrest_reference_manager.m</h3>
+<p><a href="../../../02_模型与参数/arrest_reference_manager.m">在程序目录打开源码</a></p>
+<pre><code class="language-matlab">function y = arrest_reference_manager(u,P) % 从纵向位置与速度生成距离速度包线、制动力参考和行程。
+%ARREST_REFERENCE_MANAGER Distance-based speed and braking-force reference.
+% u = [xCG vx].  A constant-deceleration speed envelope is used.
+xTravel = max(u(1)-P.initialCGX_m,0); % 由质心纵坐标减初始位置得到行程m，负值截为0，使速度包线从接索起点开始计算。
+vx = max(u(2),0); % 读取纵向速度m/s并把负数截为0，当前参考管理只处理向前滑跑与停车。
+remainingRatio = max(1-xTravel/P.targetStopDistance_m,0); % 将剩余停车距离除以目标距离形成无量纲比例；超过目标距离后置0，避免后续平方根出现负数。
+vRef = P.initialSpeed_mps*sqrt(remainingRatio); % 计算或保存按距离包线计算的参考纵向速度，单位m/s。
+
+rollingForce = P.rollingResistanceCoeff*P.mass_kg*P.gravity_mps2; % 计算或保存滚动阻力幅值，单位N。
+feedforwardForce = P.mass_kg*P.nominalDeceleration_mps2-rollingForce; % 计算或保存名义减速需求扣除滚阻后的制动力前馈，单位N。
+feedbackForce = P.speedFeedbackGain_Nspm*(vx-vRef); % 计算或保存实际速度相对包线速度产生的制动力修正，单位N。
+forceRef = min(max(feedforwardForce+feedbackForce,0), ... % 取最小值或施加上界，具体含义由当前指标或限幅上下文确定；结果保存为纵向制动力参考正幅值，单位N；经过0和最大力限制。
+    P.longitudinalForceMax_N); % 完成纵向制动力上限裁剪；上一行max已将下界限制为0，避免提出负的制动幅值。
+if vx &lt;= P.stopSpeedThreshold_mps % 判断“vx &lt;= P.stopSpeedThreshold_mps”；只有条件成立才执行随后的这一分支，用于从纵向位置与速度生成距离速度包线、制动力参考和行程。
+    forceRef = 0; % 计算或保存纵向制动力参考正幅值，单位N；经过0和最大力限制。
+end % 结束当前条件分支的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+y = [vRef forceRef xTravel]; % 输出[距离速度参考m/s,纵向制动力正幅值N,相对纵向行程m]，供根层控制与日志使用。
+end % 结束当前从纵向位置与速度生成距离速度包线、制动力参考和行程的语句块；返回上一层流程，不额外产生控制信号或数值状态。
+</code></pre>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>观察实际速度相对距离包线偏高时制动力要求如何增加；Fref是正幅值，后续分配时才赋予负纵向位置（x）方向。</p>
+<p>建议一次只在软件副本改变一个参数：只修改目标停车距离，比较包线和制动力需求；不能仅改一个派生字段后假定所有量已同步重算。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

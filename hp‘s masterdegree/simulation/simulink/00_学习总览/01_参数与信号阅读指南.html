@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01_参数与信号阅读指南</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1080px;margin:36px auto;padding:0 24px;line-height:1.8;color:#243247}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:8px}th{background:#edf2f7}img{max-width:100%}pre{overflow:auto;background:#f4f6f8;padding:14px}</style></head><body><h1 id="_1">最新模型的参数、信号与验算阅读指南</h1>
+<p>更新：2026-10-21。沿用上一版01→04→03→05的学习顺序；02保留为论文尺度速度环参考。先读本页，再按各阶段原有章节学习。</p>
+<h2 id="1">1. 参数如何从代码进入模型</h2>
+<pre><code class="language-text">本阶段参数函数 → arresting_model_init → 本模型工作区P（05另有C）
+                                            ↓
+                             常量、增益、初值、解释执行函数、S函数
+                                            ↓
+                                    模型输出 → 指标与曲线
+</code></pre>
+<p>不同模型都可使用名称P，但它们位于各自的模型工作区。基础工作区是MATLAB命令窗口的变量区；模型工作区属于某一个SLX。现在修改基础工作区P，不会自动改动已打开模型的参数。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>物理参数入口</th>
+<th>质量字段</th>
+<th>初速字段</th>
+<th>控制对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>const_current_arrest_params</td>
+<td>P.mass_kg</td>
+<td>P.initialSpeed_mps</td>
+<td>恒流、理想对称双侧质点</td>
+</tr>
+<tr>
+<td>02</td>
+<td>em_arresting_params</td>
+<td>P.Ma</td>
+<td>P.V0</td>
+<td>论文尺度卷筒速度PI/PID</td>
+</tr>
+<tr>
+<td>03</td>
+<td>detailed_arresting_params</td>
+<td>P.mass_kg</td>
+<td>P.initialSpeed_mps</td>
+<td>双侧张力、索路和平面运动</td>
+</tr>
+<tr>
+<td>04</td>
+<td>em_arresting_20kg_params</td>
+<td>P.Ma</td>
+<td>P.V0</td>
+<td>20kg卷筒速度PI/PID</td>
+</tr>
+<tr>
+<td>05</td>
+<td>advanced_params及本分类内detailed_arresting_params</td>
+<td>P.mass_kg</td>
+<td>P.initialSpeed_mps</td>
+<td>六方法共用03物理对象，C选择算法</td>
+</tr>
+</tbody>
+</table>
+<p>01的AHB-3参考额定电流0.75 A，与03/05的AHB-3M参考额定电流0.4 A属于不同参考参数集；不能仅因为都是20kg工况便互换。02/04采用理想转矩接口，也不能把其中的转矩值当成03/05的电流。</p>
+<p>打开SLX时，PostLoadFcn从模型所在文件夹加载默认参数；按Run或更新图时，InitFcn仅补齐缺失参数。这个区别保证仿真临时覆盖不会被初始化重新改回默认值。START入口会主动刷新模型工作区，因此修改参数函数后再次运行对应START即可。</p>
+<p><code>arresting_model_data</code>使03/05的解释执行函数显式取得所属模型的P；这些块原来会在运行时读取基础工作区，仅修复普通常量块不足以隔离参数。05的放索量（S）函数P/C来自其对话参数，每个实例另有独立Dwork控制状态。</p>
+<h2 id="2">2. 正确修改一个参数</h2>
+<p>先保存同阶段参数文件，再运行该阶段START，最后运行比较程序。日常学习无需重建模型。修改源参数后，参数函数会重新计算它定义的派生量；若在已生成的结构P上临时修改一项，需要自己同步重算受影响的派生量。</p>
+<p>临时仿真用SimulationInput指定目标模型工作区，例如在01程序目录：</p>
+<pre><code class="language-matlab">P = const_current_arrest_params(); % 取得01参数及其派生常数
+P.constantCurrent_A = 0.8*P.constantCurrent_A; % 只改变本次试验的实际电流
+in = Simulink.SimulationInput('ConstCurrent_Arrest_20kg'); % 指定运行模型
+in = in.setVariable('P',P,'Workspace',in.ModelName); % 覆盖本模型工作区，不是基础工作区
+out = sim(in); % 运行并取得日志；结束后恢复模型原来的参数
+</code></pre>
+<p>该例故意不重算P.tensionPerSide_N等名义派生字段，因此应从out.tension_left_N读取这次真实仿真的张力。当前验证值为电流0.37646404 A、张力15.0585616 N。永久修改设计目标则应修改参数函数，让派生字段一起更新。</p>
+<h2 id="3-01">3. 01手算与模型逐块对应</h2>
+<p>默认m=20kg、v0=20m/s、目标时间10s、μ=0.012、g=9.80665m/s²、卷筒半径0.1m，传动比和效率均为1。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>计算</th>
+<th align="right">默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名义减速度</td>
+<td>a=v0/t</td>
+<td align="right">2m/s²</td>
+</tr>
+<tr>
+<td>总阻力</td>
+<td>ma</td>
+<td align="right">40N</td>
+</tr>
+<tr>
+<td>滚阻</td>
+<td>μmg</td>
+<td align="right">2.353596N</td>
+</tr>
+<tr>
+<td>两侧制动力</td>
+<td>ma−μmg</td>
+<td align="right">37.646404N</td>
+</tr>
+<tr>
+<td>每侧张力</td>
+<td>(ma−μmg)/2</td>
+<td align="right">18.823202N</td>
+</tr>
+<tr>
+<td>每台制动器转矩</td>
+<td>T×半径/(传动比×效率)</td>
+<td align="right">1.8823202N·m</td>
+</tr>
+<tr>
+<td>转矩电流系数</td>
+<td>3N·m/0.75A</td>
+<td align="right">4N·m/A</td>
+</tr>
+<tr>
+<td>每侧电流</td>
+<td>转矩/转矩电流系数</td>
+<td align="right">0.47058005A</td>
+</tr>
+<tr>
+<td>初始动能</td>
+<td>mv0²/2</td>
+<td align="right">4000J</td>
+</tr>
+<tr>
+<td>理论零速距离</td>
+<td>v0²/(2a)</td>
+<td align="right">100m</td>
+</tr>
+</tbody>
+</table>
+<p>01按首次v≤0.01m/s记录停车；解析阈值时刻为9.995s，实际取求解器第一个满足条件的样本，所以记录约9.9953s。它与理论零速10s并不矛盾。能量图由功率对时间积分获得，只积分到阈值前的运动样本，严格核算时还应保留末样本剩余动能，不能要求有限阈值下的耗散能恰好等于4000J。</p>
+<h2 id="4-0305">4. 03/05的伸长量与张力</h2>
+<pre><code class="language-text">几何索长l − 初始索长l0 − 卷筒放索量s = 伸长量e（m）
+索长变化率lDot − 卷筒表面速度r×omega = 伸长速度eDot（m/s）
+刚度k×e + 阻尼c×eDot → 非负及数值上限裁剪 → 张力T（N）
+</code></pre>
+<p>左右Cable_Drum第4输出索伸长（extension_m）现在来自索伸长（Cable_Extension）。它与第1输出索张力（tension_N）分别代表m和N，不能互换；e可为负，表示几何上存在松弛余量，而张力经过只受拉处理保持非负。当前Kelvin–Voigt与数值裁剪仍是简化模型，不等同于完整松弛索接触模型。</p>
+<p>根层28路保存仿真日志（sim_data）仍保留既有通道顺序，其中27～28是左右放索量s，并没有新增索伸长（extension_m）通道。查看伸长量应进入左右索卷筒子系统观察第4输出，不能把已有放索日志重新命名为伸长量。05第1日志为相对行程，控制器输入第3项仍是质心绝对纵向位置（x）；MPC构造状态时会减去P.initialCGX_m。</p>
+<h2 id="5">5. 评价口径逐阶段确认</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>停车统计阈值</th>
+<th>速度误差口径与阅读要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>0.01m/s</td>
+<td>对照匀减速解析解及功—能平衡</td>
+</tr>
+<tr>
+<td>02</td>
+<td>1m/s（脚本中定义）</td>
+<td>原版按记录样本均值计算RMSE；峰均比的峰值与均值区间见脚本</td>
+</tr>
+<tr>
+<td>03</td>
+<td>P.stopDetectionSpeed_mps=0.10m/s</td>
+<td>三模式比较；P.stopSpeedThreshold_mps=0.05m/s用于释放和滚阻使能，不能混为停车统计阈值</td>
+</tr>
+<tr>
+<td>04</td>
+<td>P.stopThreshold=0.10m/s</td>
+<td>运动区间时间加权RMSE，减速度只统计运动样本</td>
+</tr>
+<tr>
+<td>05</td>
+<td>P.stopDetectionSpeed_mps=0.10m/s</td>
+<td>时间加权RMSE；速度比较基准为记录的距离速度包线，不是MPC目标函数值</td>
+</tr>
+</tbody>
+</table>
+<p>01/02/03保留旧版“未达阈值时使用末样本索引”的分支；03另外有stoppedWithinSimulation标记。改成无法停车的工况时，应先检查末速度与停车标记，不能将末样本时间解读为真实停车。04/05未停车时明确返回false与NaN。03的部分最大横偏/偏航指标统计全记录，05相应指标统计至停车判据，跨阶段比较时要先统一区间。</p>
+<p>MPC硬约束作用于参考幅值和变化率；真实张力、横偏、偏航仍需单独查看。改变P后比较鲁棒性，应保留名义C；若主动重新设计C，则属于重新整定对比。</p>
+<h2 id="6">6. 本次检查在哪里</h2>
+<p>总目录“90_检查与历史记录/01_最新教学验算”集中保存本次回归日志、静态检查、独立公式验算与总结。旧的代码注释记录、参数修复记录和35工况历史记录保留用于追溯；以各记录注明的运行范围区分本次与历史检查。</p></body></html>

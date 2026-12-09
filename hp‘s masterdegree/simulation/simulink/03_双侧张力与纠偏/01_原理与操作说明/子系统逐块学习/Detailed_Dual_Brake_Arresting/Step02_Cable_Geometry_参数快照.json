@@ -1,0 +1,10 @@
+{
+  "P": {
+    "anchorX_m": 0,
+    "geometryEpsilon_m": 0.0001,
+    "hookBehindCG_m": 0.6,
+    "leftAnchorY_m": 5,
+    "rightAnchorY_m": -5
+  },
+  "C": {}
+}

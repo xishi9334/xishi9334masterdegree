@@ -1,0 +1,10 @@
+status: ok
+model: Arresting_Advanced_Control
+scope: root
+created:
+  control: blk_358
+  demux: blk_363
+  diag: blk_364
+  measure: blk_357
+  term: blk_366
+  travel: blk_365

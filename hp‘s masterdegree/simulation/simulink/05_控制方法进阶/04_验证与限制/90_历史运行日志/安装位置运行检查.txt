@@ -1,0 +1,32 @@
+Control method 2: 增益调度PI
+Control method 5: 约束MPC
+    Method      Label      Stopped    StopTime_s    StopDistance_m    PeakTension_N    CapturePeakTension_N    PeakDeceleration_mps2    MaxAbsLateral_m    StopLateral_m    MaxAbsYaw_deg    StopYaw_deg    SpeedRMSE_mps    TensionRMSE_N    PeakCurrent_A    CurrentSaturation_s    FaultDuration_s    PeakAllocationError_N    PeakReferenceRate_Nps    MpcSolves    MpcFailures    MpcMeanSolve_ms    MpcMaxSolve_ms    MpcMaxSlack    MpcMaxConstraintViolation    Finite    NonnegativeTension    CurrentBounds    ReferenceBounds
+    ______    _________    _______    __________    ______________    _____________    ____________________    _____________________    _______________    _____________    _____________    ___________    _____________    _____________    _____________    ___________________    _______________    _____________________    _____________________    _________    ___________    _______________    ______________    ___________    _________________________    ______    __________________    _____________    _______________
+
+      5       "约束MPC"     true        10.888          100.65           41.733               41.733                  2.5435                0.5014           0.022698          5.5484          1.7868          0.49125           3.164           0.34547                0                    0                  37.464                     80                 240            0             5.4126             93.457        2.1613e-06                 0                true            true                true              true      
+
+
+当前学习阶段：01_恒流动力学入门
+参数入口：const_current_arrest_params.m
+说明：D:\masterdegree\simulation\simulink\01_恒流动力学入门\01_原理与操作说明\00_本阶段学习步骤.md
+已重新载入本阶段参数P。修改参数文件后，请再次运行本阶段START入口。
+不同阶段共用变量名P，切换后请通过对应入口重新运行，不要直接混用。
+
+当前学习阶段：02_论文PI与PID对比
+参数入口：em_arresting_params.m
+说明：D:\masterdegree\simulation\simulink\02_论文PI与PID对比\01_原理与操作说明\00_本阶段学习步骤.md
+已重新载入本阶段参数P。修改参数文件后，请再次运行本阶段START入口。
+不同阶段共用变量名P，切换后请通过对应入口重新运行，不要直接混用。
+
+当前学习阶段：03_双侧张力与纠偏
+参数入口：detailed_arresting_params.m
+说明：D:\masterdegree\simulation\simulink\03_双侧张力与纠偏\01_原理与操作说明\00_本阶段学习步骤.md
+已重新载入本阶段参数P。修改参数文件后，请再次运行本阶段START入口。
+不同阶段共用变量名P，切换后请通过对应入口重新运行，不要直接混用。
+
+当前学习阶段：04_20kg_PI与PID对比
+参数入口：em_arresting_20kg_params.m
+说明：D:\masterdegree\simulation\simulink\04_20kg_PI与PID对比\01_原理与操作说明\00_本阶段学习步骤.md
+已重新载入本阶段参数P。修改参数文件后，请再次运行本阶段START入口。
+不同阶段共用变量名P，切换后请通过对应入口重新运行，不要直接混用。
+INSTALLED_ADVANCED_OK: total entry, MPC run, 240 successful QPs; stages01-04 still open correctly

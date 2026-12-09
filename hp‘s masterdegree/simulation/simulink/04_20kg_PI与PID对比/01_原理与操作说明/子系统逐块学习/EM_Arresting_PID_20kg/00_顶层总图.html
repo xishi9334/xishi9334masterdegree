@@ -1,0 +1,521 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>00_顶层总图</title><style>body{font-family:'Microsoft YaHei',sans-serif;max-width:1180px;margin:32px auto;padding:0 24px;line-height:1.85;color:#223247}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;table-layout:auto}td,th{border:1px solid #cbd5e1;padding:8px;overflow-wrap:anywhere;vertical-align:top}th{background:#edf2f7}img{max-width:100%;border:1px solid #dce3ed}pre{overflow:auto;background:#f4f6f8;padding:14px}h2{border-bottom:1px solid #cbd5e1;margin-top:36px}code{overflow-wrap:anywhere}</style></head><body><h1 id="20kgpidem_arresting_pid_20kg">20kg的PID模型（EM_Arresting_PID_20kg）：顶层各部件怎样组成闭环</h1>
+<p>对应模型：<code>EM_Arresting_PID_20kg.slx</code>；层级：20kg的PID模型（<code>EM_Arresting_PID_20kg</code>）。中文名称、配图和模块连接说明于2026-11-18同步更新，参数值已与当前模型核对。本页原参数快照依据2026-11-04磁盘模型、正式参数函数及模型工作区读取，不依赖旧版示意图。</p>
+<p><a href="../00_从这里开始.md">返回本阶段索引</a></p>
+<h2 id="1">1. 怎样对着模型学习</h2>
+<p>从阶段根目录运行START入口后，按层级名称打开对应模块。先读下一节的计算链，再对照图片认块，最后按第5节逐个检查输入、计算与参数。修改参数函数后重新运行START刷新；本页数值为本次读取的默认值，临时SimulationInput覆盖另算。</p>
+<p><img alt="实际模型内部方块图" src="图片/EM_Arresting_PID_20kg_1.png" /></p>
+<p>图片中文字较小时，可直接打开原图或在Simulink缩放；下面的块名、SID和连接表提供可搜索对应关系。</p>
+<h2 id="2">2. 内部运行顺序与方程</h2>
+<p>按本页真实连接表从控制输入追到物理对象，再沿测量反馈返回控制器；顶层子系统只显示接口，内部细节请打开下方对应学习文件。01没有额外子系统，因此本页直接覆盖全部基本部件。</p>
+<pre><code class="language-text">01默认：I→KτI→张力→总阻力→−F/m→速度积分→位置积分；其他阶段按各子系统分工形成闭环。
+</code></pre>
+<p>连续子系统的状态随求解器积分，反馈回路并非按屏幕从左至右逐块执行一次；离散控制器则在采样时刻更新。图中位置是显示布局，实际关系以端口和连线为准。</p>
+<h2 id="_1">大模块怎样共同完成拦阻</h2>
+<p>连续物理模型由求解器推进状态，控制器在指定采样时刻更新。阅读时沿“状态 → 参考 → 命令 → 力矩 → 张力 → 合力 → 新状态”追踪因果关系。屏幕上的块位置用于显示层级，块之间的端口与信号定义决定实际计算关系。</p>
+<p>“参考生成与速度控制”读取“一维拦阻动力学”输出的位置、速度及卷筒状态，按剩余距离形成飞机参考速度，再通过索路几何转换成参考卷筒转速。前馈补偿名义运动需求，PI反馈修正卷筒转速误差，PID版本另加入测量转速的滤波微分，最终输出限幅后的命令力矩。</p>
+<p>“一维拦阻动力学”同时计算索的几何增长、卷筒放索、索张力模态及飞机减速。力矩先影响卷筒转动，卷筒放索改变索的伸长，伸长影响张力，张力的纵向投影再影响飞机运动。由此产生新的位置和速度，再返回控制器。比较PI和PID时，应同时追踪命令力矩、实际张力、卷筒速度与飞机速度。</p>
+<h2 id="3">3. 输入输出接口</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">端口</th>
+<th>名称</th>
+<th>来源或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输出</td>
+<td align="right">1</td>
+<td>纵向位置（x_m）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">2</td>
+<td>飞机纵向速度（Va_mps）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">3</td>
+<td>参考纵向速度（VaRef_mps）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">4</td>
+<td>索张力（Tension_N）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">5</td>
+<td>飞机加速度（Accel_mps2）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">6</td>
+<td>制动力矩（Torque_Nm）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">7</td>
+<td>卷筒角速度（Omega_rps）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">8</td>
+<td>参考卷筒角速度（OmegaRef_rps）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">9</td>
+<td>索伸长（Extension_m）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">10</td>
+<td>放索量（Payout_m）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">11</td>
+<td>前馈力矩（FeedforwardTorque_Nm）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">12</td>
+<td>反馈力矩（FeedbackTorque_Nm）</td>
+<td>由内部上游计算；父层可继续反馈、驱动物理对象或记录</td>
+</tr>
+</tbody>
+</table>
+<p>进入下一层：</p>
+<ul>
+<li><a href="Arresting_Plant.md">一维拦阻动力学（Arresting_Plant）</a></li>
+<li><a href="Reference_Controller.md">参考生成与速度控制（Reference_Controller）</a></li>
+</ul>
+<h2 id="4">4. 参数是什么、现在是多少</h2>
+<p>本节每个值来自本模型工作区。详细块参数见下一节；P/C字段不是运行中测得的状态。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前默认值</th>
+<th>物理含义/源码说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本层未直接引用P/C</td>
+<td>—</td>
+<td>内部状态或数学常数见下节块参数；子系统参数见各自学习页</td>
+</tr>
+</tbody>
+</table>
+<p><a href="00_顶层总图_参数快照.json">完整参数矩阵快照</a>。方程和表面参数仍可能是待辨识假设，数值存在不代表已经实测。</p>
+<h2 id="5">5. 每个方块具体做什么</h2>
+<h3 id="01-arresting_plantsid-14">01. 一维拦阻动力学（Arresting_Plant）（SID 14）</h3>
+<p>类型：子系统（<code>SubSystem</code>）。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：参考生成与速度控制（Reference_Controller） [out:2] → 一维拦阻动力学（Arresting_Plant） [in:2]；参考生成与速度控制（Reference_Controller） [out:1] → 一维拦阻动力学（Arresting_Plant） [in:1]</p>
+<p>输出去向：一维拦阻动力学（Arresting_Plant） [out:3] → 放索量（Payout_m） [in:1]；一维拦阻动力学（Arresting_Plant） [out:8] → 索伸长（Extension_m） [in:1]；一维拦阻动力学（Arresting_Plant） [out:7] → 飞机加速度（Accel_mps2） [in:1]；一维拦阻动力学（Arresting_Plant） [out:6] → 索张力（Tension_N） [in:1]；一维拦阻动力学（Arresting_Plant） [out:5] → 参考生成与速度控制（Reference_Controller） [in:4]；一维拦阻动力学（Arresting_Plant） [out:4] → 参考生成与速度控制（Reference_Controller） [in:3]；一维拦阻动力学（Arresting_Plant） [out:4] → 卷筒角速度（Omega_rps） [in:1]；一维拦阻动力学（Arresting_Plant） [out:2] → 参考生成与速度控制（Reference_Controller） [in:2]；一维拦阻动力学（Arresting_Plant） [out:2] → 飞机纵向速度（Va_mps） [in:1]；一维拦阻动力学（Arresting_Plant） [out:1] → 参考生成与速度控制（Reference_Controller） [in:1]；一维拦阻动力学（Arresting_Plant） [out:1] → 纵向位置（x_m） [in:1]</p>
+<h3 id="02-reference_controllersid-1">02. 参考生成与速度控制（Reference_Controller）（SID 1）</h3>
+<p>类型：子系统（<code>SubSystem</code>）。封装子系统；该方块的详细运行逻辑另有对应学习页，顶层本块只负责端口接口。</p>
+<p>输入来源：一维拦阻动力学（Arresting_Plant） [out:5] → 参考生成与速度控制（Reference_Controller） [in:4]；一维拦阻动力学（Arresting_Plant） [out:4] → 参考生成与速度控制（Reference_Controller） [in:3]；一维拦阻动力学（Arresting_Plant） [out:2] → 参考生成与速度控制（Reference_Controller） [in:2]；一维拦阻动力学（Arresting_Plant） [out:1] → 参考生成与速度控制（Reference_Controller） [in:1]</p>
+<p>输出去向：参考生成与速度控制（Reference_Controller） [out:5] → 反馈力矩（FeedbackTorque_Nm） [in:1]；参考生成与速度控制（Reference_Controller） [out:4] → 前馈力矩（FeedforwardTorque_Nm） [in:1]；参考生成与速度控制（Reference_Controller） [out:6] → 参考卷筒角速度（OmegaRef_rps） [in:1]；参考生成与速度控制（Reference_Controller） [out:3] → 参考纵向速度（VaRef_mps） [in:1]；参考生成与速度控制（Reference_Controller） [out:2] → 一维拦阻动力学（Arresting_Plant） [in:2]；参考生成与速度控制（Reference_Controller） [out:1] → 一维拦阻动力学（Arresting_Plant） [in:1]；参考生成与速度控制（Reference_Controller） [out:1] → 制动力矩（Torque_Nm） [in:1]</p>
+<h3 id="03-x_msid-27">03. 纵向位置（x_m）（SID 27）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 1；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：一维拦阻动力学（Arresting_Plant） [out:1] → 纵向位置（x_m） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04-va_mpssid-28">04. 飞机纵向速度（Va_mps）（SID 28）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 2；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：一维拦阻动力学（Arresting_Plant） [out:2] → 飞机纵向速度（Va_mps） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-varef_mpssid-29">05. 参考纵向速度（VaRef_mps）（SID 29）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 3；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：参考生成与速度控制（Reference_Controller） [out:3] → 参考纵向速度（VaRef_mps） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>3</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-tension_nsid-30">06. 索张力（Tension_N）（SID 30）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 4；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：一维拦阻动力学（Arresting_Plant） [out:6] → 索张力（Tension_N） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>4</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-accel_mps2sid-31">07. 飞机加速度（Accel_mps2）（SID 31）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 5；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：一维拦阻动力学（Arresting_Plant） [out:7] → 飞机加速度（Accel_mps2） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>5</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-torque_nmsid-32">08. 制动力矩（Torque_Nm）（SID 32）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 6；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：参考生成与速度控制（Reference_Controller） [out:1] → 制动力矩（Torque_Nm） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>6</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-omega_rpssid-33">09. 卷筒角速度（Omega_rps）（SID 33）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 7；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：一维拦阻动力学（Arresting_Plant） [out:4] → 卷筒角速度（Omega_rps） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>7</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-omegaref_rpssid-34">10. 参考卷筒角速度（OmegaRef_rps）（SID 34）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 8；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：参考生成与速度控制（Reference_Controller） [out:6] → 参考卷筒角速度（OmegaRef_rps） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>8</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-extension_msid-35">11. 索伸长（Extension_m）（SID 35）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 9；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：一维拦阻动力学（Arresting_Plant） [out:8] → 索伸长（Extension_m） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>9</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-payout_msid-90">12. 放索量（Payout_m）（SID 90）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 10；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：一维拦阻动力学（Arresting_Plant） [out:3] → 放索量（Payout_m） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>10</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-feedforwardtorque_nmsid-91">13. 前馈力矩（FeedforwardTorque_Nm）（SID 91）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 11；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：参考生成与速度控制（Reference_Controller） [out:4] → 前馈力矩（FeedforwardTorque_Nm） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>11</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-feedbacktorque_nmsid-92">14. 反馈力矩（FeedbackTorque_Nm）（SID 92）</h3>
+<p>类型：输出接口（<code>Outport</code>）。本层输出接口，端口号 12；数值来自下面列出的上游块，供父层连接或记录。</p>
+<p>输入来源：参考生成与速度控制（Reference_Controller） [out:5] → 反馈力矩（FeedbackTorque_Nm） [in:1]</p>
+<p>输出去向：本层没有显式去向；若为Outport则到父层继续，若为Goto则经标签路由。其他类型需在实际模型确认是否属于保留/未使用输出。</p>
+<table>
+<thead>
+<tr>
+<th>块参数</th>
+<th>表达式/设定</th>
+<th>解析结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port</td>
+<td>12</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+<tr>
+<td>SampleTime</td>
+<td>-1</td>
+<td>字面设定或块内部规则，不是另一个待加载变量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 用连线把上面的运算串起来</h2>
+<table>
+<thead>
+<tr>
+<th>上游块与输出口</th>
+<th>下游块与输入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考生成与速度控制（Reference_Controller） [out:5]</td>
+<td>反馈力矩（FeedbackTorque_Nm） [in:1]</td>
+</tr>
+<tr>
+<td>参考生成与速度控制（Reference_Controller） [out:4]</td>
+<td>前馈力矩（FeedforwardTorque_Nm） [in:1]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:3]</td>
+<td>放索量（Payout_m） [in:1]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:8]</td>
+<td>索伸长（Extension_m） [in:1]</td>
+</tr>
+<tr>
+<td>参考生成与速度控制（Reference_Controller） [out:6]</td>
+<td>参考卷筒角速度（OmegaRef_rps） [in:1]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:7]</td>
+<td>飞机加速度（Accel_mps2） [in:1]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:6]</td>
+<td>索张力（Tension_N） [in:1]</td>
+</tr>
+<tr>
+<td>参考生成与速度控制（Reference_Controller） [out:3]</td>
+<td>参考纵向速度（VaRef_mps） [in:1]</td>
+</tr>
+<tr>
+<td>参考生成与速度控制（Reference_Controller） [out:2]</td>
+<td>一维拦阻动力学（Arresting_Plant） [in:2]</td>
+</tr>
+<tr>
+<td>参考生成与速度控制（Reference_Controller） [out:1]</td>
+<td>一维拦阻动力学（Arresting_Plant） [in:1]</td>
+</tr>
+<tr>
+<td>参考生成与速度控制（Reference_Controller） [out:1]</td>
+<td>制动力矩（Torque_Nm） [in:1]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:5]</td>
+<td>参考生成与速度控制（Reference_Controller） [in:4]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:4]</td>
+<td>参考生成与速度控制（Reference_Controller） [in:3]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:4]</td>
+<td>卷筒角速度（Omega_rps） [in:1]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:2]</td>
+<td>参考生成与速度控制（Reference_Controller） [in:2]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:2]</td>
+<td>飞机纵向速度（Va_mps） [in:1]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:1]</td>
+<td>参考生成与速度控制（Reference_Controller） [in:1]</td>
+</tr>
+<tr>
+<td>一维拦阻动力学（Arresting_Plant） [out:1]</td>
+<td>纵向位置（x_m） [in:1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 运行时怎样判断自己看懂了</h2>
+<p>先看实际速度、位移、张力和命令，再进入造成变化的那一个子系统。</p>
+<p>建议一次只在软件副本改变一个参数：先使用默认参数运行一次，选一条信号从来源到日志完整追踪，不在第一次就同时改多个参数。</p>
+<p>自查：能否说出输入顺序与单位？能否指出哪个块保存状态、哪个只作代数运算？能否从一个输出反向找到来源？能否解释限幅前后差值和参数改变后的趋势？若这些仍不清楚，先沿第6节的一条完整通路逐块读，不必一次理解全部闭环。</p></body></html>

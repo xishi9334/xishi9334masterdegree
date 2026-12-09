@@ -4,3 +4,7 @@
 
 - [调研](hp%E2%80%98s%20masterdegree/%E8%B0%83%E7%A0%94/) · 固定翼无人机短距着陆拦阻技术综述
 - [simulation](hp%E2%80%98s%20masterdegree/simulation/) · 仿真工程备份下载入口
+
+## 本地工程
+
+[hp‘s masterdegree](hp%E2%80%98s%20masterdegree/)包含调研、开题、实物搭建、仿真工程、本科毕设及本地备份文件。超过普通 Git 单文件大小限制的文件通过 Git LFS 保存，按原目录检出。

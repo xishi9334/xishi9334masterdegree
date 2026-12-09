@@ -1,0 +1,46 @@
+{
+  "review_date": "2026-11-25",
+  "decision": "Suitable for data acquisition in the experiment, subject to installed channel and sensor compatibility plus on-site acceptance",
+  "user_confirmed": {
+    "speed_controlled_motor_and_drum_available": true,
+    "existing_handheld_force_gauge_reported_range": "20 kg; assumed kgf-equivalent pending unit check",
+    "existing_handheld_force_gauge_computer_export": false,
+    "relevant_sensor_or_input_module_available": true
+  },
+  "not_yet_confirmed": [
+    "Installed DH8302 input card and specific sensor model",
+    "Sensor range, rated bridge excitation, sensitivity and dynamic bandwidth",
+    "Actual current monitor and speed measurement interface",
+    "DHDAS live connection and local raw-data export format",
+    "Output card, DC command compatibility and hard real-time loop performance"
+  ],
+  "recommended_acquisition": {
+    "force_channel": "DC bridge or conditioned differential DC voltage",
+    "command_monitor": "Actual controller AI voltage; IEPE disabled",
+    "current_monitor": "Compatible monitored or isolated conditioned signal",
+    "speed": "Compatible tachometer/counter interface or calibrated voltage speed signal",
+    "initial_fast_sample_rate_target_Sps_per_channel": 5000,
+    "sample_rate_note": "Use an actually supported rate, synchronous clock, verified anti-aliasing and adequate sensor chain bandwidth"
+  },
+  "verification_state": {
+    "document_and_interface_review": "completed",
+    "specific_device_connected": false,
+    "on_site_channel_calibration": false,
+    "on_site_sync_and_export_acceptance": false,
+    "physical_brake_experiment": false
+  },
+  "sources": [
+    {
+      "title": "DH8302 product document V1.0, supplier archive",
+      "url": "https://www.octsources.com/upload/files/product/20241024/17297532492558430.pdf",
+      "relevant_printed_pages": "1-8",
+      "scope": "Documented input classes, recording and optional interfaces; not proof of the user's installed configuration"
+    },
+    {
+      "title": "An Experimental Investigation on the Dynamic Response of Buried RC Pipes Induced by Falling Impact",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857617/",
+      "relevant_sections": "3.1 and 3.2",
+      "scope": "Primary experimental evidence of DH8302 quarter-bridge and full-bridge sensor acquisition"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "P": {
+    "lateralForceMax_N": 12,
+    "lateralPositionGain_Npm": 8,
+    "lateralVelocityGain_Nspm": 10,
+    "yawAngleGain_NpRad": 4,
+    "yawRateGain_NspRad": 3
+  },
+  "C": {}
+}
