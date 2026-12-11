@@ -1,0 +1,52 @@
+# AEDT Workflow MCP
+
+面向 Windows 上的 Ansys Electronics Desktop。通过 stdio 提供 19 个工具，默认连接 `127.0.0.1:50051` 上已启动的 AEDT 2024 R1。
+
+| 操作 | 工具 |
+| --- | --- |
+| 会话 | `status`、`connect_aedt`、`disconnect_aedt` |
+| 工程和设计 | `list_projects`、`list_designs`、`new_project`、`open_project`、`save_project`、`create_design`、`inspect_design` |
+| 参数和几何 | `set_variable`、`create_box`、`create_cylinder` |
+| Maxwell 3D 静磁分析 | `create_air_region`、`assign_face_current`、`create_static_setup`、`create_linear_sweep`、`solve_setup`、`export_static_field` |
+
+设计创建覆盖 Maxwell 3D 的 Magnetostatic、EddyCurrent、Transient 和 HFSS 的 DrivenModal。完整的专用建模、激励和场导出流程适用于 Maxwell 3D 静磁分析。`solve_setup` 也可以运行已经配置好的分析或 Optimetrics 设置。扫参成功以 AEDT 求解调用返回值为准，普通分析另检查是否有可读解。
+
+## 接入 Codex
+
+本机已有上一版 PyAEDT-MCP 的虚拟环境时，可直接使用 `codex_aedt_workflow.toml` 的 Python 路径。将 `[mcp_servers.aedt_workflow]` 配置段加入 Codex 配置并重启客户端。解压到其他目录时，修改其中的脚本和工作目录路径。
+
+新建环境时，使用 Python 3.12–3.14。在本目录执行以下 PowerShell 命令，随后将配置中的 `command` 指向新环境的 `python.exe`。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe aedt_workflow_mcp.py doctor
+```
+
+在装有 AEDT 的 Windows 主机上启动 gRPC。以下示例使用 `ANSYSEM_ROOT241`，如果安装位置由其他方式配置，可改用实际 `ansysedt.exe` 路径。
+
+```powershell
+& "$env:ANSYSEM_ROOT241\ansysedt.exe" -grpcsrv 50051
+```
+
+MCP 连接前核对端口与 AEDT 进程对应关系。若启动的是 `-ng` 模式，应给 `connect_aedt` 传入 `non_graphical=true`。修改端口时，应使 AEDT 启动参数、MCP 配置和测试脚本一致。2024 R1 使用本机非加密 gRPC，操作目标固定为 `127.0.0.1`。
+
+## 验证
+
+以下命令中的 `<python>` 使用配置对应的 Python 可执行文件。`doctor` 分别检查环境变量指向的可执行文件、Windows 回环套接字以及端口连通性。`--protocol-only` 只检查 MCP 握手、工具发现和 `status`。
+
+```text
+<python> -B -m unittest -v test_aedt_workflow
+<python> -B aedt_workflow_mcp.py doctor
+<python> -B smoke_aedt.py --protocol-only
+<python> -B smoke_aedt.py --model-only
+<python> -B smoke_aedt.py
+```
+
+完整算例创建一个带随机名称的新工程，包含铜导体、空气域、两个方向相反的端面电流和自适应设置。求解后，工作目录中应出现 `.aedt` 工程和一个非空的 `*_B.fld` 场文件。算例用于验证接口连通性，未设置磁场数值验收公差。
+
+工程在被 `new_project` 创建或由 `open_project` 显式打开后，方可通过本次 MCP 会话编辑。编辑现有工程前可将工程副本放入工作目录。`save_project` 会保存已选文件，导出工具要求新文件名。`disconnect_aedt` 会释放 Python 连接，并保留 AEDT 及其中打开的工程。
+
+几何坐标可用 `"10mm"` 这类带单位的表达式，纯数值使用当前模型长度单位。Optimetrics 的起止值及步长使用变量的单位。场采样点固定输入米。工程、设计和设置名称应从查询结果中选取。
+
+参考项目为 [Ansys 官方 PyAEDT-MCP](https://github.com/ansys/pyaedt-mcp) 和 [LaplaceYoung 的 AEDT MCP](https://github.com/LaplaceYoung/ansys-aedt-mcp)。静磁算例的电流边界依据 [Ansys Maxwell 静磁场说明](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/Subsystems/Maxwell/Content/MagnetostaticFieldCalculation.htm)。
