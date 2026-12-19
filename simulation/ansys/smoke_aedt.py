@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import os
 from pathlib import Path
 import sys
 from uuid import uuid4
@@ -17,7 +18,9 @@ async def run_smoke(args):
     transport = StdioTransport(command=sys.executable, args=[
         "-B", "-u", str(local / "aedt_workflow_mcp.py"), "serve", "--workspace", str(args.workspace.resolve()),
         "--version", args.version, "--port", str(args.port),
-    ])
+    ], env={key: value for key, value in os.environ.items()
+            if key.startswith(("ANSYSEM_ROOT", "ANSYSEMSV_ROOT", "AWP_ROOT"))
+            or key in {"ANSYSLMD_LICENSE_FILE", "ANSYSLI_SERVERS"}})
     async with Client(transport, timeout=900, init_timeout=45) as client:
         async def call(tool, **params):
             response = await client.call_tool(tool, params)

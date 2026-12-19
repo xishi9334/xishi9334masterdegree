@@ -104,7 +104,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result["face_id"], 42)
         app.assign_current.assert_called_once_with([42], amplitude="Idrive", swap_direction=True, name="CurrentOut")
 
-    def test_export_passes_metres_and_preserves_existing_output(self):
+    def test_export_converts_metres_and_preserves_existing_output(self):
         app = self.application.return_value
         app.setup_names = ["Setup1"]
         app.get_setup.return_value.is_solved = True
@@ -113,18 +113,30 @@ class WorkflowTests(unittest.TestCase):
         def export(quantity, **kwargs):
             self.assertEqual(quantity, "B")
             self.assertTrue(kwargs["export_in_si_system"])
-            self.assertEqual(Path(kwargs["sample_points_file"]).read_text(), "Unit=m\n0.003 0.0 0.01\n")
-            Path(kwargs["output_file"]).write_bytes(b"test field data")
+            self.assertEqual(Path(kwargs["sample_points_file"]).read_text(), expected)
+            Path(kwargs["output_file"]).write_bytes(data)
             return True
 
         app.post.export_field_file.side_effect = export
         with patch.object(self.workflow, "_app", return_value=app):
-            args = ("Project", "Static", "Setup1", "out.fld", [(0.003, 0.0, 0.01)])
-            result = self.workflow.export_static_field(*args)
-            with self.assertRaises(FileExistsError):
-                self.workflow.export_static_field(*args)
+            data = b'Vector data "<Bx,By,Bz>"\n0.003 0.0 0.01 1e-4 2e-4 0\n'
+            for unit, coords in [("mm", "3.0 0.0 10.0"), ("meter", "0.003 0.0 0.01"),
+                                 ("cm", "0.3 0.0 1.0"), ("m", "0.003 0.0 0.01")]:
+                app.modeler.model_units = unit
+                expected = f"Unit={unit}\n{coords}\n"
+                args = ("Project", "Static", "Setup1", f"{unit}.fld", [(0.003, 0.0, 0.01)])
+                result = self.workflow.export_static_field(*args)
+                with self.assertRaises(FileExistsError):
+                    self.workflow.export_static_field(*args)
+                self.assertEqual((self.root / f"{unit}.fld").read_bytes(), data)
+            for data in [b"3e-6 0 1e-5 1 2 3", b"0.003 0 0.01 NaN 0 0", b"# empty"]:
+                with self.assertRaises(RuntimeError):
+                    self.workflow.export_static_field(*args[:3], "bad.fld", args[4])
+                self.assertFalse((self.root / "bad.fld").exists())
+            app.modeler.model_units = "unsupported"
+            with self.assertRaises(ValueError):
+                self.workflow.export_static_field(*args[:3], "bad.fld", args[4])
         self.assertEqual(result["sample_points"], 1)
-        self.assertEqual((self.root / "out.fld").read_bytes(), b"test field data")
         self.assertEqual(list(self.root.glob("aedt_export_*")), [])
 
 

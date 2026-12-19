@@ -1,0 +1,10 @@
+# Merge this entry into the client configuration and restart the client.
+# If the package is moved, update the script and workspace paths.
+[mcp_servers.aedt_workflow]
+command = 'D:\repos\xishi9334masterdegree\simulation\ansys\.venv\Scripts\python.exe'
+args = ['-B', '-u', 'D:\repos\xishi9334masterdegree\simulation\ansys\aedt_workflow_mcp.py', 'serve', '--workspace', 'D:\repos\xishi9334masterdegree\simulation\ansys\workspace', '--version', '2024.2', '--port', '50051']
+startup_timeout_sec = 45
+tool_timeout_sec = 900
+
+[mcp_servers.aedt_workflow.env]
+ANSYSEM_ROOT242 = 'D:\Program Files\AnsysEM\v242\Win64'

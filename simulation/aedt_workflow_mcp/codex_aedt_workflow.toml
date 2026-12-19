@@ -1,7 +1,0 @@
-# Merge this entry into the client configuration and restart the client.
-# If the package is moved, update the script and workspace paths.
-[mcp_servers.aedt_workflow]
-command = 'D:\ai\coedx\skills\PyAEDT-MCP\.venv\Scripts\python.exe'
-args = ['-B', '-u', 'D:\ai\coedx\masterdegree\tools\aedt_workflow_mcp\aedt_workflow_mcp.py', 'serve', '--workspace', 'D:\ai\coedx\masterdegree\tools\aedt_workflow_mcp\workspace', '--version', '2024.1', '--port', '50051']
-startup_timeout_sec = 45
-tool_timeout_sec = 900

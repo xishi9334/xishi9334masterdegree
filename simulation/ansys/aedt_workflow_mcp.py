@@ -8,6 +8,7 @@ from functools import wraps
 from importlib.metadata import PackageNotFoundError, version
 import json
 import logging
+import math
 import os
 from pathlib import Path
 import socket
@@ -19,7 +20,7 @@ from pydantic import Field, StringConstraints
 
 
 HOST = "127.0.0.1"
-DEFAULT_VERSION = "2024.1"
+DEFAULT_VERSION = "2024.2"
 DEFAULT_PORT = 50051
 LOG = logging.getLogger(__name__)
 
@@ -115,6 +116,30 @@ def require_file(path):
     if not path.is_file() or not path.stat().st_size:
         raise RuntimeError(f"AEDT did not produce a nonempty file at {path}.")
     return {"file": str(path), "bytes": path.stat().st_size}
+
+
+def verify_field_points(path, requested):
+    """Check SI coordinates before publishing the staged vector field."""
+    count = 0
+    with path.open(encoding="utf-8-sig") as stream:
+        for line in stream:
+            line = line.strip()
+            if not line or line.startswith(("Vector data", "#", "Unit=")):
+                continue
+            try:
+                row = tuple(map(float, line.split()))
+            except ValueError as exc:
+                raise RuntimeError(f"Invalid field data at sample {count + 1}.") from exc
+            if len(row) != 6 or not all(map(math.isfinite, row)):
+                raise RuntimeError(f"Expected XYZ and a finite vector at sample {count + 1}.")
+            if count >= len(requested) or not all(
+                math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-15)
+                for a, b in zip(row[:3], requested[count])
+            ):
+                raise RuntimeError(f"Unexpected field coordinates at sample {count + 1}: {row[:3]} m.")
+            count += 1
+    if count != len(requested):
+        raise RuntimeError(f"Expected {len(requested)} field samples, received {count}.")
 
 
 class AedtWorkflow:
@@ -439,17 +464,23 @@ class AedtWorkflow:
         if solution not in app.existing_analysis_sweeps:
             raise RuntimeError(f"AEDT did not expose {solution!r} as an available solution.")
         target.parent.mkdir(parents=True, exist_ok=True)
-        # Using a .pts file with an explicit unit avoids PyAEDT writing the model unit to its default point file.
+        # AEDT 2024 R2 interprets .pts numbers in model units even with a Unit=m header.
+        from ansys.aedt.core.generic.constants import AEDT_UNITS
+        unit = app.modeler.model_units
+        scale = AEDT_UNITS["Length"].get("meter" if unit == "m" else unit)
+        if not scale:
+            raise ValueError(f"Unsupported AEDT model length unit: {unit!r}.")
         with TemporaryDirectory(prefix="aedt_export_", dir=target.parent) as staging:
             points_path = Path(staging) / "sample.pts"
-            points = [" ".join(str(coordinate) for coordinate in point) for point in sample_points_m]
-            points_path.write_text("\n".join(["Unit=m", *points, ""]), encoding="ascii")
+            points = [" ".join(str(coordinate / scale) for coordinate in point) for point in sample_points_m]
+            points_path.write_text("\n".join([f"Unit={unit}", *points, ""]), encoding="ascii")
             staged_result = Path(staging) / target.name
             if not app.post.export_field_file(quantity, solution=solution, variations=variations,
                                               output_file=str(staged_result), sample_points_file=str(points_path),
                                               export_in_si_system=True):
                 raise self._error(f"Could not export field {quantity!r}.", project, design)
             require_file(staged_result)
+            verify_field_points(staged_result, sample_points_m)
             if os.name == "nt":
                 staged_result.rename(target)
             else:
@@ -497,7 +528,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", nargs="?", default="serve", choices=("serve", "doctor"))
     parser.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parent / "workspace")
-    parser.add_argument("--version", default=DEFAULT_VERSION, help="AEDT release, for example 2024.1")
+    parser.add_argument("--version", default=DEFAULT_VERSION, help="AEDT release, for example 2024.2")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
