@@ -5,3 +5,6 @@
 图形工程保留本机的绝对引用。原工作路径为 D:/masterdegree/simulation/motion/1T_UAV_192，入口为 Models/analysis1/Yasuo_Analysis1.CATAnalysis。迁移时请用软件的桌面功能检查链接，勿覆盖已有工作目录。完整界面需要 Virtual.Lab 13.3 及有效许可。仅运行 1111 示例可单独复制 FirstRun 目录，按其中的 README 操作。
 
 Grid 是批量计算的源输入，Reports 是统计结果。批算工具依赖本机 Python 环境和工程路径。历史大批量输出和原始压缩包不在此目录。请先备份解集，Compute 可能覆盖同名输出。
+
+
+第 13 步的 [长跑道验证副本](Runway/README.md) 与基准模型分开。原 +90 m 工况仍越界。
