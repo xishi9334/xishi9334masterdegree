@@ -1,0 +1,44 @@
+<section id="dynamics">
+<style>#dynamics select{padding:7px;max-width:100%}#dynamics .strip{display:flex;gap:12px;flex-wrap:wrap}#dynamics .strip b{background:#e9f6f2;border-radius:10px;padding:10px 16px}#dynamics .wide{overflow:auto}#dynamics table{width:100%;white-space:nowrap}#dynamics svg{width:100%;min-width:620px}#dynamics th{position:static}#dynamics summary{color:#00675d;cursor:pointer}#dynamics [hidden]{display:none}</style>
+<h2>同一组入场条件，改变积分步长后结果还可靠吗</h2>
+<p>本节独立检查 144 个有初速工况。原批次仍按斜向入场保留。这里把机身速度沿跑道正向设置，保留机头偏航、速度大小、三档索地接触参数和四档额外偏心。两种情形可用于研究入场方向的影响。</p>
+<div class="strip">@@COUNTS@@</div>
+<p>@@STATUS@@</p>
+<aside>横移要从初始位置算。原 225 km/h、6° 工况一开始就有约 −6.53 m/s 的横向速度。沿跑道入场属于另一种边界条件。此处未加横向约束或主动纠偏控制。场地宽度和实测误差限尚未给定，不能据此判定安全。</aside>
+<div class="strip"><label>范围 <select id="dyFilter"><option value="all">全部工况</option><option value="primary">首选设置三档停车</option><option value="other">其他采样位置三档停车</option><option value="missing">缺少完整三档</option><option value="risk">结果敏感或需复核</option><option value="ok">两项筛查都通过</option></select></label><label>编号 <select id="dyKey"></select></label>
+<label>采样设置 <select id="dyPhase"></select></label><label>曲线 <select id="dyMode"><option>相对初始位置的横移（m）</option><option>纵向速度（m/s）</option><option>机身偏航（°）</option><option>左侧制动力（kN）</option><option>右侧制动力（kN）</option><option>横向速度（m/s）</option></select></label></div>
+<div id="dyPanel"><p id="dyTitle"></p><div id="dyTable" class="wide"></div><div id="dyPlot" class="wide"></div><div id="dyVerdict"></div></div>
+<p id="dyEmpty" hidden>本次筛选没有对应工况。</p>
+<small>额外偏心 5.3 m 时，可在采样设置里选“左增 5%”查看独立对照。三条曲线取自同一采样位置，约每 80 ms 显示一点并保留末帧。未完成的试算不画曲线。纵向停车、载荷峰值和横移均用 1 ms 输出帧统计。时间从仿真开始计。空项表示未计算或无有效数据。</small>
+<details><summary>如何判断步长敏感性与物理合理性</summary>
+<p>先看 15 mm 回移的统一试验。接触点数为 10，段内间距 30 mm，原接触刚度与阻尼保持不变。补充试验中编号 350 采用居中排列，段内间距 33 mm、平均回移 15 mm，单元交界处仅隔 3 mm。只有三档都完成加载、触发停车、通过查表与钩索几何检查，才比较三档结果。首选设置有失败时，先复核回移 22.5、0、7.5 mm。缺项再试 26.5、4 mm 和居中间距 33 mm。各设置独立成组，按上述顺序汇总。某档失败后可提前结束该备用组。只在固定回移量下比较，优先取首个完整组，保留所有失败记录。</p>
+<p>三档最大步长为 0.20、0.15 和 0.10 ms。逐对计算绝对差，百分比以更细步长的结果为分母。三对结果都满足下列暂定限值，记为步长差异较小。停车时刻和距离各 1%，左右制动力峰值各 2%，最大相对横移 0.25 m，末帧偏航 0.5°，功比 2 个百分点。还要看距离变化是否递减。变步长积分和间断接触会影响误差，三档上限试验不能给出严格收敛阶。</p>
+<p>再查初始速度误差 ≤0.1%、初始横速绝对值 ≤0.01 m/s、实际偏航误差 ≤0.05°。用两侧放索距离增量与相邻帧制动力平均值相乘后累加，除以飞机各活动件总质量与机身初始水平速度估算的平动动能。该功比只作数量级检查，未计转动、垂向、轮胎、重力与索内储能。暂以 70%～105% 为复核范围。</p>
+<p>任一档有 [9505]、停车时横速绝对值超过 0.5 m/s、加载后钩体到最近索段质心距离超过 0.20 m 或相对横移超过 3 m，也列入复核。这些都是本次排查用的经验阈值，可根据试验数据和跑道宽度调整。检查通过仍需核对起落架曲线、路面范围和真实接触反力。</p></details>
+<p><a href="Review/START.html#matrix">查看排查和修正步骤</a>　<a href="Reports/Dynamics/Convergence.csv">逐组对照表</a>　<a href="Reports/Dynamics/Split.csv">36 组制动力分配对比</a>　<a href="Reports/Dynamics/Runs.csv">全部求解记录</a>　<a href="Dynamics.cmd">按编号复算</a></p>
+<script>
+(()=>{
+const src=@@DATA@@, el=n=>document.getElementById('dy'+n),fmt=(n,d=2)=>n==null?'—':Number(n).toFixed(d);
+const steps=['0.20','0.15','0.10'],colors=['#bc5725','#4f5bb6','#00796c'];
+const zh={stop:'停车',pending:'未试算',failed:'求解失败',error:'提取异常',timeout:'超时',check:'复核',no_load:'未加载',horizon:'达到时限',review:'需复核',initial:'入场条件',work:'功比',tire:'轮胎',vx:'末帧横速',drift:'横移过大',gap:'钩索间距',screened:'通过初筛',travel_pct:'位移',time_pct:'停车时间',force_pct:'力峰值',drift_m:'最大横移',yaw_deg:'末帧偏航',work_pp:'功比差'};
+const label=s=>(s||'').split('|').map(x=>zh[x]||x).join('、');
+function filter(){
+let m=el('Filter').value, list=Object.keys(src).sort().filter(k=>{let x=src[k];return m=='all'||m=='primary'&&x.primary_complete||m=='other'&&x.complete&&!x.primary_complete||m=='missing'&&!x.complete||m=='risk'&&x.complete&&(!x.stable||x.screen!='screened')||m=='ok'&&x.stable&&x.screen=='screened'});
+el('Key').innerHTML=list.map(k=>'<option>'+k+'</option>').join('');el('Empty').hidden=list.length>0;el('Panel').hidden=!list.length;choose()}
+function choose(){let x=src[el('Key').value];el('Phase').innerHTML=x?Object.keys(x.groups).map(p=>'<option value="'+p+'">'+(p=='bias'?'左增 5% · 采用入选采样位置':p+' · '+(p==350?'居中 33 mm':'回移 '+Number(p)/10+' mm')+(p==150?' · 首选':''))+'</option>').join(''):'';if(x){el('Phase').value=x.chosen;draw()}}
+function draw(){
+let k=el('Key').value,x=src[k];if(!x)return;
+let p=el('Phase').value,g=x.groups[p],mode=el('Mode').selectedIndex;
+el('Title').textContent=k+'　'+x.speed+' km/h　偏航 '+x.yaw+'°　索地参数 '+x.lzsr+' mm　额外偏心 '+x.extra+' m。原入场最大绝对横坐标 '+fmt(x.old_abs)+' m，相对初始位置的最大横移 '+fmt(x.old_drift)+' m，稀疏矩阵警告 '+x.old_sparse+' 次。';
+el('Table').innerHTML='<table><thead><tr>'+('步长上限 ms|结果|停车 s|纵移 m|最大 |X| m|相对横移 m|末偏航 °|左峰值 kN|右峰值 kN|功比 %|稀疏警告').replace('最大 |X|','最大绝对横坐标').split('|').map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+g.map((v,i)=>'<tr>'+[steps[i],label(v.s),fmt(v.t,4),fmt(v.y),fmt(v.x),fmt(v.dx),fmt(v.yaw),fmt(v.l),fmt(v.r),fmt(v.work),v.w??'—'].map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+let a=g.map(v=>(v.q||[]).map(t=>[t[0]/1000,t[mode+1]/1000])),all=a.flat().map(t=>t[1]),lo=Math.min(0,...all),hi=Math.max(.01,...all),X=t=>90+165*t,Y=y=>240-186*(y-lo)/(hi-lo);
+let svg='<svg viewBox="0 0 960 282" role="img" aria-label="'+el('Mode').value+'">';
+for(let i=0;i<5;i++){let y=lo+(hi-lo)*i/4;svg+='<path stroke="#dae3e5" d="M90 '+Y(y)+'h825"/><text x="80" text-anchor="end" y="'+(Y(y)+5)+'">'+fmt(y)+'</text>'}
+for(let i=0;i<=5;i++)svg+='<text x="'+X(i)+'" y="265" text-anchor="middle">'+i+' s</text>';
+a.forEach((v,i)=>{if(v.length)svg+='<text fill="'+colors[i]+'" x="'+(90+220*i)+'" y="25">'+steps[i]+' ms</text><polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(4-i)+'" stroke-dasharray="'+['none','9 4','4 3'][i]+'" points="'+v.map(t=>X(t[0]).toFixed(1)+','+Y(t[1]).toFixed(1)).join(' ')+'"/>'});
+el('Plot').innerHTML=all.length?svg+'</svg>':'未取得可绘制的完整结果。';
+if(p=='bias'){el('Verdict').textContent=x.note;return}
+el('Verdict').textContent=(!x.complete||p!=x.chosen)?'此处展示补充试验或未完成的设置。汇总以默认选中且完整通过的三档为准。':(x.stable?'三档差异在暂定限值内。':'超出差异限值的指标有'+label(x.sensitive)+'。')+'停车位移随两次细化的变化量分别为 '+fmt(Math.abs(g[0].y-g[1].y),3)+' 和 '+fmt(Math.abs(g[1].y-g[2].y),3)+' m。'+(x.distance_decreases?'差值递减。':'差值未递减。')+'物理检查'+(x.screen=='screened'?'通过初筛。':'需复核'+label(x.screen)+'。')}
+el('Filter').onchange=filter;el('Key').onchange=choose;el('Phase').onchange=el('Mode').onchange=draw;filter();
+})();
+</script></section>

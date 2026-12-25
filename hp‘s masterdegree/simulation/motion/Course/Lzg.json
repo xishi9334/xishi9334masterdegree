@@ -1,0 +1,55 @@
+{
+  "document": "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGAnalysis.CATAnalysis",
+  "cases": [
+    "AnalysisCase.1"
+  ],
+  "groups": {
+    "Bodies": [
+      "GlobalFixedToGroundBody",
+      "LZGgoubi (LZGgoubi.1)",
+      "LZGhuosai (LZGhuosai.1)",
+      "LZGhuosaigan (LZGhuosaigan.1)",
+      "LZGshangbi (LZGshangbi.1)",
+      "fakeframe (fakeframe.1)"
+    ],
+    "Constraints": [
+      "Position Constraint Orient.1",
+      "CONSTR-POS-fakeframe (fakeframe.1).1"
+    ],
+    "Forces": [
+      "RSDA.1",
+      "limit1",
+      "limit2",
+      "EXPFS-LZGhuosai (LZGhuosai.1)-LZGhuosaigan (LZGhuosaigan.1).1",
+      "CONT-EXTR-LZGgoubi (LZGgoubi.1)-GlobalFixedToGroundBody.1",
+      "CONT-EXTR-LZGgoubi (LZGgoubi.1)-GlobalFixedToGroundBody.2",
+      "CONT-EXTR-LZGgoubi (LZGgoubi.1)-GlobalFixedToGroundBody.3"
+    ],
+    "Joints": [
+      "REV-LZGshangbi (LZGshangbi.1)-LZGgoubi (LZGgoubi.1).1",
+      "SPH-LZGhuosaigan (LZGhuosaigan.1)-LZGshangbi (LZGshangbi.1).1",
+      "BRA-LZGhuosai (LZGhuosai.1)-LZGhuosaigan (LZGhuosaigan.1).1",
+      "REV-fakeframe (fakeframe.1)-LZGgoubi (LZGgoubi.1).2",
+      "CYL-LZGhuosai (LZGhuosai.1)-fakeframe (fakeframe.1).1"
+    ],
+    "Controls": []
+  },
+  "body_mass_kg": {
+    "GlobalFixedToGroundBody": 1.0,
+    "LZGgoubi (LZGgoubi.1)": 15.101703797828268,
+    "LZGhuosai (LZGhuosai.1)": 0.7576643080961699,
+    "LZGhuosaigan (LZGhuosaigan.1)": 0.420682234656029,
+    "LZGshangbi (LZGshangbi.1)": 3.6767288951891697,
+    "fakeframe (fakeframe.1)": 1e-09
+  },
+  "docs": [
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGAnalysis.CATAnalysis",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\Product2_Root.CATProduct",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\fakeframe.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGshangbi.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGhuosaigan.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGhuosai.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGgoubi.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\GlobalFixedToGroundPart2.CATPart"
+  ]
+}

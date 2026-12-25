@@ -1,0 +1,5590 @@
+Input file: C:\Users\57042\Documents\132_D14_1tUAV_PreLoad\132_LZS_D23\132_D23_cable_AnalysisCase.1.LMSMotionSolverInput
+
+
+Solver: Virtual.Lab Motion Version 13.3 (13.3) Feb 20 2015 21:39:23  Intel Release 64bit
+Interface: LMS Virtual.Lab_ 13.3 64 bit Build 02-25-2015.6 from Install
+Hostname: WANG
+OS Type: Windows
+Release: 6.2
+Version: Build 9200
+Machine: 8664
+Integer size:    5000000
+Real size:    5000000
+Mcheps: 0.22204460492503E-15
+
+[1296]
+Warning (dynamic data element):  When "INTERPOLATED" is selected for the
+print method, the print frequency feature cannot be used.  PRINT.Freq is
+being reset to zero (disabled) and execution is continuing.
+
+[1276]
+Warning:  In the dynamic data element, the step size is larger
+than the print interval specified in the system data element.  The step
+size is being reset so that it equals the print interval.
+  PRint.interval = 0.10000000000000E-01
+  old MAX.int.step = 5.0000000000000E-002
+  new MAX.int.step = 0.10000000000000E-01
+NOTE:  The Time Series Global Output element will reduce PRint.interval
+       when the Output Rate variable is set to two or more.
+
+
+Features using licenses
+-----------------------
+LMS_VL_MOT_33 "Motion Solver Core"
+LMS_VL_MSV_02 "Standard Tire"
+
+
+[1134]
+Warning:  Prior to assembly the number of constraints, drivers and
+initial conditions is not equal to the number of generalized
+coordinates.  The assembly algorithm will be executed but the
+result will represent one of several possible solutions.
+Number of constraints, drivers, I.C's =                  316
+Number of generalized coordinates     =                  721
+
+Results achieved by the model assembly process:
+
+  Number of function evaluations =     1
+  Maximum constraint violation   =   0.693889E-16
+
+ Element: cable1_001
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              14.850         14.850         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_002
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              14.550         14.550         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_003
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              14.250         14.250         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_004
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              13.950         13.950         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_005
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              13.650         13.650         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_006
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              13.350         13.350         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_007
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              13.050         13.050         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_008
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              12.750         12.750         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_009
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              12.450         12.450         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_010
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              12.150         12.150         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_011
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              11.850         11.850         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_012
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              11.550         11.550         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_013
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              11.250         11.250         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_014
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              10.950         10.950         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_015
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              10.650         10.650         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_016
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              10.350         10.350         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_017
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              10.050         10.050         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_018
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              9.7500         9.7500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_019
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              9.4500         9.4500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_020
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              9.1500         9.1500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_021
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              8.8500         8.8500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_022
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              8.5500         8.5500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_023
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              8.2500         8.2500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_024
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              7.9500         7.9500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_025
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              7.6500         7.6500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_026
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              7.3500         7.3500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_027
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              7.0500         7.0500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_028
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              6.7500         6.7500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_029
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              6.4500         6.4500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_030
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              6.1500         6.1500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_031
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              5.8500         5.8500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_032
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              5.5500         5.5500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_033
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              5.2500         5.2500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_034
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              4.9500         4.9500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_035
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              4.6500         4.6500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_036
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              4.3500         4.3500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_037
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              4.0500         4.0500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_038
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              3.7500         3.7500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_039
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              3.4500         3.4500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_040
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              3.1500         3.1500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_041
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              2.8500         2.8500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_042
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              2.5500         2.5500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_043
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              2.2500         2.2500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_044
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              1.9500         1.9500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_045
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              1.6500         1.6500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_046
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              1.3500         1.3500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_047
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              1.0500         1.0500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_048
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             0.75000        0.75000         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_049
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             0.45000        0.45000         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_050
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             0.15000        0.15000         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_051
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y            -0.15000       -0.15000         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_052
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y            -0.45000       -0.45000         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_053
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y            -0.75000       -0.75000         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_054
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -1.0500        -1.0500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_055
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -1.3500        -1.3500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_056
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -1.6500        -1.6500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_057
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -1.9500        -1.9500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_058
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -2.2500        -2.2500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_059
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -2.5500        -2.5500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_060
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -2.8500        -2.8500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_061
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -3.1500        -3.1500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_062
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -3.4500        -3.4500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_063
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -3.7500        -3.7500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_064
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -4.0500        -4.0500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_065
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -4.3500        -4.3500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_066
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -4.6500        -4.6500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_067
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -4.9500        -4.9500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_068
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -5.2500        -5.2500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_069
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -5.5500        -5.5500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_070
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -5.8500        -5.8500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_071
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -6.1500        -6.1500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_072
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -6.4500        -6.4500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_073
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -6.7500        -6.7500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_074
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -7.0500        -7.0500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_075
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -7.3500        -7.3500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_076
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -7.6500        -7.6500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_077
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -7.9500        -7.9500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_078
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -8.2500        -8.2500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_079
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -8.5500        -8.5500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_080
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -8.8500        -8.8500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_081
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -9.1500        -9.1500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_082
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -9.4500        -9.4500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_083
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -9.7500        -9.7500         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_084
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -10.050        -10.050         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_085
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -10.350        -10.350         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_086
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -10.650        -10.650         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_087
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -10.950        -10.950         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_088
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -11.250        -11.250         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_089
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -11.550        -11.550         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_090
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -11.850        -11.850         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_091
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -12.150        -12.150         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_092
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -12.450        -12.450         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_093
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -12.750        -12.750         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_094
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -13.050        -13.050         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_095
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -13.350        -13.350         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_096
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -13.650        -13.650         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_097
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -13.950        -13.950         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_098
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -14.250        -14.250         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_099
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -14.550        -14.550         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_100
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -14.850        -14.850         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable1_101
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y             -15.150        -15.150         0.0000    
+    Z             0.80000E-01    0.80000E-01     0.0000    
+    E0             0.0000         0.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2            0.70711        0.70711         0.0000    
+    E3           -0.70711       -0.70711         0.0000    
+
+ Element: cable_ground
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              0.0000         0.0000         0.0000    
+    Z              0.0000         0.0000         0.0000    
+    E0             1.0000         1.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2             0.0000         0.0000         0.0000    
+    E3             0.0000         0.0000         0.0000    
+
+ Element: GlobalFixedToGroundBody
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              0.0000         0.0000         0.0000    
+    Z              0.0000         0.0000         0.0000    
+    E0             1.0000         1.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2             0.0000         0.0000         0.0000    
+    E3             0.0000         0.0000         0.0000    
+
+Ignoring Initial conditions, the following were chosen
+as independent coordinates:
+
+
+ Element: cable1_046
+    Coordinate:  Y         
+
+ Element: cable1_004
+    Coordinate:  E0        
+
+ Element: cable1_046
+    Coordinate:  E0        
+
+ Element: cable1_046
+    Coordinate:  E1        
+
+ Element: cable1_007
+    Coordinate:  E0        
+
+ Element: cable1_046
+    Coordinate:  E3        
+
+ Element: cable1_030
+    Coordinate:  E0        
+
+ Element: cable1_047
+    Coordinate:  Y         
+
+ Element: cable1_030
+    Coordinate:  E1        
+
+ Element: cable1_047
+    Coordinate:  E0        
+
+ Element: cable1_047
+    Coordinate:  E1        
+
+ Element: cable1_007
+    Coordinate:  E1        
+
+ Element: cable1_047
+    Coordinate:  E3        
+
+ Element: cable1_005
+    Coordinate:  Y         
+
+ Element: cable1_048
+    Coordinate:  Y         
+
+ Element: cable1_030
+    Coordinate:  E3        
+
+ Element: cable1_048
+    Coordinate:  E0        
+
+ Element: cable1_048
+    Coordinate:  E1        
+
+ Element: cable1_001
+    Coordinate:  E3        
+
+ Element: cable1_048
+    Coordinate:  E3        
+
+ Element: cable1_025
+    Coordinate:  E3        
+
+ Element: cable1_049
+    Coordinate:  Y         
+
+ Element: cable1_031
+    Coordinate:  Y         
+
+ Element: cable1_049
+    Coordinate:  E0        
+
+ Element: cable1_049
+    Coordinate:  E1        
+
+ Element: cable1_007
+    Coordinate:  E3        
+
+ Element: cable1_049
+    Coordinate:  E3        
+
+ Element: cable1_024
+    Coordinate:  E0        
+
+ Element: cable1_017
+    Coordinate:  E0        
+
+ Element: cable1_031
+    Coordinate:  E0        
+
+ Element: cable1_050
+    Coordinate:  E0        
+
+ Element: cable1_050
+    Coordinate:  E1        
+
+ Element: cable1_022
+    Coordinate:  E1        
+
+ Element: cable1_050
+    Coordinate:  E3        
+
+ Element: cable1_031
+    Coordinate:  E1        
+
+ Element: cable1_051
+    Coordinate:  Y         
+
+ Element: cable1_018
+    Coordinate:  E1        
+
+ Element: cable1_051
+    Coordinate:  E0        
+
+ Element: cable1_051
+    Coordinate:  E1        
+
+ Element: cable1_008
+    Coordinate:  Y         
+
+ Element: cable1_051
+    Coordinate:  E3        
+
+ Element: cable1_031
+    Coordinate:  E3        
+
+ Element: cable1_052
+    Coordinate:  Y         
+
+ Element: cable1_026
+    Coordinate:  Y         
+
+ Element: cable1_052
+    Coordinate:  E0        
+
+ Element: cable1_052
+    Coordinate:  E1        
+
+ Element: cable1_019
+    Coordinate:  E0        
+
+ Element: cable1_052
+    Coordinate:  E3        
+
+ Element: cable1_032
+    Coordinate:  Y         
+
+ Element: cable1_053
+    Coordinate:  Y         
+
+ Element: cable1_024
+    Coordinate:  E1        
+
+ Element: cable1_053
+    Coordinate:  E0        
+
+ Element: cable1_053
+    Coordinate:  E1        
+
+ Element: cable1_008
+    Coordinate:  E0        
+
+ Element: cable1_053
+    Coordinate:  E3        
+
+ Element: cable1_032
+    Coordinate:  E0        
+
+ Element: cable1_054
+    Coordinate:  Y         
+
+ Element: cable1_032
+    Coordinate:  E1        
+
+ Element: cable1_054
+    Coordinate:  E0        
+
+ Element: cable1_054
+    Coordinate:  E1        
+
+ Element: cable1_008
+    Coordinate:  E1        
+
+ Element: cable1_054
+    Coordinate:  E3        
+
+ Element: cable1_005
+    Coordinate:  E0        
+
+ Element: cable1_055
+    Coordinate:  Y         
+
+ Element: cable1_032
+    Coordinate:  E3        
+
+ Element: cable1_055
+    Coordinate:  E0        
+
+ Element: cable1_055
+    Coordinate:  E1        
+
+ Element: cable1_017
+    Coordinate:  E3        
+
+ Element: cable1_055
+    Coordinate:  E3        
+
+ Element: cable1_026
+    Coordinate:  E0        
+
+ Element: cable1_056
+    Coordinate:  Y         
+
+ Element: cable1_033
+    Coordinate:  Y         
+
+ Element: cable1_056
+    Coordinate:  E0        
+
+ Element: cable1_056
+    Coordinate:  E1        
+
+ Element: cable1_008
+    Coordinate:  E3        
+
+ Element: cable1_056
+    Coordinate:  E3        
+
+ Element: cable1_026
+    Coordinate:  E1        
+
+ Element: cable1_057
+    Coordinate:  Y         
+
+ Element: cable1_033
+    Coordinate:  E0        
+
+ Element: cable1_057
+    Coordinate:  E0        
+
+ Element: cable1_057
+    Coordinate:  E1        
+
+ Element: cable1_019
+    Coordinate:  E1        
+
+ Element: cable1_057
+    Coordinate:  E3        
+
+ Element: cable1_033
+    Coordinate:  E1        
+
+ Element: cable1_058
+    Coordinate:  Y         
+
+ Element: cable1_005
+    Coordinate:  E1        
+
+ Element: cable1_058
+    Coordinate:  E0        
+
+ Element: cable1_058
+    Coordinate:  E1        
+
+ Element: cable1_009
+    Coordinate:  Y         
+
+ Element: cable1_058
+    Coordinate:  E3        
+
+ Element: cable1_033
+    Coordinate:  E3        
+
+ Element: cable1_059
+    Coordinate:  Y         
+
+ Element: cable1_004
+    Coordinate:  E1        
+
+ Element: cable1_059
+    Coordinate:  E0        
+
+ Element: cable1_059
+    Coordinate:  E1        
+
+ Element: cable1_003
+    Coordinate:  E1        
+
+ Element: cable1_059
+    Coordinate:  E3        
+
+ Element: cable1_034
+    Coordinate:  Y         
+
+ Element: cable1_060
+    Coordinate:  Y         
+
+ Element: cable1_026
+    Coordinate:  E3        
+
+ Element: cable1_060
+    Coordinate:  E0        
+
+ Element: cable1_060
+    Coordinate:  E1        
+
+ Element: cable1_009
+    Coordinate:  E0        
+
+ Element: cable1_060
+    Coordinate:  E3        
+
+ Element: cable1_034
+    Coordinate:  E0        
+
+ Element: cable1_061
+    Coordinate:  Y         
+
+ Element: cable1_034
+    Coordinate:  E1        
+
+ Element: cable1_061
+    Coordinate:  E0        
+
+ Element: cable1_061
+    Coordinate:  E1        
+
+ Element: cable1_009
+    Coordinate:  E1        
+
+ Element: cable1_061
+    Coordinate:  E3        
+
+ Element: cable1_001
+    Coordinate:  E1        
+
+ Element: cable1_062
+    Coordinate:  Y         
+
+ Element: cable1_034
+    Coordinate:  E3        
+
+ Element: cable1_062
+    Coordinate:  E0        
+
+ Element: cable1_062
+    Coordinate:  E1        
+
+ Element: cable1_002
+    Coordinate:  Y         
+
+ Element: cable1_062
+    Coordinate:  E3        
+
+ Element: cable1_023
+    Coordinate:  E0        
+
+ Element: cable1_063
+    Coordinate:  Y         
+
+ Element: cable1_035
+    Coordinate:  Y         
+
+ Element: cable1_063
+    Coordinate:  E0        
+
+ Element: cable1_063
+    Coordinate:  E1        
+
+ Element: cable1_009
+    Coordinate:  E3        
+
+ Element: cable1_063
+    Coordinate:  E3        
+
+ Element: cable1_027
+    Coordinate:  Y         
+
+ Element: cable1_064
+    Coordinate:  Y         
+
+ Element: cable1_035
+    Coordinate:  E0        
+
+ Element: cable1_064
+    Coordinate:  E0        
+
+ Element: cable1_064
+    Coordinate:  E1        
+
+ Element: cable1_019
+    Coordinate:  E3        
+
+ Element: cable1_064
+    Coordinate:  E3        
+
+ Element: cable1_035
+    Coordinate:  E1        
+
+ Element: cable1_065
+    Coordinate:  Y         
+
+ Element: cable1_005
+    Coordinate:  E3        
+
+ Element: cable1_065
+    Coordinate:  E0        
+
+ Element: cable1_065
+    Coordinate:  E1        
+
+ Element: cable1_010
+    Coordinate:  Y         
+
+ Element: cable1_065
+    Coordinate:  E3        
+
+ Element: cable1_035
+    Coordinate:  E3        
+
+ Element: cable1_066
+    Coordinate:  Y         
+
+ Element: cable1_024
+    Coordinate:  E3        
+
+ Element: cable1_066
+    Coordinate:  E0        
+
+ Element: cable1_066
+    Coordinate:  E1        
+
+ Element: cable1_018
+    Coordinate:  Y         
+
+ Element: cable1_066
+    Coordinate:  E3        
+
+ Element: cable1_036
+    Coordinate:  Y         
+
+ Element: cable1_067
+    Coordinate:  Y         
+
+ Element: cable1_027
+    Coordinate:  E0        
+
+ Element: cable1_067
+    Coordinate:  E0        
+
+ Element: cable1_067
+    Coordinate:  E1        
+
+ Element: cable1_010
+    Coordinate:  E0        
+
+ Element: cable1_067
+    Coordinate:  E3        
+
+ Element: cable1_036
+    Coordinate:  E0        
+
+ Element: cable1_068
+    Coordinate:  Y         
+
+ Element: cable1_036
+    Coordinate:  E1        
+
+ Element: cable1_068
+    Coordinate:  E0        
+
+ Element: cable1_068
+    Coordinate:  E1        
+
+ Element: cable1_010
+    Coordinate:  E1        
+
+ Element: cable1_068
+    Coordinate:  E3        
+
+ Element: cable1_003
+    Coordinate:  E0        
+
+ Element: cable1_069
+    Coordinate:  Y         
+
+ Element: cable1_036
+    Coordinate:  E3        
+
+ Element: cable1_069
+    Coordinate:  E0        
+
+ Element: cable1_069
+    Coordinate:  E1        
+
+ Element: cable1_022
+    Coordinate:  E3        
+
+ Element: cable1_069
+    Coordinate:  E3        
+
+ Element: cable1_027
+    Coordinate:  E1        
+
+ Element: cable1_070
+    Coordinate:  Y         
+
+ Element: cable1_037
+    Coordinate:  Y         
+
+ Element: cable1_070
+    Coordinate:  E0        
+
+ Element: cable1_070
+    Coordinate:  E1        
+
+ Element: cable1_010
+    Coordinate:  E3        
+
+ Element: cable1_070
+    Coordinate:  E3        
+
+ Element: cable1_001
+    Coordinate:  E0        
+
+ Element: cable1_071
+    Coordinate:  Y         
+
+ Element: cable1_037
+    Coordinate:  E0        
+
+ Element: cable1_071
+    Coordinate:  E0        
+
+ Element: cable1_071
+    Coordinate:  E1        
+
+ Element: cable1_020
+    Coordinate:  Y         
+
+ Element: cable1_071
+    Coordinate:  E3        
+
+ Element: cable1_037
+    Coordinate:  E1        
+
+ Element: cable1_072
+    Coordinate:  Y         
+
+ Element: cable1_006
+    Coordinate:  Y         
+
+ Element: cable1_072
+    Coordinate:  E0        
+
+ Element: cable1_072
+    Coordinate:  E1        
+
+ Element: cable1_011
+    Coordinate:  Y         
+
+ Element: cable1_072
+    Coordinate:  E3        
+
+ Element: cable1_037
+    Coordinate:  E3        
+
+ Element: cable1_073
+    Coordinate:  Y         
+
+ Element: cable1_027
+    Coordinate:  E3        
+
+ Element: cable1_073
+    Coordinate:  E0        
+
+ Element: cable1_073
+    Coordinate:  E1        
+
+ Element: cable1_020
+    Coordinate:  E1        
+
+ Element: cable1_073
+    Coordinate:  E3        
+
+ Element: cable1_038
+    Coordinate:  Y         
+
+ Element: cable1_074
+    Coordinate:  Y         
+
+ Element: cable1_024
+    Coordinate:  Y         
+
+ Element: cable1_074
+    Coordinate:  E0        
+
+ Element: cable1_074
+    Coordinate:  E1        
+
+ Element: cable1_011
+    Coordinate:  E0        
+
+ Element: cable1_074
+    Coordinate:  E3        
+
+ Element: cable1_038
+    Coordinate:  E0        
+
+ Element: cable1_075
+    Coordinate:  Y         
+
+ Element: cable1_038
+    Coordinate:  E1        
+
+ Element: cable1_075
+    Coordinate:  E0        
+
+ Element: cable1_075
+    Coordinate:  E1        
+
+ Element: cable1_011
+    Coordinate:  E1        
+
+ Element: cable1_075
+    Coordinate:  E3        
+
+ Element: cable1_018
+    Coordinate:  E3        
+
+ Element: cable1_076
+    Coordinate:  Y         
+
+ Element: cable1_038
+    Coordinate:  E3        
+
+ Element: cable1_076
+    Coordinate:  E0        
+
+ Element: cable1_076
+    Coordinate:  E1        
+
+ Element: cable1_002
+    Coordinate:  E0        
+
+ Element: cable1_076
+    Coordinate:  E3        
+
+ Element: cable1_028
+    Coordinate:  Y         
+
+ Element: cable1_077
+    Coordinate:  Y         
+
+ Element: cable1_039
+    Coordinate:  Y         
+
+ Element: cable1_077
+    Coordinate:  E0        
+
+ Element: cable1_077
+    Coordinate:  E1        
+
+ Element: cable1_011
+    Coordinate:  E3        
+
+ Element: cable1_077
+    Coordinate:  E3        
+
+ Element: cable1_025
+    Coordinate:  Y         
+
+ Element: cable1_078
+    Coordinate:  Y         
+
+ Element: cable1_039
+    Coordinate:  E0        
+
+ Element: cable1_078
+    Coordinate:  E0        
+
+ Element: cable1_078
+    Coordinate:  E1        
+
+ Element: cable1_020
+    Coordinate:  E0        
+
+ Element: cable1_078
+    Coordinate:  E3        
+
+ Element: cable1_039
+    Coordinate:  E1        
+
+ Element: cable1_079
+    Coordinate:  Y         
+
+ Element: cable1_006
+    Coordinate:  E0        
+
+ Element: cable1_079
+    Coordinate:  E0        
+
+ Element: cable1_079
+    Coordinate:  E1        
+
+ Element: cable1_012
+    Coordinate:  Y         
+
+ Element: cable1_079
+    Coordinate:  E3        
+
+ Element: cable1_039
+    Coordinate:  E3        
+
+ Element: cable1_080
+    Coordinate:  Y         
+
+ Element: cable1_028
+    Coordinate:  E0        
+
+ Element: cable1_080
+    Coordinate:  E0        
+
+ Element: cable1_080
+    Coordinate:  E1        
+
+ Element: cable1_020
+    Coordinate:  E3        
+
+ Element: cable1_080
+    Coordinate:  E3        
+
+ Element: cable1_040
+    Coordinate:  Y         
+
+ Element: cable1_081
+    Coordinate:  Y         
+
+ Element: cable1_028
+    Coordinate:  E1        
+
+ Element: cable1_081
+    Coordinate:  E0        
+
+ Element: cable1_081
+    Coordinate:  E1        
+
+ Element: cable1_012
+    Coordinate:  E0        
+
+ Element: cable1_081
+    Coordinate:  E3        
+
+ Element: cable1_040
+    Coordinate:  E0        
+
+ Element: cable1_082
+    Coordinate:  Y         
+
+ Element: cable1_040
+    Coordinate:  E1        
+
+ Element: cable1_082
+    Coordinate:  E0        
+
+ Element: cable1_082
+    Coordinate:  E1        
+
+ Element: cable1_012
+    Coordinate:  E1        
+
+ Element: cable1_082
+    Coordinate:  E3        
+
+ Element: cable1_006
+    Coordinate:  E1        
+
+ Element: cable1_083
+    Coordinate:  Y         
+
+ Element: cable1_040
+    Coordinate:  E3        
+
+ Element: cable1_083
+    Coordinate:  E0        
+
+ Element: cable1_083
+    Coordinate:  E1        
+
+ Element: cable1_002
+    Coordinate:  E1        
+
+ Element: cable1_083
+    Coordinate:  E3        
+
+ Element: cable1_004
+    Coordinate:  E3        
+
+ Element: cable1_084
+    Coordinate:  Y         
+
+ Element: cable1_041
+    Coordinate:  Y         
+
+ Element: cable1_084
+    Coordinate:  E0        
+
+ Element: cable1_084
+    Coordinate:  E1        
+
+ Element: cable1_012
+    Coordinate:  E3        
+
+ Element: cable1_084
+    Coordinate:  E3        
+
+ Element: cable1_028
+    Coordinate:  E3        
+
+ Element: cable1_085
+    Coordinate:  Y         
+
+ Element: cable1_041
+    Coordinate:  E0        
+
+ Element: cable1_085
+    Coordinate:  E0        
+
+ Element: cable1_085
+    Coordinate:  E1        
+
+ Element: cable1_022
+    Coordinate:  Y         
+
+ Element: cable1_085
+    Coordinate:  E3        
+
+ Element: cable1_041
+    Coordinate:  E1        
+
+ Element: cable1_086
+    Coordinate:  Y         
+
+ Element: cable1_017
+    Coordinate:  E1        
+
+ Element: cable1_086
+    Coordinate:  E0        
+
+ Element: cable1_086
+    Coordinate:  E1        
+
+ Element: cable1_013
+    Coordinate:  Y         
+
+ Element: cable1_086
+    Coordinate:  E3        
+
+ Element: cable1_041
+    Coordinate:  E3        
+
+ Element: cable1_087
+    Coordinate:  Y         
+
+ Element: cable1_023
+    Coordinate:  E3        
+
+ Element: cable1_087
+    Coordinate:  E0        
+
+ Element: cable1_087
+    Coordinate:  E1        
+
+ Element: cable1_021
+    Coordinate:  Y         
+
+ Element: cable1_087
+    Coordinate:  E3        
+
+ Element: cable1_042
+    Coordinate:  Y         
+
+ Element: cable1_088
+    Coordinate:  Y         
+
+ Element: cable1_029
+    Coordinate:  Y         
+
+ Element: cable1_088
+    Coordinate:  E0        
+
+ Element: cable1_088
+    Coordinate:  E1        
+
+ Element: cable1_013
+    Coordinate:  E0        
+
+ Element: cable1_088
+    Coordinate:  E3        
+
+ Element: cable1_042
+    Coordinate:  E0        
+
+ Element: cable1_089
+    Coordinate:  Y         
+
+ Element: cable1_042
+    Coordinate:  E1        
+
+ Element: cable1_089
+    Coordinate:  E0        
+
+ Element: cable1_089
+    Coordinate:  E1        
+
+ Element: cable1_013
+    Coordinate:  E1        
+
+ Element: cable1_089
+    Coordinate:  E3        
+
+ Element: cable1_006
+    Coordinate:  E3        
+
+ Element: cable1_090
+    Coordinate:  Y         
+
+ Element: cable1_042
+    Coordinate:  E3        
+
+ Element: cable1_090
+    Coordinate:  E0        
+
+ Element: cable1_090
+    Coordinate:  E1        
+
+ Element: cable1_001
+    Coordinate:  Y         
+
+ Element: cable1_090
+    Coordinate:  E3        
+
+ Element: cable1_025
+    Coordinate:  E0        
+
+ Element: cable1_091
+    Coordinate:  Y         
+
+ Element: cable1_043
+    Coordinate:  Y         
+
+ Element: cable1_091
+    Coordinate:  E0        
+
+ Element: cable1_091
+    Coordinate:  E1        
+
+ Element: cable1_013
+    Coordinate:  E3        
+
+ Element: cable1_091
+    Coordinate:  E3        
+
+ Element: cable1_029
+    Coordinate:  E0        
+
+ Element: cable1_092
+    Coordinate:  Y         
+
+ Element: cable1_043
+    Coordinate:  E0        
+
+ Element: cable1_092
+    Coordinate:  E0        
+
+ Element: cable1_092
+    Coordinate:  E1        
+
+ Element: cable1_023
+    Coordinate:  E1        
+
+ Element: cable1_092
+    Coordinate:  E3        
+
+ Element: cable1_043
+    Coordinate:  E1        
+
+ Element: cable1_093
+    Coordinate:  Y         
+
+ Element: cable1_022
+    Coordinate:  E0        
+
+ Element: cable1_093
+    Coordinate:  E0        
+
+ Element: cable1_093
+    Coordinate:  E1        
+
+ Element: cable1_014
+    Coordinate:  Y         
+
+ Element: cable1_093
+    Coordinate:  E3        
+
+ Element: cable1_043
+    Coordinate:  E3        
+
+ Element: cable1_094
+    Coordinate:  Y         
+
+ Element: cable1_029
+    Coordinate:  E1        
+
+ Element: cable1_094
+    Coordinate:  E0        
+
+ Element: cable1_094
+    Coordinate:  E1        
+
+ Element: cable1_021
+    Coordinate:  E0        
+
+ Element: cable1_094
+    Coordinate:  E3        
+
+ Element: cable1_044
+    Coordinate:  Y         
+
+ Element: cable1_095
+    Coordinate:  Y         
+
+ Element: cable1_018
+    Coordinate:  E0        
+
+ Element: cable1_095
+    Coordinate:  E0        
+
+ Element: cable1_095
+    Coordinate:  E1        
+
+ Element: cable1_014
+    Coordinate:  E0        
+
+ Element: cable1_095
+    Coordinate:  E3        
+
+ Element: cable1_044
+    Coordinate:  E0        
+
+ Element: cable1_096
+    Coordinate:  Y         
+
+ Element: cable1_044
+    Coordinate:  E1        
+
+ Element: cable1_096
+    Coordinate:  E0        
+
+ Element: cable1_096
+    Coordinate:  E1        
+
+ Element: cable1_014
+    Coordinate:  E1        
+
+ Element: cable1_096
+    Coordinate:  E3        
+
+ Element: cable1_007
+    Coordinate:  Y         
+
+ Element: cable1_097
+    Coordinate:  Y         
+
+ Element: cable1_044
+    Coordinate:  E3        
+
+ Element: cable1_097
+    Coordinate:  E0        
+
+ Element: cable1_097
+    Coordinate:  E1        
+
+ Element: cable1_002
+    Coordinate:  E3        
+
+ Element: cable1_097
+    Coordinate:  E3        
+
+ Element: cable1_029
+    Coordinate:  E3        
+
+ Element: cable1_098
+    Coordinate:  Y         
+
+ Element: cable1_045
+    Coordinate:  Y         
+
+ Element: cable1_098
+    Coordinate:  E0        
+
+ Element: cable1_098
+    Coordinate:  E1        
+
+ Element: cable1_014
+    Coordinate:  E3        
+
+ Element: cable1_098
+    Coordinate:  E3        
+
+ Element: cable1_025
+    Coordinate:  E1        
+
+ Element: cable1_099
+    Coordinate:  Y         
+
+ Element: cable1_045
+    Coordinate:  E0        
+
+ Element: cable1_099
+    Coordinate:  E0        
+
+ Element: cable1_099
+    Coordinate:  E1        
+
+ Element: cable1_023
+    Coordinate:  Y         
+
+ Element: cable1_099
+    Coordinate:  E3        
+
+ Element: cable1_045
+    Coordinate:  E1        
+
+ Element: cable1_100
+    Coordinate:  Y         
+
+ Element: cable1_019
+    Coordinate:  Y         
+
+ Element: cable1_100
+    Coordinate:  E0        
+
+ Element: cable1_100
+    Coordinate:  E1        
+
+ Element: cable1_015
+    Coordinate:  Y         
+
+ Element: cable1_100
+    Coordinate:  E3        
+
+ Element: cable1_045
+    Coordinate:  E3        
+
+ Element: cable1_101
+    Coordinate:  Y         
+
+ Element: cable1_030
+    Coordinate:  Y         
+
+ Element: cable1_101
+    Coordinate:  E0        
+
+ Element: cable1_101
+    Coordinate:  E1        
+
+ Element: cable1_003
+    Coordinate:  E3        
+
+ Element: cable1_101
+    Coordinate:  E3        
+
+ Element: cable1_015
+    Coordinate:  E0        
+
+ Element: cable1_015
+    Coordinate:  E1        
+
+ Element: cable1_021
+    Coordinate:  E1        
+
+ Element: cable1_015
+    Coordinate:  E3        
+
+ Element: cable1_021
+    Coordinate:  E3        
+
+ Element: cable1_016
+    Coordinate:  Y         
+
+ Element: cable1_004
+    Coordinate:  Y         
+
+ Element: cable1_016
+    Coordinate:  E0        
+
+ Element: cable1_016
+    Coordinate:  E1        
+
+ Element: cable1_003
+    Coordinate:  Y         
+
+ Element: cable1_016
+    Coordinate:  E3        
+
+ Element: cable1_017
+    Coordinate:  X         
+
+ Element: cable1_017
+    Coordinate:  Y         
+
+ Element: cable1_017
+    Coordinate:  Z         
+
+[1440]
+Warning:  Initial velocities of all generalized coordinates have
+been set to zero.
+Solution of initial velocities, using QR method:
+
+ Element: cable1_001
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_002
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_003
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_004
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_005
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_006
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_007
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_008
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_009
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_010
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_011
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_012
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_013
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_014
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_015
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_016
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_017
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_018
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_019
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_020
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_021
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_022
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_023
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_024
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_025
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_026
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_027
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_028
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_029
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_030
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_031
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_032
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_033
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_034
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_035
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_036
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_037
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_038
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_039
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_040
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_041
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_042
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_043
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_044
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_045
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_046
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_047
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_048
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_049
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_050
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_051
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_052
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_053
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_054
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_055
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_056
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_057
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_058
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_059
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_060
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_061
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_062
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_063
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_064
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_065
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_066
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_067
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_068
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_069
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_070
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_071
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_072
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_073
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_074
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_075
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_076
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_077
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_078
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_079
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_080
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_081
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_082
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_083
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_084
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_085
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_086
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_087
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_088
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_089
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_090
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_091
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_092
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_093
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_094
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_095
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_096
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_097
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_098
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_099
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_100
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable1_101
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: cable_ground
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: GlobalFixedToGroundBody
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+Solution of velocities in local coordinates:
+
+ Element: cable1_001
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_002
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_003
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_004
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_005
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_006
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_007
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_008
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_009
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_010
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_011
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_012
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_013
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_014
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_015
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_016
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_017
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_018
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_019
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_020
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_021
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_022
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_023
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_024
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_025
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_026
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_027
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_028
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_029
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_030
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_031
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_032
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_033
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_034
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_035
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_036
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_037
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_038
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_039
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_040
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_041
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_042
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_043
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_044
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_045
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_046
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_047
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_048
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_049
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_050
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_051
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_052
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_053
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_054
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_055
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_056
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_057
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_058
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_059
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_060
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_061
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_062
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_063
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_064
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_065
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_066
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_067
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_068
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_069
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_070
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_071
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_072
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_073
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_074
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_075
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_076
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_077
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_078
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_079
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_080
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_081
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_082
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_083
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_084
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_085
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_086
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_087
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_088
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_089
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_090
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_091
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_092
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_093
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_094
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_095
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_096
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_097
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_098
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_099
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_100
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable1_101
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: cable_ground
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: GlobalFixedToGroundBody
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+Number of real data in the system     =   1967537
+Number of integer data in the system  =   1145717
+
+
+Solution of accelerations in local coordinates:
+
+ Element: cable1_001
+    Coordinate    Acceleration
+    X              0.00000    
+    Y              2081.86    
+    Z              52.6914    
+    OMEGAD_XL      152659.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_002
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961620E-08
+    Z             -72.3897    
+    OMEGAD_XL     -153493.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_003
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961620E-08
+    Z              52.8618    
+    OMEGAD_XL      154328.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_004
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961620E-08
+    Z             -72.5611    
+    OMEGAD_XL     -155164.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_005
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961620E-08
+    Z              53.0341    
+    OMEGAD_XL      156002.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_006
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.139727E-13
+    Z             -72.7343    
+    OMEGAD_XL     -156840.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_007
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961618E-08
+    Z              53.2083    
+    OMEGAD_XL      157680.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_008
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961618E-08
+    Z             -72.9094    
+    OMEGAD_XL     -158521.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_009
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961618E-08
+    Z              53.3843    
+    OMEGAD_XL      159363.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_010
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961618E-08
+    Z             -73.0864    
+    OMEGAD_XL     -160206.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_011
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.140707E-13
+    Z              53.5622    
+    OMEGAD_XL      161050.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_012
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961620E-08
+    Z             -73.2652    
+    OMEGAD_XL     -161895.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_013
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961620E-08
+    Z              53.7420    
+    OMEGAD_XL      162742.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_014
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961620E-08
+    Z             -73.4459    
+    OMEGAD_XL     -163590.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_015
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961620E-08
+    Z              53.9237    
+    OMEGAD_XL      164439.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_016
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.141713E-13
+    Z             -73.6285    
+    OMEGAD_XL     -165290.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_017
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961618E-08
+    Z              54.1072    
+    OMEGAD_XL      166141.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_018
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961618E-08
+    Z             -73.8130    
+    OMEGAD_XL     -166994.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_019
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961618E-08
+    Z              54.2927    
+    OMEGAD_XL      167848.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_020
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961618E-08
+    Z             -73.9994    
+    OMEGAD_XL     -168703.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_021
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.142745E-13
+    Z              54.4800    
+    OMEGAD_XL      169560.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_022
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961620E-08
+    Z             -74.1877    
+    OMEGAD_XL     -170418.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_023
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961620E-08
+    Z              54.6692    
+    OMEGAD_XL      171277.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_024
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.480811E-08
+    Z             -74.3779    
+    OMEGAD_XL     -172137.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_025
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.143590E-13
+    Z              54.8604    
+    OMEGAD_XL      172999.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_026
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.143803E-13
+    Z             -74.5700    
+    OMEGAD_XL     -173861.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_027
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.144018E-13
+    Z              55.0534    
+    OMEGAD_XL      174726.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_028
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.480808E-08
+    Z             -74.7640    
+    OMEGAD_XL     -175591.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_029
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.480808E-08
+    Z              55.2484    
+    OMEGAD_XL      176458.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_030
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.144669E-13
+    Z             -74.9599    
+    OMEGAD_XL     -177326.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_031
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.144889E-13
+    Z              55.4453    
+    OMEGAD_XL      178195.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_032
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.145109E-13
+    Z             -75.1578    
+    OMEGAD_XL     -179066.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_033
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.480811E-08
+    Z              55.6442    
+    OMEGAD_XL      179938.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_034
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.480811E-08
+    Z             -75.3576    
+    OMEGAD_XL     -180811.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_035
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.145776E-13
+    Z              55.8450    
+    OMEGAD_XL      181686.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_036
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.240406E-08
+    Z             -75.5594    
+    OMEGAD_XL     -182562.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_037
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.146226E-13
+    Z              56.0477    
+    OMEGAD_XL      183439.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_038
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.146453E-13
+    Z             -75.7631    
+    OMEGAD_XL     -184318.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_039
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.240406E-08
+    Z              56.2524    
+    OMEGAD_XL      185198.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_040
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.240406E-08
+    Z             -75.9687    
+    OMEGAD_XL     -186080.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_041
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.147139E-13
+    Z              56.4590    
+    OMEGAD_XL      186963.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_042
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.240403E-08
+    Z             -76.1764    
+    OMEGAD_XL     -187847.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_043
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.240403E-08
+    Z              56.6676    
+    OMEGAD_XL      188732.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_044
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.120201E-08
+    Z             -76.3859    
+    OMEGAD_XL     -189619.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_045
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.148070E-13
+    Z              56.8782    
+    OMEGAD_XL      190508.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_046
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.600997E-09
+    Z             -76.5975    
+    OMEGAD_XL     -191398.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_047
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.148542E-13
+    Z              57.0907    
+    OMEGAD_XL      192289.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_048
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.148780E-13
+    Z             -76.8110    
+    OMEGAD_XL     -193182.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_049
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.600997E-09
+    Z              57.3052    
+    OMEGAD_XL      194076.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_050
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.775798E-09
+    Z             -77.0265    
+    OMEGAD_XL     -194971.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_051
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.149499E-13
+    Z              57.5217    
+    OMEGAD_XL      195868.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_052
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.600997E-09
+    Z             -77.2440    
+    OMEGAD_XL     -196767.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_053
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.600997E-09
+    Z              57.7402    
+    OMEGAD_XL      197667.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_054
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.120204E-08
+    Z             -77.4635    
+    OMEGAD_XL     -198568.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_055
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.120204E-08
+    Z              57.9607    
+    OMEGAD_XL      199471.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_056
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.120201E-08
+    Z             -77.6850    
+    OMEGAD_XL     -200375.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_057
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.120201E-08
+    Z              58.1832    
+    OMEGAD_XL      201281.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_058
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.120204E-08
+    Z             -77.9085    
+    OMEGAD_XL     -202188.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_059
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.240406E-08
+    Z              58.4078    
+    OMEGAD_XL      203097.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_060
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.240406E-08
+    Z             -78.1341    
+    OMEGAD_XL     -204007.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_061
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.151969E-13
+    Z              58.6343    
+    OMEGAD_XL      204919.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_062
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.240403E-08
+    Z             -78.3616    
+    OMEGAD_XL     -205832.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_063
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.152477E-13
+    Z              58.8629    
+    OMEGAD_XL      206747.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_064
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.480808E-08
+    Z             -78.5912    
+    OMEGAD_XL     -207663.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_065
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.480808E-08
+    Z              59.0935    
+    OMEGAD_XL      208581.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_066
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.153247E-13
+    Z             -78.8228    
+    OMEGAD_XL     -209501.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_067
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.153506E-13
+    Z              59.3261    
+    OMEGAD_XL      210422.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_068
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.480808E-08
+    Z             -79.0565    
+    OMEGAD_XL     -211344.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_069
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.480808E-08
+    Z              59.5608    
+    OMEGAD_XL      212268.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_070
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.154289E-13
+    Z             -79.2922    
+    OMEGAD_XL     -213194.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_071
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.154552E-13
+    Z              59.7975    
+    OMEGAD_XL      214121.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_072
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.154817E-13
+    Z             -79.5300    
+    OMEGAD_XL     -215050.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_073
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.480811E-08
+    Z              60.0363    
+    OMEGAD_XL      215981.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_074
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.480811E-08
+    Z             -79.7698    
+    OMEGAD_XL     -216913.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_075
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.155617E-13
+    Z              60.2772    
+    OMEGAD_XL      217846.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_076
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.480811E-08
+    Z             -80.0117    
+    OMEGAD_XL     -218782.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_077
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.480811E-08
+    Z              60.5201    
+    OMEGAD_XL      219719.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_078
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.480808E-08
+    Z             -80.2557    
+    OMEGAD_XL     -220657.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_079
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961617E-08
+    Z              60.7652    
+    OMEGAD_XL      221597.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_080
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961617E-08
+    Z             -80.5018    
+    OMEGAD_XL     -222539.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_081
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.157250E-13
+    Z              61.0123    
+    OMEGAD_XL      223482.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_082
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961621E-08
+    Z             -80.7499    
+    OMEGAD_XL     -224427.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_083
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961621E-08
+    Z              61.2615    
+    OMEGAD_XL      225374.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_084
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961621E-08
+    Z             -81.0002    
+    OMEGAD_XL     -226323.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_085
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961621E-08
+    Z              61.5128    
+    OMEGAD_XL      227273.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_086
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.158642E-13
+    Z             -81.2526    
+    OMEGAD_XL     -228224.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_087
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961617E-08
+    Z              61.7663    
+    OMEGAD_XL      229178.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_088
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961617E-08
+    Z             -81.5071    
+    OMEGAD_XL     -230133.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_089
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961617E-08
+    Z              62.0218    
+    OMEGAD_XL      231090.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_090
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961617E-08
+    Z             -81.7637    
+    OMEGAD_XL     -232049.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_091
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.160063E-13
+    Z              62.2795    
+    OMEGAD_XL      233009.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_092
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961621E-08
+    Z             -82.0224    
+    OMEGAD_XL     -233971.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_093
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961621E-08
+    Z              62.5393    
+    OMEGAD_XL      234935.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_094
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961621E-08
+    Z             -82.2833    
+    OMEGAD_XL     -235900.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_095
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961621E-08
+    Z              62.8013    
+    OMEGAD_XL      236867.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_096
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.161515E-13
+    Z             -82.5463    
+    OMEGAD_XL     -237836.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_097
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961617E-08
+    Z              63.0654    
+    OMEGAD_XL      238807.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_098
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961617E-08
+    Z             -82.8115    
+    OMEGAD_XL     -239780.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_099
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             0.961617E-08
+    Z              63.3316    
+    OMEGAD_XL      240754.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_100
+    Coordinate    Acceleration
+    X              0.00000    
+    Y            -0.961617E-08
+    Z             -83.0789    
+    OMEGAD_XL     -241730.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable1_101
+    Coordinate    Acceleration
+    X              0.00000    
+    Y             -2081.77    
+    Z              63.6001    
+    OMEGAD_XL      242708.    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: cable_ground
+    Coordinate    Acceleration
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGAD_XL      0.00000    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: GlobalFixedToGroundBody
+    Coordinate    Acceleration
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGAD_XL      0.00000    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+Total Number of Bodies             =  103
+
+Total Number of Degrees of Freedom =  618
+Number of Kinematic Constraints    =  213
+Number of Drivers                  =    0
+Number of Initial Conditions       =    0
+Number of Degrees of Freedom       =  405
+
+[1494]
+Warning:  At time 0.11324825950303E-07, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "2m÷ß≥≈".
+   Curve evaluated at x = 0.82156503822262E-14
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.11324825950303E-07, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.21".
+   Curve evaluated at x = 0.92703622556201E-14
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.11324825950303E-07, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.35".
+   Curve evaluated at x = 0.86042284408450E-14
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.11324825950303E-07, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.63".
+   Curve evaluated at x = 0.81185058675715E-14
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.11324825950303E-07, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.7".
+   Curve evaluated at x = 0.10241807402167E-13
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.11324825950303E-07, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.77".
+   Curve evaluated at x = 0.82850393212652E-14
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.11324825950303E-07, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.91".
+   Curve evaluated at x = 0.87152507433075E-14
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.35106960445939E-06, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.56".
+   Curve evaluated at x = 0.18732237982988E-12
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.35106960445939E-06, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.42".
+   Curve evaluated at x = 0.53387849696662E-13
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1330
+  Current simulation time =   0.351070E-06
+
+[1494]
+Warning:  At time 0.48696751586303E-06, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.70".
+   Curve evaluated at x = 0.77632344996914E-13
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.82671229437211E-06, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.28".
+   Curve evaluated at x = 0.10579037645897E-12
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.18685962818000E-05, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.84".
+   Curve evaluated at x = 0.19478030299780E-11
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time 0.38164663452521E-05, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.14".
+   Curve evaluated at x = 0.42937736699500E-11
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1323
+  Current simulation time =   0.816520E-05
+
+[1494]
+Warning:  At time 0.30180661157557E-04, curve element "500MpaSupportRingForce"
+was evaluated outside the range of defined abscissas by the
+tire force element "TIRE-SIMPL-cable1_001.98".
+   Curve evaluated at x = 0.45723969055445E-09
+   Range of abscissas: 0.11400000000000E-02 <= x < 0.50000000000000E-02
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =    878
+  Current simulation time =   0.182930E-03
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1597
+  Current simulation time =   0.188728E-03
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1473
+  Current simulation time =   0.251422E-03
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1535
+  Current simulation time =   0.637191E-03
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1560
+  Current simulation time =   0.550217E-03
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1080
+  Current simulation time =   0.106926E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1493
+  Current simulation time =   0.102359E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1612
+  Current simulation time =   0.126006E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1632
+  Current simulation time =   0.121657E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1459
+  Current simulation time =   0.150232E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1552
+  Current simulation time =   0.141534E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1574
+  Current simulation time =   0.150775E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1692
+  Current simulation time =   0.202489E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1681
+  Current simulation time =   0.188573E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1232
+  Current simulation time =   0.203467E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1248
+  Current simulation time =   0.212709E-02
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =    825
+  Current simulation time =   0.183335E-01
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1719
+  Current simulation time =   0.914577
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1598
+  Current simulation time =   0.917680
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1533
+  Current simulation time =   0.916635
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1396
+  Current simulation time =   0.916813
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1220
+  Current simulation time =   0.920337
+
+[1027]
+Warning from Sparse matrix solution package.
+Matrix decomposition failed. Solver will recreate symbolic factorization
+and try decomposition of matrix again.
+  Warning flag            =   1463
+  Current simulation time =   0.920440
+
+[1494]
+Warning:  At time  1.0000644176664, curve element "‘§‘"
+was evaluated outside the range of defined abscissas by the
+three point force element "3PT-cable1_001-cable_ground-cable1_001.2".
+   Curve evaluated at x =  1.0000644176664
+   Range of abscissas:  0.0000000000000 <= x <  1.0000000000000
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+[1494]
+Warning:  At time  1.0000644176664, curve element "‘§‘"
+was evaluated outside the range of defined abscissas by the
+three point force element "3PT-cable1_101-cable_ground-cable1_101.1".
+   Curve evaluated at x =  1.0000644176664
+   Range of abscissas:  0.0000000000000 <= x <  1.0000000000000
+This message may indicate an undesired solution, inadequate curve definition, or
+be caused by an itermediate iteration during the solution process.  Further in-
+stances of this condition will not be reported for this curve/element reference.
+To suppress this message for future simulations, define the environment variable
+LMSMOTSUP1494.  The simulation will continue.
+
+The number of symbolic factorizations of BDF Jacobian matrix =                   26
+
+[1441]
+Final integrator statistics:
+  Number of steps                 =               190524
+  Number of f-s                   =              1074733
+  Number of j-s                   =               138913
+  Ratio of f-s/steps              =  5.6409323759736
+  Ratio of j-s/steps              = 0.72911024332892
+  Current time                    =  2.2104884594192
+  Total velocity computations     =                    0
+  Total position computations     =                    0
+
+Userdef DLL/SO was C:\Program Files\LMS\LMS Virtual.Lab 13.3\VirtualLab\DynMotionSolver\\execute\intel64\.\userdef.dll
+Userdef Built for VL Motion Version 13.3                
+
+Run aborted at users request                                                    
+
+    Total elapsed CPU time:   231.8690    
+    Total clock time:        232

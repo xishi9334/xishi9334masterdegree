@@ -1,0 +1,82 @@
+{
+  "Arrest01": {
+    "frames": 4292,
+    "initial_mps": 55.546077728271484,
+    "activation_s": 0.6100000143051147,
+    "time_s": 4.29071701965,
+    "final_mps": 0.99831458683899,
+    "total_m": 141.94755744934082,
+    "loaded_m": 108.7163257598877,
+    "lateral_change_m": 0.987980991601944,
+    "cable_travel_m": 110.06380271911621,
+    "left_peak_N": 9684.80859375,
+    "right_peak_N": 9678.77734375,
+    "max_lookup_difference_N": 0.0024830907877912978,
+    "hook_range_m": [
+      0.012132078409194946,
+      0.09440278261899948
+    ],
+    "sparse_warnings": 265,
+    "range_warnings": 30
+  },
+  "Refined": {
+    "frames": 4307,
+    "initial_mps": 55.546077728271484,
+    "activation_s": 0.6100000143051147,
+    "time_s": 4.3055542490994,
+    "final_mps": 0.99886251476983,
+    "total_m": 143.1484317779541,
+    "loaded_m": 109.91473388671875,
+    "lateral_change_m": 0.9868844449520111,
+    "cable_travel_m": 111.26543235778809,
+    "left_peak_N": 9727.4951171875,
+    "right_peak_N": 9721.5556640625,
+    "max_lookup_difference_N": 0.0024803217656881316,
+    "hook_range_m": [
+      0.012132078409194946,
+      0.09426609426736832
+    ],
+    "sparse_warnings": 256,
+    "range_warnings": 30
+  },
+  "D7": {
+    "frames": 4303,
+    "initial_mps": 55.546077728271484,
+    "activation_s": 0.6100000143051147,
+    "time_s": 4.3023538378503,
+    "final_mps": 0.99776674814174,
+    "total_m": 142.78530311584473,
+    "loaded_m": 109.5540714263916,
+    "lateral_change_m": 1.0363489091396332,
+    "cable_travel_m": 110.89876365661621,
+    "left_peak_N": 9715.00390625,
+    "right_peak_N": 9708.2265625,
+    "max_lookup_difference_N": 0.0025095028704527067,
+    "hook_range_m": [
+      0.012132078409194946,
+      0.09451273083686829
+    ],
+    "sparse_warnings": 2800,
+    "range_warnings": 30
+  },
+  "Confirm": {
+    "frames": 4292,
+    "initial_mps": 55.546077728271484,
+    "activation_s": 0.6100000143051147,
+    "time_s": 4.29071701965,
+    "final_mps": 0.99831458683899,
+    "total_m": 141.94755744934082,
+    "loaded_m": 108.7163257598877,
+    "lateral_change_m": 0.987980991601944,
+    "cable_travel_m": 110.06380271911621,
+    "left_peak_N": 9684.80859375,
+    "right_peak_N": 9678.77734375,
+    "max_lookup_difference_N": 0.0024830907877912978,
+    "hook_range_m": [
+      0.012132078409194946,
+      0.09440278261899948
+    ],
+    "sparse_warnings": 265,
+    "range_warnings": 30
+  }
+}

@@ -1,0 +1,669 @@
+Input file: C:\Users\57042\Documents\132_D14_1tUAV_Tire-SupportRing\supring\AnalysisCase.1.LMSMotionSolverInput
+
+
+Solver: Virtual.Lab Motion Version 13.3 (13.3) Feb 20 2015 21:39:23  Intel Release 64bit
+Interface: LMS Virtual.Lab_ 13.3 64 bit Build 02-25-2015.6 from Install
+Hostname: WANG
+OS Type: Windows
+Release: 6.2
+Version: Build 9200
+Machine: 8664
+Integer size:    5000000
+Real size:    5000000
+Mcheps: 0.22204460492503E-15
+
+[1602]
+Warning in data for the rigid body "Part1 (Part1.1)".
+The inertia matrix must be positive definite. The principle moments
+of inertia are
+Inertia.1 = 0.10000000000000E-26
+Inertia.2 = 0.10000000000000E-26
+Inertia.3 = 0.10000000000000E-26
+
+[1296]
+Warning (dynamic data element):  When "INTERPOLATED" is selected for the
+print method, the print frequency feature cannot be used.  PRINT.Freq is
+being reset to zero (disabled) and execution is continuing.
+
+[1331]
+Warning:  One or more mass or inertia values were entered for the
+rigid body element "fakeground (fakeground.1)".  Since this body has been flagged as
+flexible, the body's mass and inertia will be computed based upon
+information in the LMS flex database file associated with the body.  The
+following mass/inertia values have been modified from the
+default values:
+  Name of mass or                            Undeformed flexible body values
+  inertia value.     Rigid body Value      (at FE origin)    (at center of mass)
+              Mass 0.94199367146939     0.94199367146939     0.94199367146939    
+        Inertia.XY  0.0000000000000     0.84703294725430E-20 -.47414459511397E-19
+        Inertia.XZ  0.0000000000000     0.25410988417629E-19 0.63196876117638E-19
+        Inertia.YZ  0.0000000000000     0.14856042370136E-01 0.22551405187698E-16
+Location of undeformed flexible c.g. origin, in FE reference frame:
+     (-.38845084027271E-18,0.15272480000000    ,-.10326320000000    )
+
+[1331]
+Warning:  One or more mass or inertia values were entered for the
+rigid body element "supring (supring.1)".  Since this body has been flagged as
+flexible, the body's mass and inertia will be computed based upon
+information in the LMS flex database file associated with the body.  The
+following mass/inertia values have been modified from the
+default values:
+  Name of mass or                            Undeformed flexible body values
+  inertia value.     Rigid body Value      (at FE origin)    (at center of mass)
+              Mass 0.86322793518048     0.86322793518048     0.86322793518048    
+        Inertia.XX 0.30994356099606E-02 0.30994356099646E-02 0.30994356099606E-02
+        Inertia.YY 0.16390918389402E-02 0.16390918389442E-02 0.16390918389402E-02
+        Inertia.ZZ 0.16391424135330E-02 0.16391424135330E-02 0.16391424135330E-02
+        Inertia.XY -.25409092786390E-06 -.25409092787175E-06 -.25409092786386E-06
+        Inertia.XZ -.45573871882740E-07 -.45573872129963E-07 -.45573871882740E-07
+        Inertia.YZ 0.21713014120852E-07 0.21713013994085E-07 0.21713014120861E-07
+Location of undeformed flexible c.g. origin, in FE reference frame:
+     (-.42210876982785E-08,-.21645733812439E-08,-.67848417511024E-07)
+
+[1276]
+Warning:  In the dynamic data element, the step size is larger
+than the print interval specified in the system data element.  The step
+size is being reset so that it equals the print interval.
+  PRint.interval = 0.10000000000000E-02
+  old MAX.int.step = 5.0000000000000E-002
+  new MAX.int.step = 0.10000000000000E-02
+NOTE:  The Time Series Global Output element will reduce PRint.interval
+       when the Output Rate variable is set to two or more.
+
+[3020]
+Information:  The second scalar mass invariant was active for the
+flexible element "Flexibility, LMSDynBodyFromExisting.1".
+However, all elements of this mass invariant are zero, so it will now be
+automatically disabled in order to increase the solution efficiency.  You may
+wish to disable this mass invariant to reduce the size of the flexible database.
+
+[3020]
+Information:  The fourth vector mass invariant was active for the
+flexible element "Flexibility, LMSDynBodyFromExisting.1".
+However, all elements of this mass invariant are zero, so it will now be
+automatically disabled in order to increase the solution efficiency.  You may
+wish to disable this mass invariant to reduce the size of the flexible database.
+
+[3020]
+Information:  The second scalar mass invariant was active for the
+flexible element "Flexibility, LMSDynBodyFromExisting.3".
+However, all elements of this mass invariant are zero, so it will now be
+automatically disabled in order to increase the solution efficiency.  You may
+wish to disable this mass invariant to reduce the size of the flexible database.
+
+[3020]
+Information:  The fourth vector mass invariant was active for the
+flexible element "Flexibility, LMSDynBodyFromExisting.3".
+However, all elements of this mass invariant are zero, so it will now be
+automatically disabled in order to increase the solution efficiency.  You may
+wish to disable this mass invariant to reduce the size of the flexible database.
+
+
+Features using licenses
+-----------------------
+LMS_VL_MOT_33 "Motion Solver Core"
+LMS_VL_MOT_72 "Flexible Bodies"
+
+
+[1134]
+Warning:  Prior to assembly the number of constraints, drivers and
+initial conditions is not equal to the number of generalized
+coordinates.  The assembly algorithm will be executed but the
+result will represent one of several possible solutions.
+Number of constraints, drivers, I.C's =                   35
+Number of generalized coordinates     =                   56
+
+Results achieved by the model assembly process:
+
+  Number of function evaluations =     1
+  Maximum constraint violation   =    0.00000    
+
+ Element: fakeground (fakeground.1)
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              0.0000         0.0000         0.0000    
+    Z              0.0000         0.0000         0.0000    
+    E0             1.0000         1.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2             0.0000         0.0000         0.0000    
+    E3             0.0000         0.0000         0.0000    
+
+ Element: GlobalFixedToGroundBody
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              0.0000         0.0000         0.0000    
+    Z              0.0000         0.0000         0.0000    
+    E0             1.0000         1.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2             0.0000         0.0000         0.0000    
+    E3             0.0000         0.0000         0.0000    
+
+ Element: Part1 (Part1.1)
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              0.0000         0.0000         0.0000    
+    Z              0.0000         0.0000         0.0000    
+    E0             1.0000         1.0000         0.0000    
+    E1             0.0000         0.0000         0.0000    
+    E2             0.0000         0.0000         0.0000    
+    E3             0.0000         0.0000         0.0000    
+
+ Element: supring (supring.1)
+    Coordinate    New Value     Original Value  Difference
+    X              0.0000         0.0000         0.0000    
+    Y              0.0000         0.0000         0.0000    
+    Z              0.0000         0.0000         0.0000    
+    E0            0.70711        0.70711         0.0000    
+    E1            0.70711        0.70711         0.0000    
+    E2             0.0000         0.0000         0.0000    
+    E3             0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.1         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.2         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.3         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.4         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.5         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.6         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.7         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.8         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.9         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.10        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.11        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.12        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.13        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    New Value     Original Value  Difference
+    Mode.14        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.1         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.2         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.3         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.4         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.5         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.6         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.7         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.8         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.9         0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.10        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.11        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.12        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.13        0.0000         0.0000         0.0000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    New Value     Original Value  Difference
+    Mode.14        0.0000         0.0000         0.0000    
+
+Ignoring Initial conditions, the following were chosen
+as independent coordinates:
+
+
+ Element: supring (supring.1)
+    Coordinate:  X         
+
+ Element: Part1 (Part1.1)
+    Coordinate:  E1        
+
+ Element: supring (supring.1)
+    Coordinate:  Z         
+
+ Element: Part1 (Part1.1)
+    Coordinate:  Y         
+
+ Element: supring (supring.1)
+    Coordinate:  E1        
+
+ Element: supring (supring.1)
+    Coordinate:  E2        
+
+ Element: supring (supring.1)
+    Coordinate:  E3        
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.1    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.2    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.3    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.4    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.5    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.6    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.7    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.8    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.9    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.10   
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.11   
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.12   
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.13   
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate:  Mode.14   
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.1    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.2    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.3    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.4    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.5    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.6    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.7    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.8    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.9    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.10   
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.11   
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.12   
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.13   
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate:  Mode.14   
+ Using QR Initial Velocity Method
+Solution of initial velocities, using QR method:
+
+ Element: fakeground (fakeground.1)
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: GlobalFixedToGroundBody
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: Part1 (Part1.1)
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: supring (supring.1)
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    E0             0.00000    
+    E1             0.00000    
+    E2             0.00000    
+    E3             0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.1         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.2         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.3         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.4         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.5         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.6         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.7         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.8         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.9         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.10        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.11        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.12        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.13        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.1
+    Coordinate    Velocity
+    Mode.14        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.1         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.2         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.3         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.4         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.5         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.6         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.7         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.8         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.9         0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.10        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.11        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.12        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.13        0.00000    
+
+ Element: Flexibility, LMSDynBodyFromExisting.3
+    Coordinate    Velocity
+    Mode.14        0.00000    
+
+Solution of velocities in local coordinates:
+
+ Element: fakeground (fakeground.1)
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: GlobalFixedToGroundBody
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: Part1 (Part1.1)
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+ Element: supring (supring.1)
+    Coordinate    Velocity
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGA_XL       0.00000    
+    OMEGA_YL       0.00000    
+    OMEGA_ZL       0.00000    
+
+Number of real data in the system     =     96778
+Number of integer data in the system  =     53014
+
+
+[3022]
+Warning:  The inertia matrix for the flexible body "fakeground (fakeground.1)"
+has become non-positive definite (at least one of the eigenvalues has become
+smaller than the epsilon value  0.1000000E-03).  The simulation will
+attempt to continue, but results may be inaccurate or it may fail.  This message
+will only be issued one time for this body.  Further reports are suppressed.
+Current simulation time:    0.000000
+Eigenvalues: ( 0.3297039E-01,  0.3626252E-03,  0.1365564E-05)
+Current inertia with respect to the finite element coordinate system:
+          |0.32970387423992E-01 0.84703294725430E-20 0.25410988417629E-19|
+INERTIA = |0.84703294725430E-20 0.10998512644104E-01 0.14856042370136E-01|
+          |0.25410988417629E-19 0.14856042370136E-01 0.23832303632849E-01|
+
+[3022]
+Warning:  The inertia matrix for the flexible body "supring (supring.1)"
+has become non-positive definite (at least one of the eigenvalues has become
+smaller than the epsilon value  0.1000000E-03).  The simulation will
+attempt to continue, but results may be inaccurate or it may fail.  This message
+will only be issued one time for this body.  Further reports are suppressed.
+Current simulation time:    0.000000
+Eigenvalues: ( 0.3099436E-02,  0.5080260E-05,  0.8327269E-08)
+Current inertia with respect to the finite element coordinate system:
+          |0.30994356099646E-02 -.25409092787175E-06 -.45573872129963E-07|
+INERTIA = |-.25409092787175E-06 0.16390918389442E-02 0.21713013994085E-07|
+          |-.45573872129963E-07 0.21713013994085E-07 0.16391424135330E-02|
+
+Solution of accelerations in local coordinates:
+
+ Element: fakeground (fakeground.1)
+    Coordinate    Acceleration
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGAD_XL      0.00000    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: GlobalFixedToGroundBody
+    Coordinate    Acceleration
+    X              0.00000    
+    Y              0.00000    
+    Z              0.00000    
+    OMEGAD_XL      0.00000    
+    OMEGAD_YL      0.00000    
+    OMEGAD_ZL      0.00000    
+
+ Element: Part1 (Part1.1)
+    Coordinate    Acceleration
+    X             0.477867E-24
+    Y             0.410679E-28
+    Z             -9.80665    
+    OMEGAD_XL      0.00000    
+    OMEGAD_YL    -0.856370E-20
+    OMEGAD_ZL    -0.597773E-21
+
+ Element: supring (supring.1)
+    Coordinate    Acceleration
+    X            -0.589989E-28
+    Y             0.410679E-28
+    Z             -9.80665    
+    OMEGAD_XL    -0.201395E-19
+    OMEGAD_YL    -0.596306E-21
+    OMEGAD_ZL     0.856554E-20
+
+Total Number of Bodies             =    4
+
+Total Number of Degrees of Freedom =   52
+Number of Kinematic Constraints    =   17
+Number of Drivers                  =    0
+Number of Initial Conditions       =    1
+Number of Degrees of Freedom       =   35
+
+The number of symbolic factorizations of the Acceleration matrix =                    1
+
+The number of symbolic factorizations of BDF Jacobian matrix =                    1
+
+[1441]
+Final integrator statistics:
+  Number of steps                 =                 1009
+  Number of f-s                   =                 1090
+  Number of j-s                   =                    2
+  Ratio of f-s/steps              =  1.0802775024777
+  Ratio of j-s/steps              = 0.19821605550050E-02
+  Current time                    =  1.0000000000000
+  Total velocity computations     =                    0
+  Total position computations     =                    0
+
+Userdef DLL/SO was C:\Program Files\LMS\LMS Virtual.Lab 13.3\VirtualLab\DynMotionSolver\\execute\intel64\.\userdef.dll
+Userdef Built for VL Motion Version 13.3                
+
+    Total elapsed CPU time:   2.453000    
+    Total clock time:          2

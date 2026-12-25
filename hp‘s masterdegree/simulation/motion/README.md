@@ -1,0 +1,7 @@
+# Virtual.Lab Motion 13.3 整机实操
+
+在电脑上用 Git LFS 拉取本目录。确认 Models 内的大文件已下载，再用浏览器打开 START.html。网页需要旁边的 Course 文件夹。第 4 步直接计算，第 5 步回放，第 6 步绘图与导出。
+
+图形工程保留本机的绝对引用。原工作路径为 D:/masterdegree/simulation/motion/1T_UAV_192，入口为 Models/analysis1/Yasuo_Analysis1.CATAnalysis。迁移时请用软件的桌面功能检查链接，勿覆盖已有工作目录。完整界面需要 Virtual.Lab 13.3 及有效许可。仅运行 1111 示例可单独复制 FirstRun 目录，按其中的 README 操作。
+
+Grid 是批量计算的源输入，Reports 是统计结果。批算工具依赖本机 Python 环境和工程路径。历史大批量输出和原始压缩包不在此目录。请先备份解集，Compute 可能覆盖同名输出。

@@ -1,0 +1,8 @@
+﻿folder,case,dof,target_s,print_s,last_s,frames,status
+132_LZS_D23,132_D23_cable_AnalysisCase.1,405,5.0,0.01,2.2104884594192,222,aborted
+analysis1,AnalysisCase.5,458,5.0,0.0001,0.0271,271,aborted
+Lzg,AnalysisCase.1,4,3.0,0.0001,3.0,30001,at_end
+MlgAnalysis,AnalysisCase.1,40,1.0,0.0001,0.99999999999991,10001,at_end
+NlgAnalysis,AnalysisCase.1,20,1.0,0.001,1.0,1001,at_end
+supring,AnalysisCase.1,35,1.0,0.001,1.0,1001,at_end
+Lzg,AnalysisCase.1,11,3.0,0.0001,3.0,30001,at_end

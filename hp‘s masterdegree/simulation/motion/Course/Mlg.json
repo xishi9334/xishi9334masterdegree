@@ -1,0 +1,89 @@
+{
+  "document": "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\MlgAnalysis\\MLG_Analysis1.CATAnalysis",
+  "cases": [
+    "AnalysisCase.1"
+  ],
+  "groups": {
+    "Bodies": [
+      "GlobalFixedToGroundBody",
+      "LMLG_Strut_Up",
+      "LMLG_Strut_Down",
+      "LMLG_Torque_Up",
+      "LMLG_Torque_Down",
+      "LMLG_Tire",
+      "RMLG_Strut_Up",
+      "RMLG_Strut_Down",
+      "RMLG_Torque_Up",
+      "RMLG_Torque_Down",
+      "RMLG_Tire"
+    ],
+    "Constraints": [],
+    "Forces": [
+      "TIRE-SIMPL-LMLG_Tire-LMLG_Strut_Down.1",
+      "TIRE-SIMPL-RMLG_Tire-RMLG_Strut_Down.2",
+      "TSDA-LMLG_Strut_Up-LMLG_Strut_Down.1",
+      "TSDA-RMLG_Strut_Up-RMLG_Strut_Down.2",
+      "EXPFS-LMLG_Strut_Up-LMLG_Strut_Down.1",
+      "EXPFS-RMLG_Strut_Up-RMLG_Strut_Down.2"
+    ],
+    "Joints": [
+      "TRA-LMLG_Strut_Up-LMLG_Strut_Down.1",
+      "TRA-RMLG_Strut_Up-RMLG_Strut_Down.2",
+      "REV-LMLG_Tire-LMLG_Strut_Down.1",
+      "REV-RMLG_Tire-RMLG_Strut_Down.2",
+      "REV-LMLG_Torque_Up-LMLG_Strut_Up.3",
+      "REV-LMLG_Torque_Down-LMLG_Strut_Down.4",
+      "SPH-LMLG_Torque_Down-LMLG_Torque_Up.1",
+      "REV-RMLG_Torque_Up-RMLG_Strut_Up.5",
+      "REV-RMLG_Torque_Down-RMLG_Strut_Down.6",
+      "SPH-RMLG_Torque_Down-RMLG_Torque_Up.2"
+    ],
+    "Controls": []
+  },
+  "body_mass_kg": {
+    "GlobalFixedToGroundBody": 1.0,
+    "LMLG_Strut_Up": 3.5900443362961187,
+    "LMLG_Strut_Down": 2.871386127424368,
+    "LMLG_Torque_Up": 0.24805147613126352,
+    "LMLG_Torque_Down": 0.2172239020639258,
+    "LMLG_Tire": 7.5,
+    "RMLG_Strut_Up": 3.590044336296228,
+    "RMLG_Strut_Down": 2.871386127511053,
+    "RMLG_Torque_Up": 0.2480514799687547,
+    "RMLG_Torque_Down": 0.2172239020639237,
+    "RMLG_Tire": 7.5
+  },
+  "docs": [
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGAnalysis.CATAnalysis",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\Product2_Root.CATProduct",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\fakeframe.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGshangbi.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGhuosaigan.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGhuosai.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGgoubi.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\GlobalFixedToGroundPart2.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\NlgAnalysis\\NLG_Analysis1.CATAnalysis",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG.CATProduct",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Tire.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Strut_Down.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Strut_Up.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\GlobalFixedToGroundPart.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Torque_Up.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Torque_Down.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\MlgAnalysis\\MLG_Analysis1.CATAnalysis",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\MLG.CATProduct",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Rmlg\\RMLG.CATProduct",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Rmlg\\RMLG_Tire.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Rmlg\\RMLG_Strut_Down.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Rmlg\\RMLG_Strut_Up.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Rmlg\\RMLG_Torque_Up.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Rmlg\\RMLG_Torque_Down.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Lmlg\\LMLG.CATProduct",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Lmlg\\LMLG_Tire.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Lmlg\\LMLG_Strut_Down.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Lmlg\\LMLG_Strut_Up.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Lmlg\\LMLG_Torque_Up.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\Lmlg\\LMLG_Torque_Down.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Mlg\\MlgAnalysis\\GlobalFixedToGroundPart.CATPart"
+  ]
+}

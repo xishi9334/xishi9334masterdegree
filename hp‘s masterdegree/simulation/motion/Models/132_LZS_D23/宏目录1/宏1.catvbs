@@ -1,0 +1,113 @@
+Language="VBSCRIPT"
+
+Sub CATMain()
+
+Set dynElementManager1 = CATIA.GetItem("LMSDynElementManager")
+
+Set analysisDocument1 = CATIA.ActiveDocument
+
+Set analysisEntities1 = dynElementManager1.GetAnalysisEntitiesForSet(analysisDocument1, "Forces")
+
+Set dynElement1 = analysisEntities1.Add("LMSDynTireSimple")
+
+dynElement1.Name = "TIRE-SIMPL-cable1_101-cable_ground.12"
+
+Set dynAttachment1 = dynElement1.GetAttachment(1)
+
+Set documents1 = CATIA.Documents
+
+Set partDocument1 = documents1.Item("cable1_001.CATPart")
+
+Set part1 = partDocument1.Part
+
+Set axisSystems1 = part1.AxisSystems
+
+Set axisSystem1 = axisSystems1.Item("cable1_001_cg")
+
+Set productDocument1 = documents1.Item("Product1_Root.CATProduct")
+
+Set product1 = productDocument1.Product
+
+Set products1 = product1.Products
+
+Set product2 = products1.Item("csys_cable.1")
+
+Set products2 = product2.Products
+
+Set product3 = products2.Item("csys_cable1.1")
+
+Set products3 = product3.Products
+
+Set product4 = products3.Item("cable1_001.2")
+
+dynAttachment1.SetPartAxisSystemData 1, eDynAxisSystem, axisSystem1, product4
+
+Set dynAttachment2 = dynElement1.GetAttachment(2)
+
+Set partDocument2 = documents1.Item("cable_ground.CATPart")
+
+Set part2 = partDocument2.Part
+
+Set axisSystems2 = part2.AxisSystems
+
+Set axisSystem2 = axisSystems2.Item("轴系.3")
+
+Set product5 = products2.Item("cable_ground.1")
+
+dynAttachment2.SetPartAxisSystemData 1, eDynAxisSystem, axisSystem2, product5
+
+dynElement1.SetParameterValue "RADIUS", 0.075000
+
+dynElement1.SetParameterValue "VERTICAL.STIFF", 5000.000000
+
+dynElement1.SetParameterValue "NUM.DIVISIONS", 0.000000
+
+dynElement1.SetParameterValue "DAMPING.CONSTANT", 350.000000
+
+dynElement1.SetParameterValue "ROLLING.RESISTANCE", 0.000000
+
+dynElement1.SetParameterValue "FRICTION.COEFF", 0.100000
+
+dynElement1.SetParameterValue "STEER.ANGLE", 0.000000
+
+dynElement1.SetParameterValue "STATIC.HOLD", True
+
+dynElement1.SetParameterValue "CORNERING.STIFF.CORRECTED", 0.000000
+
+dynElement1.SetParameterValue "TYPE.1", "FULL"
+
+Set dynElement2 = analysisEntities1.Add("LMSDynTireSimple")
+
+dynElement2.Name = "TIRE-SIMPL-cable1_100-cable_ground.13"
+
+Set dynAttachment3 = dynElement2.GetAttachment(1)
+
+Set product6 = products3.Item("cable1_001.3")
+
+dynAttachment3.SetPartAxisSystemData 1, eDynAxisSystem, axisSystem1, product6
+
+Set dynAttachment4 = dynElement2.GetAttachment(2)
+
+dynAttachment4.SetPartAxisSystemData 1, eDynAxisSystem, axisSystem2, product5
+
+dynElement2.SetParameterValue "RADIUS", 0.075000
+
+dynElement2.SetParameterValue "VERTICAL.STIFF", 5000.000000
+
+dynElement2.SetParameterValue "NUM.DIVISIONS", 0.000000
+
+dynElement2.SetParameterValue "DAMPING.CONSTANT", 350.000000
+
+dynElement2.SetParameterValue "ROLLING.RESISTANCE", 0.000000
+
+dynElement2.SetParameterValue "FRICTION.COEFF", 0.100000
+
+dynElement2.SetParameterValue "STEER.ANGLE", 0.000000
+
+dynElement2.SetParameterValue "STATIC.HOLD", True
+
+dynElement2.SetParameterValue "CORNERING.STIFF.CORRECTED", 0.000000
+
+dynElement2.SetParameterValue "TYPE.1", "FULL"
+
+End Sub

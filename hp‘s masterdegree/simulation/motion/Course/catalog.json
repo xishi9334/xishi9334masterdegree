@@ -1,0 +1,27 @@
+[
+  [
+    "Lzg",
+    "../Models/Lzg/LZGAnalysis.CATAnalysis",
+    "AnalysisCase.1"
+  ],
+  [
+    "Nlg",
+    "../Models/Nlg/NlgAnalysis/NLG_Analysis1.CATAnalysis",
+    "AnalysisCase.1"
+  ],
+  [
+    "Mlg",
+    "../Models/Mlg/MlgAnalysis/MLG_Analysis1.CATAnalysis",
+    "AnalysisCase.1"
+  ],
+  [
+    "Cable",
+    "../Models/132_LZS_D23/D23LZSAnalysis1.CATAnalysis",
+    "132_D23_cable_AnalysisCase.1"
+  ],
+  [
+    "Total",
+    "../Models/analysis1/Yasuo_Analysis1.CATAnalysis",
+    "AnalysisCase.5"
+  ]
+]

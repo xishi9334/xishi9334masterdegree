@@ -1,0 +1,4 @@
+* -text
+*.LMSMotionResults filter=lfs diff=lfs merge=lfs -text
+*.LMSFlexDatabase filter=lfs diff=lfs merge=lfs -text
+fx9-zjs.CATPart filter=lfs diff=lfs merge=lfs -text

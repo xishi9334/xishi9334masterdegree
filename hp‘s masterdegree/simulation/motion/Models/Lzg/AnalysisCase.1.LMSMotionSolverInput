@@ -1,0 +1,611 @@
+HIEROBJ  EWORLD                                             NONE                
+ROOT                                                                            
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000
+HIEROBJ  EHIEROBJECT1                                       NONE                
+BODYNCBF  WORLD                                   BODY1                         
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 2.3874640608980E+0001.0000000000000E+000
+HIEROBJ  EHIEROBJECT2                                       NONE                
+CGTRIAD   HIEROBJECT1                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000
+HIEROBJ  EHIEROBJECT3                                       NONE                
+JFCTRIAD  HIEROBJECT1                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 -3.600116763383E+000-3.874640608980E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT4                                       NONE                
+JFCTRIAD  HIEROBJECT1                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.1999999999953E-001-3.933873974599E+000-3.743679801332E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT5                                       NONE                
+BODYNCBF  WORLD                                   BODY2                         
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000
+HIEROBJ  EHIEROBJECT6                                       NONE                
+CGTRIAD   HIEROBJECT5                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000
+HIEROBJ  EHIEROBJECT7                                       NONE                
+JFCTRIAD  HIEROBJECT5                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000
+HIEROBJ  EHIEROBJECT8                                       NONE                
+BODYNCBF  WORLD                                   BODY3                         
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 2.3874640608980E+0001.0000000000000E+000
+HIEROBJ  EHIEROBJECT9                                       NONE                
+CGTRIAD   HIEROBJECT8                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+-9.103364301341E-008-4.294635494732E+000-3.350509778154E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT10                                      NONE                
+JFCTRIAD  HIEROBJECT8                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 -4.717611476381E+000-3.324335523435E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT11                                      NONE                
+JFCTRIAD  HIEROBJECT8                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 -3.600116763383E+000-3.874640608980E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT12                                      NONE                
+BODYNCBF  WORLD                                   BODY4                         
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+-4.720561719296E-013-3.873974599339E-0032.3930960807648E+0001.0000000000000E+000
+HIEROBJ  EHIEROBJECT13                                      NONE                
+CGTRIAD   HIEROBJECT12                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2649451113956E-001-3.847606541631E+000-3.196501106115E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT14                                      NONE                
+JFCTRIAD  HIEROBJECT12                                                          
+0.000000000000E+000 8.2390797965870E-0015.6672360199194E-0010.000000000000E+000 
+0.000000000000E+000 -5.667236019919E-0018.2390797965870E-0010.000000000000E+000 
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+1.2000000000108E-001-3.794055183356E+000-2.864906056686E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT15                                      NONE                
+JFCTRIAD  HIEROBJECT12                                                          
+0.000000000000E+000 8.2390797965870E-0015.6672360199194E-0010.000000000000E+000 
+0.000000000000E+000 -5.667236019919E-0018.2390797965870E-0010.000000000000E+000 
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+1.2000000000108E-001-3.930000000000E+000-3.800000000000E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT16                                      NONE                
+BODYNCBF  WORLD                                   BODY5                         
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+-4.720561719296E-013-9.325466221007E-0032.3893462821873E+0001.0000000000000E+000
+HIEROBJ  EHIEROBJECT17                                      NONE                
+CGTRIAD   HIEROBJECT16                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000020257E-001-3.764345337201E+000-2.659708175879E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT18                                      NONE                
+JFCTRIAD  HIEROBJECT16                                                          
+0.000000000000E+000 8.2390797965870E-0015.6672360199194E-0010.000000000000E+000 
+0.000000000000E+000 5.6672360199194E-001-8.239079796587E-0010.000000000000E+000 
+-1.000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+1.2000000000061E-001-3.839370122238E+000-3.176604037797E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT19                                      NONE                
+BODYNCBF  WORLD                                   BODY6                         
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 9.9854044083656E-0015.4009147502289E-0020.000000000000E+000 
+0.000000000000E+000 -5.400914750229E-0029.9854044083656E-0010.000000000000E+000 
+-9.889140552419E-013-2.670478963436E-0022.5888564051387E+0001.0000000000000E+000
+HIEROBJ  EHIEROBJECT20                                      NONE                
+CGTRIAD   HIEROBJECT19                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.9985855417265E-002-3.735383506169E+000-3.951500931038E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT21                                      NONE                
+JFCTRIAD  HIEROBJECT12                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000000108E-001-3.794055183356E+000-2.864906056686E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT22                                      NONE                
+JFCTRIAD  HIEROBJECT16                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000000061E-001-3.839370122238E+000-3.176604037797E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT23                                      NONE                
+JFCTRIAD  HIEROBJECT12                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000000108E-001-3.794055183356E+000-2.864906056686E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT24                                      NONE                
+JFCTRIAD  HIEROBJECT16                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000000061E-001-3.839370122238E+000-3.176604037797E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT25                                      NONE                
+JFCTRIAD  HIEROBJECT12                                                          
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+1.2000000000000E-001-3.930000000000E+000-3.800000000000E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT26                                      NONE                
+JFCTRIAD  HIEROBJECT1                                                           
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+1.1999999999953E-001-3.933873974599E+000-3.743679801332E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT27                                      NONE                
+JFCTRIAD  HIEROBJECT1                                                           
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 -3.600116763383E+000-3.874640608980E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT28                                      NONE                
+JFCTRIAD  HIEROBJECT8                                                           
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 -3.600116763383E+000-3.874640608980E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT29                                      NONE                
+JFCTRIAD  HIEROBJECT19                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 -9.998425408067E-0011.7745241423200E-0020.000000000000E+000 
+0.000000000000E+000 -1.774524142320E-002-9.998425408067E-0010.000000000000E+000 
+-2.731775603848E-014-3.739394530745E+000-4.034029030041E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT30                                      NONE                
+JFCTRIAD  HIEROBJECT8                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 9.9934161682578E-0013.6281302071983E-0020.000000000000E+000 
+0.000000000000E+000 -3.628130207198E-0029.9934161682578E-0010.000000000000E+000 
+0.000000000000E+000 -3.738854005935E+000-4.033832791401E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT31                                      NONE                
+JFCTRIAD  HIEROBJECT16                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000000000E-001-3.700000000000E+000-2.217949192430E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT32                                      NONE                
+JFCTRIAD  HIEROBJECT19                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000000000E-001-3.700000000000E+000-2.217949192430E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT33                                      NONE                
+JFCTRIAD  HIEROBJECT1                                                           
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+7.9918550950182E-015-3.600116763383E+000-3.874640608980E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT34                                      NONE                
+JFCTRIAD  HIEROBJECT16                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000000061E-001-3.839370122238E+000-3.176604037797E-0011.0000000000000E+000
+HIEROBJ  EHIEROBJECT35                                      NONE                
+JFCTRIAD  HIEROBJECT12                                                          
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 0.000000000000E+000 
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+1.2000000000108E-001-3.794055183356E+000-2.864906056686E-0011.0000000000000E+000
+NAMEMAP   WORLD               19   19   ASCIIASCIIELEMENT                       
+WORLD/Product2_Root                                                             
+WORLD/Product2_Root                                                             
+NAMEMAP   HIEROBJECT1         54   52   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5/LMSDynBodyFromExisting.5_NCBF                          
+fakeframe (fakeframe.1)/fakeframe (fakeframe.1)_NCBF                            
+NAMEMAP   HIEROBJECT2         48   63   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5/LMSDynCenterOfGravity.1                                
+fakeframe (fakeframe.1)/CenterOfGravity-fakeframe (fakeframe.1)                 
+NAMEMAP   HIEROBJECT3         44   38   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5/Part31/AxisSystem.1                                    
+fakeframe (fakeframe.1)/fakeframe/轴系                                          
+NAMEMAP   HIEROBJECT4         44   38   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5/Part31/AxisSystem.2                                    
+fakeframe (fakeframe.1)/fakeframe/轴系                                          
+NAMEMAP   HIEROBJECT5         52   52   ASCIIASCIIELEMENT                       
+GlobalFixedToGroundBody/GlobalFixedToGroundBody_NCBF                            
+GlobalFixedToGroundBody/GlobalFixedToGroundBody_NCBF                            
+NAMEMAP   HIEROBJECT6         47   63   ASCIIASCIIELEMENT                       
+GlobalFixedToGroundBody/LMSDynCenterOfGravity.1                                 
+GlobalFixedToGroundBody/CenterOfGravity-GlobalFixedToGroundBody                 
+NAMEMAP   HIEROBJECT7         45   52   ASCIIASCIIELEMENT                       
+GlobalFixedToGroundBody/CATPart8/AxisSystem.1                                   
+GlobalFixedToGroundBody/GlobalFixedToGroundPart/绝对                            
+NAMEMAP   HIEROBJECT8         54   48   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.1/LMSDynBodyFromExisting.1_NCBF                          
+LZGgoubi (LZGgoubi.1)/LZGgoubi (LZGgoubi.1)_NCBF                                
+NAMEMAP   HIEROBJECT9         48   59   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.1/LMSDynCenterOfGravity.1                                
+LZGgoubi (LZGgoubi.1)/CenterOfGravity-LZGgoubi (LZGgoubi.1)                     
+NAMEMAP   HIEROBJECT10        43   35   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.1/Part2/AxisSystem.1                                     
+LZGgoubi (LZGgoubi.1)/LZGgoubi/轴系                                             
+NAMEMAP   HIEROBJECT11        43   35   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.1/Part2/AxisSystem.2                                     
+LZGgoubi (LZGgoubi.1)/LZGgoubi/轴系                                             
+NAMEMAP   HIEROBJECT12        54   52   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2/LMSDynBodyFromExisting.2_NCBF                          
+LZGhuosai (LZGhuosai.1)/LZGhuosai (LZGhuosai.1)_NCBF                            
+NAMEMAP   HIEROBJECT13        48   63   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2/LMSDynCenterOfGravity.1                                
+LZGhuosai (LZGhuosai.1)/CenterOfGravity-LZGhuosai (LZGhuosai.1)                 
+NAMEMAP   HIEROBJECT14        43   38   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2/Part2/AxisSystem.1                                     
+LZGhuosai (LZGhuosai.1)/LZGhuosai/轴系                                          
+NAMEMAP   HIEROBJECT15        43   38   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2/Part2/AxisSystem.2                                     
+LZGhuosai (LZGhuosai.1)/LZGhuosai/轴系                                          
+NAMEMAP   HIEROBJECT16        54   64   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3/LMSDynBodyFromExisting.3_NCBF                          
+LZGhuosaigan (LZGhuosaigan.1)/LZGhuosaigan (LZGhuosaigan.1)_NCBF                
+NAMEMAP   HIEROBJECT17        48   75   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3/LMSDynCenterOfGravity.1                                
+LZGhuosaigan (LZGhuosaigan.1)/CenterOfGravity-LZGhuosaigan (LZGhuosaigan.1)     
+NAMEMAP   HIEROBJECT18        43   47   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3/Part2/AxisSystem.1                                     
+LZGhuosaigan (LZGhuosaigan.1)/LZGhuosaigan/轴系                                 
+NAMEMAP   HIEROBJECT19        54   56   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.4/LMSDynBodyFromExisting.4_NCBF                          
+LZGshangbi (LZGshangbi.1)/LZGshangbi (LZGshangbi.1)_NCBF                        
+NAMEMAP   HIEROBJECT20        48   67   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.4/LMSDynCenterOfGravity.1                                
+LZGshangbi (LZGshangbi.1)/CenterOfGravity-LZGshangbi (LZGshangbi.1)             
+NAMEMAP   HIEROBJECT21        49   42   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2/LMSDynTSDA.2/Attachment1                               
+LZGhuosai (LZGhuosai.1)/limit1/Attachment1                                      
+NAMEMAP   HIEROBJECT22        49   48   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3/LMSDynTSDA.2/Attachment2                               
+LZGhuosaigan (LZGhuosaigan.1)/limit1/Attachment2                                
+NAMEMAP   HIEROBJECT23        49   42   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2/LMSDynTSDA.3/Attachment1                               
+LZGhuosai (LZGhuosai.1)/limit2/Attachment1                                      
+NAMEMAP   HIEROBJECT24        49   48   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3/LMSDynTSDA.3/Attachment2                               
+LZGhuosaigan (LZGhuosaigan.1)/limit2/Attachment2                                
+NAMEMAP   HIEROBJECT25        61   89   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2/LMSDynCylindricalJoint.1/Attachment1                   
+LZGhuosai (LZGhuosai.1)/CYL-LZGhuosai (LZGhuosai.1)-fakeframe (fakeframe.1).1/At
+tachment1                                                                       
+NAMEMAP   HIEROBJECT26        61   89   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5/LMSDynCylindricalJoint.1/Attachment2                   
+fakeframe (fakeframe.1)/CYL-LZGhuosai (LZGhuosai.1)-fakeframe (fakeframe.1).1/At
+tachment2                                                                       
+NAMEMAP   HIEROBJECT27        58   87   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5/LMSDynRevoluteJoint.2/Attachment1                      
+fakeframe (fakeframe.1)/REV-fakeframe (fakeframe.1)-LZGgoubi (LZGgoubi.1).2/Atta
+chment1                                                                         
+NAMEMAP   HIEROBJECT28        58   85   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.1/LMSDynRevoluteJoint.2/Attachment2                      
+LZGgoubi (LZGgoubi.1)/REV-fakeframe (fakeframe.1)-LZGgoubi (LZGgoubi.1).2/Attach
+ment2                                                                           
+NAMEMAP   HIEROBJECT29        58   91   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.4/LMSDynRevoluteJoint.1/Attachment1                      
+LZGshangbi (LZGshangbi.1)/REV-LZGshangbi (LZGshangbi.1)-LZGgoubi (LZGgoubi.1).1/
+Attachment1                                                                     
+NAMEMAP   HIEROBJECT30        58   87   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.1/LMSDynRevoluteJoint.1/Attachment2                      
+LZGgoubi (LZGgoubi.1)/REV-LZGshangbi (LZGshangbi.1)-LZGgoubi (LZGgoubi.1).1/Atta
+chment2                                                                         
+NAMEMAP   HIEROBJECT31        59   103  ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3/LMSDynSphericalJoint.1/Attachment1                     
+LZGhuosaigan (LZGhuosaigan.1)/SPH-LZGhuosaigan (LZGhuosaigan.1)-LZGshangbi (LZGs
+hangbi.1).1/Attachment1                                                         
+NAMEMAP   HIEROBJECT32        59   99   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.4/LMSDynSphericalJoint.1/Attachment2                     
+LZGshangbi (LZGshangbi.1)/SPH-LZGhuosaigan (LZGhuosaigan.1)-LZGshangbi (LZGshang
+bi.1).1/Attachment2                                                             
+NAMEMAP   HIEROBJECT33        62   72   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5/LMSDynPositionConstrXYZ.1/Attachment1                  
+fakeframe (fakeframe.1)/CONSTR-POS-fakeframe (fakeframe.1).1/Attachment1        
+NAMEMAP   HIEROBJECT34        60   101  ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3/LMSDynInitCondTwoBody.1/Attachment1                    
+LZGhuosaigan (LZGhuosaigan.1)/IC2-LZGhuosaigan (LZGhuosaigan.1)-LZGhuosai (LZGhu
+osai.1).1/Attachment1                                                           
+NAMEMAP   HIEROBJECT35        60   95   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2/LMSDynInitCondTwoBody.1/Attachment2                    
+LZGhuosai (LZGhuosai.1)/IC2-LZGhuosaigan (LZGhuosaigan.1)-LZGhuosai (LZGhuosai.1
+).1/Attachment2                                                                 
+NAMEMAP   CURRENT_DIRECTORY   2    0    ASCIIASCIIFILE                          
+.\                                                                              
+SYSTEM   GMETER               DYNAMIC             SPARSE    FULL_NCBF      TRUE 
+9.8066500000000E+0000.000000000000E+000 0.000000000000E+000 -1.000000000000E+000
+1.0000000000000E+0000.000000000000E+000 3.0000000000000E+0001.0000000000000E-004
+1.0000000000000E-0091.0000000000000E-003NULL_FALSEBINARY_ONLFALSEKILOGNEWTO    1
+NONE                NONE                    1NONE                TRUE ITERAFALSE
+NONE                NONE                                                        
+NONE                                                                            
+HEADER                                                                          
+SET_IASIZE =    5000000;                                                        
+SET_DASIZE =    5000000;                                                        
+VL_BUILD_INFO = LMS Virtual.Lab_ 13.3 64 bit Build 02-25-2015.6 from Install    
+END                                                                             
+DYNAMIC  ETRUE      INTERPOLATED        GLOBAL    BDF           1     BANDED    
+5.0000000000000E-0021.0000000000000E-0031.0000000000000E-0031.0000000000000E-003
+NONE                QR       1FALSE                                             
+PRELOAD  F          0.000000000000E+000     0                                   
+NONE                                                                            
+NONE                                                                            
+NCBF     EBODY1_REF           BODY1               PARAMETERSPOSITIVE            
+HIEROBJECT1                                                                     
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+BODY     EBODY1               POSITIVE  PARAMETERSFALSEFALSEFALSEFALSE          
+NONE                NONE                NONE                                    
+NONE                NONE                NONE                                    
+HIEROBJECT2                                                                     
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E-0091.0000000000000E-0271.0000000000000E-0271.0000000000000E-027
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 FALSE               
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+NCBF     EBODY2_REF           BODY2               PARAMETERSPOSITIVE            
+HIEROBJECT5                                                                     
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+BODY     EBODY2               POSITIVE  PARAMETERSTRUE FALSEFALSEFALSE          
+NONE                NONE                NONE                                    
+NONE                NONE                NONE                                    
+HIEROBJECT6                                                                     
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0001.0000000000000E+0001.0000000000000E+0001.0000000000000E+000
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 FALSE               
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+NCBF     EBODY3_REF           BODY3               PARAMETERSPOSITIVE            
+HIEROBJECT8                                                                     
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+BODY     EBODY3               POSITIVE  PARAMETERSFALSEFALSEFALSEFALSE          
+NONE                NONE                NONE                                    
+NONE                NONE                NONE                                    
+HIEROBJECT9                                                                     
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+5.7294387159625E+0008.5306202102129E-0012.7679653086505E-0028.2789961179637E-001
+4.1441432933480E-008-6.031149716468E-0091.4003841443374E-001                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 FALSE               
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+NCBF     EBODY4_REF           BODY4               PARAMETERSPOSITIVE            
+HIEROBJECT12                                                                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+BODY     EBODY4               POSITIVE  PARAMETERSFALSEFALSEFALSEFALSE          
+NONE                NONE                NONE                                    
+NONE                NONE                NONE                                    
+HIEROBJECT13                                                                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+7.5766430809617E-0011.9210103843577E-0039.5111811041804E-0041.4868724308847E-003
+-5.858426971206E-006-8.576296335447E-005-7.691172142685E-004                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 FALSE               
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+NCBF     EBODY5_REF           BODY5               PARAMETERSPOSITIVE            
+HIEROBJECT16                                                                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+BODY     EBODY5               POSITIVE  PARAMETERSFALSEFALSEFALSEFALSE          
+NONE                NONE                NONE                                    
+NONE                NONE                NONE                                    
+HIEROBJECT17                                                                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+4.2068223465603E-0011.8443097242260E-0036.1456612563515E-0041.2582543026287E-003
+-2.775557561563E-0170.000000000000E+000 -8.487066366731E-004                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 FALSE               
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+NCBF     EBODY6_REF           BODY6               PARAMETERSPOSITIVE            
+HIEROBJECT19                                                                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+BODY     EBODY6               POSITIVE  PARAMETERSFALSEFALSEFALSEFALSE          
+NONE                NONE                NONE                                    
+NONE                NONE                NONE                                    
+HIEROBJECT20                                                                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+3.6767288951892E+0001.5420821646708E-0022.0879409645826E-0022.7049768499071E-002
+6.1368825339360E-005-3.713784026509E-003-1.125531596197E-003                    
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000 FALSE               
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+EXPRFORC  EXP_FORC_SCALAR1    SCALATRANSACTION_REACTION                         
+HIEROBJECT14                            HIEROBJECT18                            
+NONE                                    EXPRESSION2         NONE                
+NONE                NONE                NONE                NONE                
+TSDA     ETSDA1               BODY4               BODY5                         
+NONE                NONE                NONE                COMPRESSIOFALSE     
+HIEROBJECT21                                                                    
+HIEROBJECT22                                                                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0106.2000000000000E-0021.0000000000000E+0040.000000000000E+000 
+TSDA     ETSDA2               BODY4               BODY5                         
+NONE                NONE                NONE                TENSION_ONFALSE     
+HIEROBJECT23                                                                    
+HIEROBJECT24                                                                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0101.5350000000000E-0011.0000000000000E+0040.000000000000E+000 
+RSDA     ERSDA1               REVOLUTE_JOINT2                                   
+NONE                NONE                NONE                BIDIRECTIOFALSE     
+0.000000000000E+000 1.0000000000000E+0051.0000000000000E+0040.000000000000E+000 
+BRACKET  EBRACKET_JOINT1      BODY4               BODY5                         
+HIEROBJECT14                                                    1               
+HIEROBJECT18                                                                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+CYLIN    ECYLINDRICAL_JNT1    BODY4               BODY1                         
+HIEROBJECT25                                                                    
+HIEROBJECT26                                                                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+REVOLUTE EREVOLUTE_JOINT1     BODY1               BODY3                         
+HIEROBJECT27                                                                    
+HIEROBJECT28                                                                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+REVOLUTE EREVOLUTE_JOINT2     BODY6               BODY3                         
+HIEROBJECT29                                                                    
+HIEROBJECT30                                                                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+SPHERICALESPHERICAL_JOINT1    BODY5               BODY6                         
+HIEROBJECT31                                                                    
+HIEROBJECT32                                                                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+EXPRESS  DEXPRESSION1         FALSE              20.000000000000E+000           
+MAXIMUM   0.000000000000E+000 0.000000000000E+000 LENGTH                        
+((0.091499999999999998-disp_x (HIEROBJECT14, HIEROBJECT18, HIEROBJECT14))+0.060\
+999999999999999)                                                                
+CURVE    ESPLINE_CURVE1       SPLINE.EXPLICIT              4    1FALSE    1     
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0001.0000000000000E+000
+0.000000000000E+000 0.000000000000E+000 CUBIC     LINEAR                        
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+0000.000000000000E+000 
+0.000000000000E+000 2.5000000000000E+0039.1500000000000E-0025.0000000000000E+003
+EXPRESS  DEXPRESSION2         FALSE              20.000000000000E+000           
+MAXIMUM   0.000000000000E+000 0.000000000000E+000 FORCE                         
+SPLINE_CURVE1(((0.091499999999999998-disp_x (HIEROBJECT14, HIEROBJECT18, HIEROB\
+JECT14))+0.060999999999999999))                                                 
+POSITION EPOS_CONSTR_XYZ1     BODY1               Z    2.0000000000000E+000     
+HIEROBJECT33                                                                    
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+POSITION EPOS_CONS_ORIENT1    BODY1               ORIEN0.000000000000E+000      
+0.000000000000E+000 0.000000000000E+000 0.000000000000E+000                     
+0.000000000000E+000 0.000000000000E+000 1.0000000000000E+000                    
+1.0000000000000E+0000.000000000000E+000 0.000000000000E+000                     
+INITIAL  EINITCOND_2_BODY1    BODY5               BODY4                    TRUE 
+NONE                DISTANCE                0                    FALSE          
+1.5000000000000E-0010.000000000000E+000 0.000000000000E+000 0.000000000000E+000 
+HIEROBJECT34                                                                    
+HIEROBJECT35                                                                    
+NAMEMAP   SYSTEM_DATA1        18   13   ASCIIASCIIELEMENT                       
+LMSDynSystemData.1                                                              
+System Data.1                                                                   
+NAMEMAP   DYNAMIC_DATA1       19   14   ASCIIASCIIELEMENT                       
+LMSDynDynamicData.1                                                             
+Dynamic Data.1                                                                  
+NAMEMAP   PRELOAD_DATA1       19   14   ASCIIASCIIELEMENT                       
+LMSDynPreloadData.1                                                             
+Preload Data.1                                                                  
+NAMEMAP   BODY1               24   23   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5                                                        
+fakeframe (fakeframe.1)                                                         
+NAMEMAP   BODY1_REF           28   27   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.5_REF                                                    
+fakeframe (fakeframe.1)_REF                                                     
+NAMEMAP   BODY2               23   23   ASCIIASCIIELEMENT                       
+GlobalFixedToGroundBody                                                         
+GlobalFixedToGroundBody                                                         
+NAMEMAP   BODY2_REF           27   27   ASCIIASCIIELEMENT                       
+GlobalFixedToGroundBody_REF                                                     
+GlobalFixedToGroundBody_REF                                                     
+NAMEMAP   BODY3               24   21   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.1                                                        
+LZGgoubi (LZGgoubi.1)                                                           
+NAMEMAP   BODY3_REF           28   25   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.1_REF                                                    
+LZGgoubi (LZGgoubi.1)_REF                                                       
+NAMEMAP   BODY4               24   23   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2                                                        
+LZGhuosai (LZGhuosai.1)                                                         
+NAMEMAP   BODY4_REF           28   27   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.2_REF                                                    
+LZGhuosai (LZGhuosai.1)_REF                                                     
+NAMEMAP   BODY5               24   29   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3                                                        
+LZGhuosaigan (LZGhuosaigan.1)                                                   
+NAMEMAP   BODY5_REF           28   33   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.3_REF                                                    
+LZGhuosaigan (LZGhuosaigan.1)_REF                                               
+NAMEMAP   BODY6               24   25   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.4                                                        
+LZGshangbi (LZGshangbi.1)                                                       
+NAMEMAP   BODY6_REF           28   29   ASCIIASCIIELEMENT                       
+LMSDynBodyFromExisting.4_REF                                                    
+LZGshangbi (LZGshangbi.1)_REF                                                   
+NAMEMAP   EXP_FORC_SCALAR1    29   61   ASCIIASCIIELEMENT                       
+LMSDynExpressionForceScalar.1                                                   
+EXPFS-LZGhuosai (LZGhuosai.1)-LZGhuosaigan (LZGhuosaigan.1).1                   
+NAMEMAP   TSDA1               12   6    ASCIIASCIIELEMENT                       
+LMSDynTSDA.2                                                                    
+limit1                                                                          
+NAMEMAP   TSDA2               12   6    ASCIIASCIIELEMENT                       
+LMSDynTSDA.3                                                                    
+limit2                                                                          
+NAMEMAP   RSDA1               12   6    ASCIIASCIIELEMENT                       
+LMSDynRSDA.1                                                                    
+RSDA.1                                                                          
+NAMEMAP   BRACKET_JOINT1      20   59   ASCIIASCIIELEMENT                       
+LMSDynBracketJoint.1                                                            
+BRA-LZGhuosai (LZGhuosai.1)-LZGhuosaigan (LZGhuosaigan.1).1                     
+NAMEMAP   CYLINDRICAL_JNT1    24   53   ASCIIASCIIELEMENT                       
+LMSDynCylindricalJoint.1                                                        
+CYL-LZGhuosai (LZGhuosai.1)-fakeframe (fakeframe.1).1                           
+NAMEMAP   REVOLUTE_JOINT1     21   51   ASCIIASCIIELEMENT                       
+LMSDynRevoluteJoint.2                                                           
+REV-fakeframe (fakeframe.1)-LZGgoubi (LZGgoubi.1).2                             
+NAMEMAP   REVOLUTE_JOINT2     21   53   ASCIIASCIIELEMENT                       
+LMSDynRevoluteJoint.1                                                           
+REV-LZGshangbi (LZGshangbi.1)-LZGgoubi (LZGgoubi.1).1                           
+NAMEMAP   SPHERICAL_JOINT1    22   61   ASCIIASCIIELEMENT                       
+LMSDynSphericalJoint.1                                                          
+SPH-LZGhuosaigan (LZGhuosaigan.1)-LZGshangbi (LZGshangbi.1).1                   
+NAMEMAP   EXPRESSION1         18   9    ASCIIASCIIELEMENT                       
+LMSDynExpression.1                                                              
+bufferdis                                                                       
+NAMEMAP   SPLINE_CURVE1       19   14   ASCIIASCIIELEMENT                       
+LMSDynSplineCurve.1                                                             
+Spline Curve.1                                                                  
+NAMEMAP   EXPRESSION2         18   10   ASCIIASCIIELEMENT                       
+LMSDynExpression.2                                                              
+tanhuangli                                                                      
+NAMEMAP   POS_CONSTR_XYZ1     25   36   ASCIIASCIIELEMENT                       
+LMSDynPositionConstrXYZ.1                                                       
+CONSTR-POS-fakeframe (fakeframe.1).1                                            
+NAMEMAP   POS_CONS_ORIENT1    28   28   ASCIIASCIIELEMENT                       
+LMSDynPositionConstrOrient.1                                                    
+Position Constraint Orient.1                                                    
+NAMEMAP   INITCOND_2_BODY1    23   59   ASCIIASCIIELEMENT                       
+LMSDynInitCondTwoBody.1                                                         
+IC2-LZGhuosaigan (LZGhuosaigan.1)-LZGhuosai (LZGhuosai.1).1                     
+NAMEMAP   SENSOR_AXIS1        24   28   ASCIIASCIIELEMENT                       
+LMSDynSensorAxisSystem.3                                                        
+SENS-LZGgoubi (LZGgoubi.1).3                                                    
+NAMEMAP   SENSOR_AXIS2        24   30   ASCIIASCIIELEMENT                       
+LMSDynSensorAxisSystem.1                                                        
+SENS-LZGhuosai (LZGhuosai.1).1                                                  
+NAMEMAP   SENSOR_AXIS3        24   36   ASCIIASCIIELEMENT                       
+LMSDynSensorAxisSystem.2                                                        
+SENS-LZGhuosaigan (LZGhuosaigan.1).2                                            

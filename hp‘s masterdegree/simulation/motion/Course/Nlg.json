@@ -1,0 +1,56 @@
+{
+  "document": "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\NlgAnalysis\\NLG_Analysis1.CATAnalysis",
+  "cases": [
+    "AnalysisCase.1"
+  ],
+  "groups": {
+    "Bodies": [
+      "GlobalFixedToGroundBody",
+      "NLG_Strut_Up",
+      "NLG_Strut_Down",
+      "NLG_Torque_Up",
+      "NLG_Torque_Down",
+      "NLG_Tire (NLG_Tire.1)"
+    ],
+    "Constraints": [],
+    "Forces": [
+      "TIRE-SIMPL-NLG_Tire-NLG_Strut_Down.1",
+      "EXPFS-NLG_Strut_Up-NLG_Strut_Down.1",
+      "TSDA-NLG_Strut_Up-NLG_Strut_Down.1"
+    ],
+    "Joints": [
+      "TRA-NLG_Strut_Up-NLG_Strut_Down.1",
+      "REV-NLG_Tire-NLG_Strut_Down.1",
+      "REV-NLG_Torque_Up-NLG_Strut_Up.2",
+      "REV-NLG_Torque_Down-NLG_Strut_Down.3",
+      "SPH-NLG_Torque_Up-NLG_Torque_Down.1"
+    ],
+    "Controls": []
+  },
+  "body_mass_kg": {
+    "GlobalFixedToGroundBody": 1.0,
+    "NLG_Strut_Up": 4.185759652831224,
+    "NLG_Strut_Down": 3.568898707287041,
+    "NLG_Torque_Up": 0.21487227906165757,
+    "NLG_Torque_Down": 0.1842174914739631,
+    "NLG_Tire (NLG_Tire.1)": 19.1967036829188
+  },
+  "docs": [
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGAnalysis.CATAnalysis",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\Product2_Root.CATProduct",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\fakeframe.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGshangbi.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGhuosaigan.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGhuosai.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\LZGgoubi.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Lzg\\GlobalFixedToGroundPart2.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\NlgAnalysis\\NLG_Analysis1.CATAnalysis",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG.CATProduct",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Tire.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Strut_Down.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Strut_Up.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\GlobalFixedToGroundPart.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Torque_Up.CATPart",
+    "D:\\ai\\coedx\\masterdegree\\motion_course\\models\\Nlg\\Nlg\\NLG_Torque_Down.CATPart"
+  ]
+}
