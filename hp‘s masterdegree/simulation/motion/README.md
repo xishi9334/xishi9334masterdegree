@@ -1,6 +1,8 @@
 # Virtual.Lab Motion 13.3 整机实操
 
-最新整机方案见[第 16 步](START.html#16)和[横漂复核](Lateral/Review.html)。双击 Lateral/Run.cmd 复算。144 组通过三档初筛，其中 1213、1223、1233 因 0.20 ms 超时使用更细的步长组合。详情见[复算说明](Lateral/README.md)。
+最新整机方案见[第 17 步](START.html#17)和[统一步长试验](Uniform/Review.html)。双击 Uniform/Run.cmd 复算统一档，或用 Uniform/RunMatrix.cmd 复算降低重试的分组方案。144 组均以 0.20 ms 最大步长完成。详情见[复算说明](Uniform/README.md)。
+
+上一轮对照见[第 16 步](START.html#16)和[横漂复核](Lateral/Review.html)。双击 Lateral/Run.cmd 复算。144 组通过三档初筛，其中 1213、1223、1233 因 0.20 ms 超时使用更细的步长组合。详情见[复算说明](Lateral/README.md)。
 
 在电脑上用 Git LFS 拉取本目录。确认 Models 内的大文件已下载，再用浏览器打开 START.html。网页需要旁边的 Course 文件夹。第 4 步直接计算，第 5 步回放，第 6 步绘图与导出。
 
