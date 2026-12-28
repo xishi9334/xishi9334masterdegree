@@ -53,3 +53,7 @@ MCP 连接前核对端口与 AEDT 进程对应关系。若启动的是 `-ng` 模
 `export_static_field` 的 `sample_points_m` 固定以米输入。例如在毫米模型中采样 (3, 0, 10) mm，传入 `[[0.003, 0, 0.010]]`。工具会换算为模型长度单位写入临时采样文件。导出的 `.fld` 坐标仍以米表示，B 使用 T，H 使用 A/m。工具逐行检查点数、坐标和矢量分量，验证失败时不会发布文件。
 
 参考项目为 [Ansys 官方 PyAEDT-MCP](https://github.com/ansys/pyaedt-mcp) 和 [LaplaceYoung 的 AEDT MCP](https://github.com/LaplaceYoung/ansys-aedt-mcp)。静磁算例的电流边界依据 [Ansys Maxwell 静磁场说明](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/Subsystems/Maxwell/Content/MagnetostaticFieldCalculation.htm)。
+
+## Maxwell 3D 仿真实例
+
+[双盘电涡流制动器 D 模型](AD3D/)包含恒流与 24 V 电压驱动两份教学工程。

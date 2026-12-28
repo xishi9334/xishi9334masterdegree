@@ -2,7 +2,7 @@
 
 研究资料与仿真工程备份。
 
-- [ANSYS · AEDT Workflow MCP](simulation/ansys/) · Maxwell 3D 静磁场建模、求解和磁场导出
+- [ANSYS · AEDT Workflow MCP](hp%E2%80%98s%20masterdegree/simulation/ansys/) · Maxwell 3D 静磁场建模、求解和磁场导出
 
 - [调研](hp%E2%80%98s%20masterdegree/%E8%B0%83%E7%A0%94/) · 固定翼无人机短距着陆拦阻技术综述
 - [simulation](hp%E2%80%98s%20masterdegree/simulation/) · 仿真工程备份下载入口
