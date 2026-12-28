@@ -1,5 +1,15 @@
 # AEDT Workflow MCP
 
+## Maxwell 3D 完整求解工程备份
+
+**[下载 Maxwell_D_solved.zip（644.4 MB）](https://github.com/xishi9334/xishi9334masterdegree/releases/download/simulation-backups/Maxwell_D_solved.zip)** · [查看同一 Release 中的 Motion、Simulink 备份](https://github.com/xishi9334/xishi9334masterdegree/releases/tag/simulation-backups)
+
+压缩包包含双盘电涡流制动器 D 模型的 27 组 Maxwell 3D 工程及求解结果，涵盖 24 个恒流查表节点、1 个独立插值验证点和 2 个 24 V 直供算例。完整解压后，保持每个 `.aedt` 文件与对应的 `.aedtresults` 文件夹同级，用 AEDT 2024 R2 打开工程。[查看工况说明、转矩表和原始曲线](AD3D/LUT24/)。
+
+文件大小为 644,423,681 字节。SHA-256 校验值为 `ffd739b3ade4c6b5b2cf293f88d5724ff2525da6e1b186fc7a2f6781488b7d1d`。
+
+## MCP 工具
+
 面向 Windows 上的 Ansys Electronics Desktop。通过 stdio 提供 19 个工具，默认连接 `127.0.0.1:50051` 上已启动的 AEDT 2024 R2。
 
 | 操作 | 工具 |
