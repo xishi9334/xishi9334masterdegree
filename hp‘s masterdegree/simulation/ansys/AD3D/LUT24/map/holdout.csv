@@ -1,0 +1,2 @@
+﻿gap_mm,branch_A,rpm,Nm,kind,case,dt_ms,start_ms,end_ms,prev_Nm,delta_pct,disc0_Nm,disc1_Nm,shaft_kW,solid_kW,balance_pct,I_min_A,I_max_A,I_end_A,I_mean_A,I_prev_A
+0.925,12,1250,305.75348689780037,current,Holdout_20261228_220502,0.375,36.0,48.0,307.5574101956889,-0.5865322174291702,152.21061748176547,153.5428694160349,40.023037843649696,40.88954564368454,2.165022563804042,12.0,12.0,12.0,12.0,12.0

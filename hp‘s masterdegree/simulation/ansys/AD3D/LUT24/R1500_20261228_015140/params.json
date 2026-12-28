@@ -1,0 +1,39 @@
+{
+  "sector": true,
+  "coil_height": 134,
+  "disc": 27,
+  "bore": 60,
+  "rpm": [
+    1500
+  ],
+  "core": 35,
+  "shoe": 39,
+  "stage_ms": 50,
+  "turns": 350,
+  "sigma": 3500000,
+  "amps": 24,
+  "voltage": false,
+  "WorkingFace": 10,
+  "GapFaces": 10,
+  "cores": 1,
+  "groups": {
+    "R1500": [
+      [
+        "AD5090",
+        0.85,
+        1500,
+        15,
+        0.3125
+      ]
+    ]
+  },
+  "cases": [
+    [
+      "AD5090",
+      0.85,
+      1500,
+      15,
+      0.3125
+    ]
+  ]
+}

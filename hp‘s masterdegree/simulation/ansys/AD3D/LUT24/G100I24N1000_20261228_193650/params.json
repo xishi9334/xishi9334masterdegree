@@ -1,0 +1,39 @@
+{
+  "sector": true,
+  "coil_height": 134,
+  "disc": 27,
+  "bore": 60,
+  "rpm": [
+    1000
+  ],
+  "core": 35,
+  "shoe": 39,
+  "stage_ms": 45,
+  "turns": 350,
+  "sigma": 3500000,
+  "amps": 24,
+  "voltage": false,
+  "WorkingFace": 10,
+  "GapFaces": 10,
+  "cores": 1,
+  "groups": {
+    "G100I24N1000": [
+      [
+        "AD5090",
+        1.0,
+        1000,
+        15,
+        0.375
+      ]
+    ]
+  },
+  "cases": [
+    [
+      "AD5090",
+      1.0,
+      1000,
+      15,
+      0.375
+    ]
+  ]
+}
