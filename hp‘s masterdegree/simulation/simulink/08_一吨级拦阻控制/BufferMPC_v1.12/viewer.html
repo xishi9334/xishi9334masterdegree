@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>挂索缓冲优先 MPC · v1.12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;font:14px/1.55 "Microsoft Yahei",sans-serif;color:#142b43}main{max-width:1240px;margin:auto;padding:24px}header{border-top:5px solid #047d78}small{letter-spacing:2px;color:#00736b;font-weight:bold;display:block;margin-top:14px}h1{margin:5px 0;font-size:26px}p{margin:5px 0 14px;color:#536477}select,button{font:inherit;padding:7px 11px;background:white;border:1px solid #c8d3dc;color:inherit;border-radius:5px;cursor:pointer}button.on{color:white;background:#17334e}#bar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}section,article{background:white;border:1px solid #dde4e9;border-radius:8px;padding:12px}section{overflow:auto}#charts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:6px;border-bottom:1px solid #eee}th{color:#617387;font-size:13px}td:first-child,th:first-child{text-align:left}i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.ok{color:#007860}.bad{color:#b44226}svg{width:100%;display:block;font:12px Arial;overflow:visible}b{margin-left:8px}.note{margin:10px 2px;font-size:13px}#desc{font-weight:bold}article{min-width:0} @media(max-width:800px){main{padding:10px}#charts{grid-template-columns:1fr}}
+
+td:first-child{font-weight:bold} #desc{margin-bottom:8px} #charts article{padding-top:6px} select{font-weight:bold} .badge{color:#00756b}
+</style>
+<main><header><small>SIMULINK　 /　 V1.12　 /　 钩索耦合预测控制</small><h1>挂索首峰、二次加载与差动纠偏</h1><p>首峰取前 100 ms 的钩侧最大单边张力。后段取 100～500 ms 内的最大值。两段均按 10 ms 滑动窗口计算最大正上升率。</p></header>
+<div id="bar"><select id="ic"></select></div><div id="desc"></div>
+<section><table><thead><tr><th>控制方案</th><th>首峰 N</th><th>初段 N/s</th><th>后段 N</th><th>后段 N/s</th><th>全索峰值 N</th><th>行程 m</th><th>末偏差 m</th><th>末偏航 °</th><th>滑移 m</th><th>约束</th></tr></thead><tbody id="rows"></tbody></table></section>
+<div id="charts"></div><p class="note">首峰取左右两侧中较大的值。图中上升率为左右两侧各自计算后再取较大值，负值表示两侧均在卸载。全索峰值包含八段索，累计滑移只计带载时段。表格采用原始求解步长统计，图中连线经过抽样，重合部分以后绘制的曲线为准。</p>
+<p class="note">末态取纵向速度首次降至零。约束通过表示拦停且累计滑移、最大张力、行程均未超限，不代表回中。0～100 ms 零制动仅作为首峰参照。1 t 为理想缩比等效。结果未计计算延迟。</p></main>
+<script>
+const D=DATAHERE,el=k=>document.getElementById(k),ics=['0.375_6','0.375_4','0.25_6','0.25_4','1.5_6','1.0_4'],colors=['#718296','#be671b','#00796c','#6a4caa','#2069a4'];
+const labels={old:'v1.11 默认',oldpos:'v1.11 位置择优',guard:'旧摩擦保护',buffer:'v1.12 缓冲优先',balanced:'v1.12 兼顾偏航',gate:'仅延后加载',unlocked:'取消初始锁定',free:'零制动参照',matched:'均值回放',mean:'等力矩优化'};
+let tab=0;ics.forEach((k,i)=>el('ic').add(new Option((i>=4?'1 t':'20 kg')+'　+'+k.replace('_',' m　+')+'°',i)));el('ic').onchange=()=>{if(+el('ic').value>=4)tab=0;draw()};
+let tabs=['新版与旧版','初始卸载与后续优化','差动贡献','旧摩擦保护对照'];
+tabs.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{tab=i;draw()};el('bar').append(b)});
+function draw(){
+ let n=+el('ic').value;
+ document.querySelectorAll('button').forEach((b,i)=>{b.className=i==tab?'on':'';b.hidden=n>=4&&i>0});
+ let group=n>=4?['old','balanced','buffer']:[['old','oldpos','buffer','balanced'],['free','gate','buffer','unlocked'],['matched','mean','buffer'],['old','guard','buffer']][tab];
+ let lines=group.map(k=>[D[k+'_'+ics[n]],k]);let a=lines[0][0].a,b=lines[2][0].a;
+ el('desc').textContent=tab==0?'缓冲优先相对 v1.11 默认方案，首峰降低 '+((1-b[0]/a[0])*100).toFixed(1)+'%，初段最大上升率降低 '+((1-b[1]/a[1])*100).toFixed(1)+'%，后段最大上升率降低 '+((1-b[3]/a[3])*100).toFixed(1)+'%。':['','各方案的首峰可能重合。比较 100 ms 之后的再加载可判断冲击是否被推迟。','均值回放保留缓冲优先方案逐时刻的平均转矩，取消左右差动。','旧摩擦保护在部分工况超过 20 m 行程限值。'][tab];
+ el('rows').innerHTML=lines.map(([r,k],i)=>'<tr><td><i style="background:'+colors[i]+'"></i>'+labels[k]+'</td>'+r.a.map((v,j)=>'<td>'+((k=='free'&&j>1&&j!=4)?'—':v.toFixed([2,1,2,1,2,2,3,2,4][j]))+'</td>').join('')+'<td class="'+(r.ok?'ok':'bad')+'">'+(k=='free'?'参照':r.ok?'通过':'超限')+'</td></tr>').join('');
+ el('charts').innerHTML=['首峰放大 · 单侧张力 / N','挂索后 500 ms · 单侧张力 / N','10 ms 滑动上升率 / (N/s)','左右指令转矩差 / (N·m)','重心横向偏差 / m','机身偏航角 / °'].map((title,j)=>{
+ let X=513,Y=142,xx=59,yy=12,t=j===0?100:j<3?500:Math.ceil(Math.max(...lines.map(([r])=>r.whole.at(-1)[0]))),idx=[1,1,2,4,1,2][j];
+ let pts=lines.map(([r,k])=>j>=3&&k=='free'?[]:(j<3?r.early:r.whole).filter(q=>q[0]<=t&&(j!=2||q[0]>=10)).map(q=>[q[0],q[idx]]));
+ let v=pts.flat().map(q=>q[1]),lo=Math.min(0,...v),hi=Math.max(.001,...v),x=a=>xx+a*(X-xx)/t,y=a=>Y-(a-lo)*(Y-yy)/(hi-lo);
+ let s='<article><b>'+title+'</b><svg viewBox="0 0 540 170">';
+ for(let i=0;i<=4;i++){let a=lo+(hi-lo)*i/4;s+='<path d="M59 '+y(a)+'H513" stroke="#e4ebef"/><text x="54" y="'+(y(a)+4)+'" text-anchor="end" fill="#5b6b79">'+a.toFixed(hi-lo>100?0:hi-lo<10?2:1)+'</text>'}
+ let count=j<3?5:t;
+ for(let i=0;i<=count;i++)s+='<text x="'+x(i*t/count)+'" y="160" text-anchor="middle" fill="#5b6b79">'+i*t/count+(i==count?(j<3?' ms':' s'):'')+'</text>';
+ if(j==1||j==2)s+='<path d="M'+x(100)+' 12V142" stroke="#849ab1" stroke-dasharray="3,4"/>';
+ pts.forEach((ps,i)=>{if(ps.length)s+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(i==2?2.8:1.9)+'" '+(i==3?'stroke-dasharray="5,4"':'')+' points="'+ps.map(q=>x(q[0]).toFixed(2)+','+y(q[1]).toFixed(2)).join(' ')+'"><title>'+labels[lines[i][1]]+'</title></polyline>'});return s+'</svg></article>'}).join('');
+}draw()
+</script></html>

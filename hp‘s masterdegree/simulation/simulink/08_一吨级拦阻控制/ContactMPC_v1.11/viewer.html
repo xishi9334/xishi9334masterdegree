@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>钩索耦合预测控制 · v1.11</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;font:14px/1.55 "Microsoft Yahei",sans-serif;color:#142b43}main{max-width:1240px;margin:auto;padding:24px}header{border-top:5px solid #047d78}small{letter-spacing:2px;color:#00736b;font-weight:bold;display:block;margin-top:14px}h1{margin:5px 0;font-size:26px}p{margin:5px 0 14px;color:#536477}select,button{font:inherit;padding:7px 11px;background:white;border:1px solid #c8d3dc;color:inherit;border-radius:5px;cursor:pointer}button.on{color:white;background:#17334e}#bar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}section,article{background:white;border:1px solid #dde4e9;border-radius:8px;padding:12px}section{overflow:auto}#charts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:6px;border-bottom:1px solid #eee}th{color:#617387;font-size:13px}td:first-child,th:first-child{text-align:left}i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.ok{color:#007860}.bad{color:#b44226}svg{width:100%;display:block;font:12px Arial;overflow:visible}b{margin-left:8px}.note{margin:10px 2px;font-size:13px}#desc{font-weight:bold}article{min-width:0} @media(max-width:800px){main{padding:10px}#charts{grid-template-columns:1fr}}
+</style>
+<main><header><small>SIMULINK　 /　 V1.11　 /　 仿真结果</small><h1>同向偏心与偏航下，差动张力能纠正多少偏移？</h1><p>以纵向速度首次降至零为终点。表内峰值和累计量取自求解步长数据，连线为显示抽样。</p></header>
+<div id="bar"><select id="ic"></select></div><div id="desc"></div>
+<section><table><thead><tr><th>方案</th><th>末偏差 m</th><th>最远偏移 m</th><th>末偏航 °</th><th>距离 m</th><th>时间 s</th><th>滑移 m</th><th>峰值 N</th><th>横向 g</th><th>约束</th></tr></thead><tbody id="rows"></tbody></table></section>
+<div id="charts"></div><p class="note">末偏差是重心相对中心线的横坐标。回中筛查要求 20 kg 模型 |y| ≤ 0.10 m 或 1 t 模型 |y| ≤ 0.40 m，同时 |ψ| ≤ 1°，并满足三项约束。峰值取左右共八段的最大张力。曲线中的滑移为有符号位移，表中为带载时的累计绝对量。指令回放保持平均转矩，去除左右差动，可能导致超限。</p>
+<p class="note">本页离线可用。1 t 结果采用等时间理想缩放。试算限值、全状态反馈及计算延迟均需实测核对。不同方案的曲线在各自终点截止。</p></main>
+<script>
+const D=DATAHERE,el=k=>document.getElementById(k),ics=[[.375,6],[.375,4],[.25,6],[.25,4]],colors=['#718296','#b96523','#007b73','#784ca9','#1d6ab1','#aa3951'];
+let tab=0;ics.forEach(([e,p],i)=>el('ic').add(new Option('偏心 +'+e+' m　偏航 +'+p+'°',i)));el('ic').onchange=draw;
+const tabs=['主要对照','位置与偏航取舍','差动贡献','约束敏感性','1 t 等效','小偏心'];
+tabs.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{tab=i;draw()};el('bar').append(b)});
+function draw(){
+ document.querySelectorAll('button').forEach((b,i)=>b.className=i==tab?'on':'');
+ let n=+el('ic').value;el('ic').disabled=tab>=4;let lines=D.views[tab][tab>=4?0:n].map(([k,name])=>[D.records[k],name]);
+ el('desc').textContent=['20 kg　·　10 m/s　·　试算上限为 0.10 m、50 N、20 m','六组搜索参数，按当前工况末端绝对偏差排序。编号对应随机种子。','观察等力矩独立优化和平均转矩回放的差别。','各行括号依次为滑移、张力、距离上限，单位为 m、N、m。','1 t　·　40 m/s　·　试算上限为 0.40 m、10 kN、80 m。比较两组同向工况。','20 kg　·　固定初始偏心 0.15 m，比较 2°、4°、6°。完整网格见报告。'][tab];
+ el('rows').innerHTML=lines.map(([r,name],i)=>'<tr><td><i style="background:'+colors[i]+'"></i>'+name+'</td>'+r.a.map((v,j)=>'<td>'+v.toFixed([3,3,2,2,2,4,2,3][j])+'</td>').join('')+'<td class="'+(r.ok?'ok':'bad')+'">'+r.msg+'</td></tr>').join('');
+ el('charts').innerHTML=['重心横向偏差 / m','机身偏航角 / °','纵向速度 / (m/s)','左右指令转矩差 / (N·m)','钩侧较大张力 / N','相对滑移位移 / m'].map((title,j)=>{
+ let W=530,H=169,xx=48,yy=10,X=510,Y=140,t=Math.ceil(Math.max(...lines.map(([r])=>r.a[4]))),v=lines.flatMap(([r])=>r.c.map(x=>x[j+1])),lo=Math.min(0,...v),hi=Math.max(0.001,...v),x=a=>xx+a*(X-xx)/t,y=a=>Y-(a-lo)*(Y-yy)/(hi-lo);
+ let s='<article><b>'+title+'</b><svg viewBox="0 0 '+W+' '+H+'">';
+ for(let i=0;i<=4;i++){let a=lo+(hi-lo)*i/4;s+='<path d="M48 '+y(a)+'H510" stroke="#e4ebef"/><text x="43" y="'+(y(a)+4)+'" text-anchor="end" fill="#5b6b79">'+a.toFixed(hi-lo>100?0:hi-lo<.2?3:2)+'</text>'}
+ for(let i=0;i<=t;i++)s+='<text x="'+x(i)+'" y="159" text-anchor="middle" fill="#5b6b79">'+i+(i==t?' s':'')+'</text>';
+ lines.forEach(([r,name],i)=>s+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.1" points="'+r.c.map(a=>x(a[0]).toFixed(2)+','+y(a[j+1]).toFixed(2)).join(' ')+'"><title>'+name+'</title></polyline>');return s+'</svg></article>'}).join('');
+}draw()
+</script></html>

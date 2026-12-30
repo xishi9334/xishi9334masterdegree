@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双侧拦阻 · 28 组纠偏对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#152d40;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1280px;margin:auto;padding:26px}header,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between}h1,h3,p{margin:0}h1{font-size:26px}h3{font-size:16px;font-weight:600}header b{color:#067563;letter-spacing:1px}nav{margin:18px 0;gap:12px 24px}button{font:inherit;color:#294453;background:white;border:1px solid #c8d3dd;padding:4px 13px;cursor:pointer;border-radius:6px}button.on{color:white;background:#123d53;border-color:#123d53}article,section{background:white;border:1px solid #dee6ed;padding:15px 20px;border-radius:10px;overflow:auto}.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}article{min-width:0}svg{width:100%;display:block;touch-action:pan-y}text{font:12px sans-serif;fill:#526878}.sm,footer{font-size:13px;color:#526878}td,th{white-space:nowrap;text-align:right;padding:7px 6px;border-bottom:1px solid #e7edf2}th{font-size:13px}td:first-child,th:first-child{text-align:left}table{width:100%;border-collapse:collapse}#finding{padding-top:10px;font-weight:600}.row{gap:6px}#range{flex:1;accent-color:#006e62}footer{padding-top:14px}.key{font-weight:bold}#legend{display:flex;gap:18px}.at{display:flex;gap:16px;flex-wrap:wrap;font-size:13px} @media(max-width:870px){.plots{grid-template-columns:1fr}main{padding:14px}h1{font-size:21px}button{padding:4px 8px}} </style>
+<main><header><div><b>1 t　/　40 m/s　/　v1.7</b><h1>遗传算法整定与模型预测控制</h1></div><div id="legend"></div></header>
+<nav><div class="row" id="offset">重心偏心距 (m) </div><div class="row" id="yaw">偏航角 (°) </div></nav>
+<section><h3>纵向速度首次归零时的状态与全程峰值</h3><table><thead><tr><th>控制方式</th><th>末端横移 m</th><th>末端偏航 °</th><th>横向峰值 g</th><th>纵距 m</th><th>时间 s</th><th>反向峰值 °</th><th>前 100 ms 峰值 kN</th><th>峰值索力 kN</th><th>前 100 ms 积分 N·s</th><th>触顶占比</th></tr></thead><tbody id="summary"></tbody></table><p id="finding"></p><button id="zoom" onclick="zoom()">放大前 200 ms</button></section>
+<div class="plots"></div><section class="row"><label for="range">查看时刻</label><input type="range" id="range" min="0" max="4" step=".002" value=".8"><b id="stamp"></b><span class="sm">曲线上移动鼠标也可读数</span></section>
+<footer>向左为正，航向角不等同于速度方向。峰值索力取两侧较大者，积分为两侧张力之和对时间的积分。反向峰值为与初始偏航相反方向的最大幅值，零初始偏航不定义。触顶指至少一侧达到 800 N·m。放大模式仅更改曲线时间轴，表格仍统计全程。灰色虚线指示读数时刻，曲线取邻近记录点，末端后不外推。表格使用完整步长数据。<br>电磁制动为假设的一阶转矩模型。未验证停后回弹、稳定保持与实机极限。峰值与偏差仅供本次数值试验比较。</footer></main>
+<script>
+const cases=__TRACES__;
+const $=n=>document.getElementById(n),names=['GA v1.6','NMPC v1.7'],colors=['#b74e23','#007877','#4555b6'];
+if(cases.length===84)names.push('软启动 NMPC');
+let y0=1.5,ang=6,rows=[],plots=[];
+const specs=[['重心横移 (m)',r=>r[2]],['横向加速度 (g)',r=>r[8]],['较高侧张力 (kN)',r=>Math.max(r[5],r[6])/1000],['偏航角 (°)',r=>r[3]],['左侧索力 (kN)',r=>r[5]/1000],['右侧索力 (kN)',r=>r[6]/1000],['较高侧制动指令 (N·m)',r=>Math.max(r[10],r[11])],['纵向减速度 (g)',r=>r[7]]];
+let scale=1;
+function zoom(){scale=scale===1?20:1;$('range').max=4/scale;$('range').value=scale===1?.8:.05;$('zoom').textContent=scale===1?'放大前 200 ms':'返回全程';show()}
+function buttons(id,v){for(const z of v){let b=document.createElement('button');b.textContent=id==='yaw'&&z>0?'+'+z:z;b.onclick=()=>{if(id==='yaw')ang=z;else y0=z;show()};$(id).append(b)}}
+function fmt(x,n=3){return Math.abs(x)<.5*10**-n?(0).toFixed(n):x.toFixed(n)}
+function key(i,s){return '<span class="key" style="color:'+colors[i]+'">'+s+'</span>'}
+function show(){
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.textContent===(b.parentNode.id==='yaw'?ang:y0)));
+rows=cases.filter(r=>r.offset_m===y0&&Math.round(r.yaw0_deg)===ang);
+$('summary').innerHTML=rows.map((r,i)=>'<tr>'+[key(i,names[i]),fmt(r.y_m),fmt(r.yaw_deg),fmt(r.lat_g),fmt(r.x_m,2),fmt(r.t_s),r.reverse_deg===null?"—":fmt(r.reverse_deg,2),fmt(r.hit100_kN,3),fmt(Math.max(r.peakL_N,r.peakR_N)/1000,2),fmt(r.impulse100_Ns,1),fmt(r.sat_pct,2)+'%'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+let a=rows[0],b=rows[1];function change(d){return (d>0?'增加 ':d<0?'减少 ':'变化 ')+fmt(Math.abs(d))}
+$('finding').textContent='与 GA 相比，NMPC 的末端横移绝对值'+change(Math.abs(b.y_m)-Math.abs(a.y_m))+' m，横向峰值'+change(b.lat_g-a.lat_g)+' g，前 100 ms 张力峰值'+change(b.hit100_kN-a.hit100_kN)+' kN，纵距'+change(b.x_m-a.x_m)+' m。';if(rows.length===3)$('finding').textContent+=' 软启动相对 GA 的前 100 ms 积分'+change(rows[2].impulse100_Ns-a.impulse100_Ns)+' N·s。';
+let root=document.querySelector('.plots');root.innerHTML='';plots=[];
+for(let [title,get] of specs){
+ let vals=rows.flatMap(r=>r.trace.filter(z=>z[0]<=4/scale).map(get)),lo=Math.min(...vals,0),hi=Math.max(...vals,0),d=hi-lo||1;if(title.includes("指令")){hi=800;d=800}
+ lo-=.09*d;hi+=.09*d;const X=t=>54+123*scale*t,Y=y=>188-(y-lo)/(hi-lo)*172;
+ let g='';for(let j=0;j<=4;j++){
+ let y=lo+(hi-lo)*j/4;g+='<path stroke="#e4ebef" d="M54 '+Y(y)+'h492M'+X(j/scale)+' 16V188"/><text x="46" y="'+(Y(y)+4)+'" text-anchor="end">'+fmt(y,2)+'</text><text x="'+X(j/scale)+'" y="206" text-anchor="middle">'+(j/scale)+'</text>'}
+ g+='<text x="566" y="206">s</text><path d="M54 '+Y(0)+'h492" stroke="#93a6b2"/>';
+ if(title.includes('指令'))g+='<path stroke="#aab4bb" stroke-dasharray="5 3" d="M54 '+Y(760)+'h492"/>';
+ rows.forEach((r,i)=>g+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.2" points="'+r.trace.filter(z=>z[0]<=4/scale).map(z=>X(z[0]).toFixed(2)+','+Y(get(z)).toFixed(2)).join(' ')+'"/>');
+ const card=document.createElement('article');card.innerHTML='<h3>'+title+'</h3><svg viewBox="0 0 580 216">'+g+'<path stroke="#536c7d" stroke-dasharray="4 3" d="M0 16V188"/></svg><div class="at"></div>';root.append(card);
+ let svg=card.querySelector('svg');svg.onpointermove=e=>{let v=svg.getBoundingClientRect();$('range').value=((e.clientX-v.left)/v.width*580-54)/(123*scale);read()};
+ plots.push({get,txt:card.lastChild,line:svg.lastChild})
+}read()}
+function read(){let t=+$('range').value;$('stamp').textContent=fmt(t)+' s';for(let p of plots){p.line.setAttribute('transform','translate('+(54+123*scale*t)+' 0)');p.txt.innerHTML=rows.map((r,i)=>{let z=r.trace,idx=Math.min(z.length-1,Math.round(t/.002));if(t>=z.at(-1)[0]-.001)idx=z.length-1;return key(i,names[i]+' '+(t>r.t_s?'—':fmt(p.get(z[idx]))))}).join('')}}
+$('range').oninput=read;$('legend').innerHTML=names.map((n,i)=>key(i,'● '+n)).join('');buttons('offset',[0,.5,1,1.5]);buttons('yaw',[-6,-4,-2,0,2,4,6]);show()
+</script></html>

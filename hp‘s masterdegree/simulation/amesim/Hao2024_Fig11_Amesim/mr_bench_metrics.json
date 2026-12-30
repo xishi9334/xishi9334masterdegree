@@ -1,0 +1,50 @@
+{
+  "assumptions": {
+    "mass_kg": 2.0,
+    "initial_speed_mps": 1.0,
+    "initial_excitation": 0.32,
+    "fixed_excitation": 0.45,
+    "viscous_coefficient_ns_per_m": 0.8,
+    "zero_field_force_n": 0.2,
+    "controllable_force_span_n": 3.0,
+    "speed_regularization_mps": 0.002,
+    "stop_threshold_mps": 0.01,
+    "actuator_time_constant_s": 0.04,
+    "reference_deceleration_mps2": 1.02,
+    "pid_kp_s2_per_m": 0.65,
+    "pid_ki_s_per_m": 3.0,
+    "pid_kd_s3_per_m": 0.005,
+    "pid_derivative_filter_s": 0.04,
+    "run_duration_s": 2.5,
+    "output_interval_s": 0.001
+  },
+  "results": {
+    "Fixed": {
+      "stop_time_s": 1.0345137176369532,
+      "stop_distance_m": 0.490615494914287,
+      "peak_deceleration_mps2": 1.11580718113626,
+      "peak_brake_force_n": 2.23161436227252,
+      "terminal_speed_mps": -5.154471452048063e-18,
+      "brake_work_j": 0.9999995380896942,
+      "kinetic_energy_drop_j": 1.0,
+      "energy_balance_error_j": -4.619103057823537e-07,
+      "samples": 2501
+    },
+    "PID": {
+      "stop_time_s": 1.1332530253402995,
+      "stop_distance_m": 0.5878380232504966,
+      "peak_deceleration_mps2": 0.97999884000348,
+      "peak_brake_force_n": 1.95999768000696,
+      "terminal_speed_mps": 3.35476245284826e-15,
+      "brake_work_j": 1.0000019876084592,
+      "kinetic_energy_drop_j": 1.0,
+      "energy_balance_error_j": 1.987608459153023e-06,
+      "samples": 2501
+    }
+  },
+  "relative_reduction_percent": {
+    "stop_time_s": -9.544514105514967,
+    "stop_distance_m": -19.81644064323628,
+    "peak_deceleration_mps2": 12.171309114042646
+  }
+}

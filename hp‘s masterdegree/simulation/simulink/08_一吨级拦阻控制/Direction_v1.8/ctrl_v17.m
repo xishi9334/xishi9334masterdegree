@@ -1,0 +1,81 @@
+function ctrl_v17(b)
+% MATLAB Level-2 S-Function，每个采样点由 Simulink 直接调用。
+b.NumDialogPrms=3;
+b.DialogPrmsTunable={'Nontunable','Nontunable','Nontunable'};
+b.NumInputPorts=4;b.NumOutputPorts=4;
+for j=1:4
+    b.InputPort(j).Dimensions=1+2*(j>=3);b.InputPort(j).DatatypeID=0;
+    b.InputPort(j).DirectFeedthrough=true;
+end
+for j=1:4
+    b.OutputPort(j).Dimensions=1;b.OutputPort(j).DatatypeID=0;
+end
+a=b.DialogPrm(1).Data;
+b.SampleTimes=[a(1) 0];
+b.RegBlockMethod('PostPropagationSetup',@allocate);
+b.RegBlockMethod('InitializeConditions',@reset);
+b.RegBlockMethod('Outputs',@tick);
+b.RegBlockMethod('Update',@commit);
+end
+function allocate(b)
+b.NumDworks=1;b.Dwork(1).Name='memory';b.Dwork(1).Dimensions=182;
+b.Dwork(1).DatatypeID=0;b.Dwork(1).Complexity='Real';b.Dwork(1).UsedAsDiscState=true;
+end
+function reset(b)
+b.Dwork(1).Data=zeros(182,1);
+end
+function tick(b)
+% 仅计算当前输出，状态只在 Update 提交
+[cmd,ref,~,delta]=control(b);
+b.OutputPort(1).Data=cmd(1); b.OutputPort(2).Data=cmd(2); b.OutputPort(3).Data=ref; b.OutputPort(4).Data=delta;
+end
+function commit(b)
+[~,~,z]=control(b);
+b.Dwork(1).Data=z;
+end
+function [cmd,ref,z,delta]=control(b)
+a=b.DialogPrm(1).Data; R=b.DialogPrm(2).Data;
+if a(2)==5 || a(2)==6
+    [cmd,ref,z,delta]=nmpc_tick(b.CurrentTime,b.InputPort(3).Data,b.InputPort(4).Data,...
+        [b.InputPort(1).Data;b.InputPort(2).Data],a,b.Dwork(1).Data);
+    return
+end
+Ts=a(1);mode=a(2);lim=a(3);kp=a(5);ki=a(6);kd=a(7);tf=a(8);
+% 参考表有等时间间隔，停稳前如超出表尾则维持末值
+q=min(max(0,b.CurrentTime/R(2,1)),size(R,1)-1);
+j=min(1+floor(q),size(R,1)-1);f=q-j+1;
+row=(1-f)*R(j,:)+f*R(j+1,:);ref=row(2);
+qf=min(max(0,(b.CurrentTime+a(9))/R(2,1)),size(R,1)-1);
+jf=min(1+floor(qf),size(R,1)-1);f=qf-jf+1;
+ff=max(0,(1-f)*R(jf,3)+f*R(jf+1,3));
+T=[b.InputPort(1).Data;b.InputPort(2).Data];
+s=b.Dwork(1).Data;I=s(1:2);delta=0;memory=0;
+if mode==3
+    K=b.DialogPrm(3).Data; q=b.InputPort(3).Data; vel=b.InputPort(4).Data;
+    idx=min(round(b.CurrentTime/Ts)+1,size(K,1));
+    % 左、右增量反号。限幅确保参考张力非负。挂索初期渐入。
+    bound=min(a(11),ref);
+    delta=-1000*K(idx,1:4)*[q(2);vel(2);q(3);vel(3)];
+    delta=min(1,max(0,(b.CurrentTime-.04)/.12))*max(-bound,min(bound,delta));
+elseif mode==4
+    K=b.DialogPrm(3).Data; idx=min(round(b.CurrentTime/Ts)+1,size(K,1));
+    [delta,ff,ref,memory]=allocate_v16(b.CurrentTime,b.InputPort(3).Data,b.InputPort(4).Data,K(idx,:),a,ref,ff,s(7));
+end
+inc=[delta;-delta];
+err=ref+inc-T;
+% 测量微分避免目标阶跃引起微分冲击；低通滤波，条件积分防饱和
+D=(tf*s(5:6)+T-s(3:4))/(tf+Ts);
+raw=ff+a(10)*inc+kp*err+I-kd*D;
+if mode==4 && b.CurrentTime<.048
+    raw=raw*(1-opposite_mix(a));
+end
+if mode==0
+    raw=[a(4);a(4)];
+elseif mode==1
+    raw=[ff;ff];
+else
+    keep=(raw<lim | err<0) & (raw>0 | err>0);
+    I=I+ki*Ts*err.*keep;
+end
+cmd=max(0,min(lim,raw));z=[I;T;D;memory;zeros(175,1)];
+end

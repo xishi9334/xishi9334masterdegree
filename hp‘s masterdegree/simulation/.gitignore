@@ -1,0 +1,8 @@
+**/slprj/
+**/cache/
+**/__pycache__/
+*.slxc
+*.asv
+*.log
+*.tmp
+~$*

@@ -1,0 +1,43 @@
+{
+  "table_3": {
+    "before": {
+      "stop_time_s": 2.39,
+      "stop_distance_m": 41.8,
+      "peak_deceleration_mps2": 33.76
+    },
+    "after": {
+      "stop_time_s": 2.07,
+      "stop_distance_m": 41.57,
+      "peak_deceleration_mps2": 29.03
+    }
+  },
+  "table_3_improvement_percent": {
+    "stop_time_s": 13.389121338912146,
+    "stop_distance_m": 0.5502392344497533,
+    "peak_deceleration_mps2": 14.010663507108996
+  },
+  "digitized_figure_11": {
+    "before": {
+      "stop_time_s": 2.4615384615384617,
+      "stop_distance_m": 42.13112408424908,
+      "peak_deceleration_mps2": 33.6388140161725,
+      "input_samples": 194
+    },
+    "after": {
+      "stop_time_s": 2.0884615384615386,
+      "stop_distance_m": 41.934752747252745,
+      "peak_deceleration_mps2": 29.002695417789756,
+      "input_samples": 133
+    }
+  },
+  "amesim": {
+    "before": {
+      "sample_count": 401,
+      "stop_distance_m": 42.13112402154516
+    },
+    "after": {
+      "sample_count": 401,
+      "stop_distance_m": 41.934752741273044
+    }
+  }
+}

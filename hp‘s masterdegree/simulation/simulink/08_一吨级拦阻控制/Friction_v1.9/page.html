@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钩索滑移与差动纠偏 · v1.9</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f8;font:15px/1.55 "Microsoft YaHei",sans-serif;color:#132d42;margin:auto;max-width:1230px;padding:24px 32px}header,nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header{justify-content:space-between}h1{font-size:28px;margin:0;letter-spacing:.04em}small,footer{color:#496579}nav{margin:12px 0}select,button{font:inherit;color:#163950;border:1px solid #b9cbd5;background:white;border-radius:6px;padding:4px 10px;cursor:pointer}
+button[aria-pressed=true]{background:#163950;color:white}#mus{display:flex;gap:5px;flex-wrap:wrap}.box,article{background:white;padding:12px 16px;border:1px solid #e0e8ec;border-radius:9px}.box{overflow:auto}table{font-size:14px;text-align:right;white-space:nowrap;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 6px}th{color:#486176;font-weight:500}tr{border-bottom:1px solid #e7edf1}tr:last-child{border:none}td:first-child,th:first-child{text-align:left;font-weight:bold}
+#charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{padding:10px 14px 4px}svg{display:block;width:100%}text{font:12px Arial;fill:#4a6274}.legend{font-weight:bold;font-size:14px;margin:10px 0}.legend span:before{content:'━ ';font-size:18px}#insight{background:#e4f1f1;color:#124c51;margin-top:10px;padding:9px 16px;border-radius:6px}footer{font-size:13px;padding:10px 0} @media(max-width:760px){#charts{grid-template-columns:1fr}body{padding:12px}h1{font-size:22px}}
+</style>
+<header><h1>钩索滑移对差动纠偏的影响</h1><small>Simulink　/　20 kg　·　10 m/s　·　跨距 2.5 m　/　v1.9</small></header>
+<nav><label>初始偏心与偏航　<select id="ic"></select></label><span>摩擦系数 μ</span><div id="mus"></div></nav>
+<div class="box"><table><thead><tr><th>控制方式</th><th>末端横偏 m</th><th>末端偏航 °</th><th>最大 |y| m</th><th>行程 m</th><th>时间 s</th><th>带载滑移 m</th><th>最大单侧放索¹ m</th><th>横向峰值 g</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="insight"></div><div class="legend" id="legend"></div><div id="charts"></div>
+<footer>¹ 两卷筒放索量的较大值，未设置物理容量限制。末端取纵向速度首次为零。表格取原始步长统计，时程按 10 ms 抽取，滑移时程含松索期间的材料再分配。不同策略的平均制动力矩可随反馈改变。锁死为旧模型对照。试算摩擦系数未经标定。</footer>
+<script>
+const [data,transfer]=__DATA__;
+const $=id=>document.getElementById(id),colors={off:'#65798a',on:'#c64727',guard:'#007c78'},label={off:'无差动',on:'原差动',guard:'按包角限差动'};
+const keys=[...new Set(data.map(r=>r.offset_m+' / '+r.yaw0_deg))],mus=[0,.02,.05,.1,.15,.2,.3,.4,.6,.8,-1],fmt=(n,k=2)=>Number(n).toFixed(k);
+let mu=.2;
+$('ic').innerHTML=keys.map((k,i)=>'<option value="'+i+'">'+k.replace(' / ',' m　/　')+'°</option>').join('');
+$('ic').onchange=draw;
+function plot(title,lines,unit,mark){
+const l=56,w=451,h=139,b=154,all=lines.flatMap(e=>e.xy),max=Math.max(...all.map(pt=>pt[0]),.01);
+let lo=Math.min(0,...all.map(pt=>pt[1])),hi=Math.max(0,...all.map(pt=>pt[1]));if(hi-lo<1e-6)hi=lo+1;
+const X=x=>l+w*x/max,Y=y=>b-h*(y-lo)/(hi-lo),n=hi-lo<.05?3:hi-lo<3?2:1;
+let html='<article><b>'+title+'</b><svg viewBox="0 0 554 186">';
+for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4;html+='<path d="M56 '+Y(v)+'h451" stroke="#e0e9ef"/><text x="48" y="'+(Y(v)+4)+'" text-anchor="end">'+fmt(v,n)+'</text><text x="'+X(max*i/4)+'" y="176" text-anchor="middle">'+fmt(max*i/4,2)+'</text>'}
+html+='<text x="533" y="176">'+unit+'</text><path stroke="#99aebb" d="M56 '+Y(0)+'h451"/>';
+if(mark>=0)html+='<path stroke="#728e9f" stroke-dasharray="4 3" d="M'+X(mark)+' 15v139"/>';
+for(const line of lines){html+='<polyline stroke-width="2.3" fill="none" stroke="'+line.col+'" points="'+line.xy.map(([x,y])=>fmt(X(x))+','+fmt(Y(y))).join(' ')+'"/>';
+if(unit=='μ')for(const [x,y] of line.xy)html+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3.6" fill="'+line.col+'"><title>μ '+x+'　'+fmt(y,3)+'</title></circle>'}
+return html+'</svg></article>'}
+function draw(){
+let key=keys[+$('ic').value],all=data.filter(r=>r.offset_m+' / '+r.yaw0_deg===key),d=all.filter(r=>r.muHook===mu);
+$('mus').innerHTML=mus.map(u=>'<button aria-pressed="'+(u===mu)+'" onclick="mu='+u+';draw()">'+(u<0?'锁死':fmt(u))+'</button>').join('');
+$('rows').innerHTML=d.map(r=>'<tr><td style="color:'+colors[r.series]+'">'+label[r.series]+'</td>'+[fmt(r.y_m,3),fmt(r.yaw_deg),fmt(r.peakAbsY_m,3),fmt(r.x_m),fmt(r.t_s),fmt(r.slipPath_m,3),fmt(r.payoutMax_m),fmt(r.lat_g,3)].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+let z=transfer.find(r=>r.offset_m+' / '+r.yaw0_deg===key&&r.muHook===mu),g=Math.abs(d[0].y_m)-Math.abs(d[1].y_m);
+$('insight').textContent='原差动使末端绝对横偏'+(g>=0?'减小 ':'增加 ')+fmt(Math.abs(g),3)+' m。'+(z?'同指令回放时，首秒差动张力增量在锁死波形上的投影为 '+fmt(z.project_pct,1)+'%。':'')+(d.some(r=>r.slack_s>0)?'本组出现失张，复张阶段需进一步核查。':'');
+$('legend').innerHTML=d.map(r=>'<span style="color:'+colors[r.series]+'">'+label[r.series]+'</span>').join('');
+function time(t,i){return plot(t,d.map(r=>({col:colors[r.series],xy:r.curve.map(row=>[row[0],row[i]])})),'s')}
+let sweep=['off','on','guard'].map(s=>({col:colors[s],xy:all.filter(r=>r.series===s&&r.muHook>=0).map(r=>[r.muHook,Math.abs(r.y_m)])}));
+$('charts').innerHTML=plot('末端绝对横偏随摩擦系数的变化 / m',sweep,'μ',mu)+time('重心横向位置 / m',1)+time('左右制动器实际力矩差 / N·m',5)+time('钩点左右张力差 / N',3)+time('穿钩净位移 / m',4)+time('机身偏航角 / °',2);
+}draw()
+</script></html>

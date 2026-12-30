@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20 kg 等时间缩比试算</title>
+<style>body{background:#f3f6f8;font:15px/1.65 "Microsoft YaHei",sans-serif;color:#1e3549;margin:auto;max-width:1140px;padding:24px}h1,h2,p{margin:6px 0}h2{font-size:18px}nav{margin:15px 0}button{border:1px solid #bacacf;padding:8px 17px;background:white;border-radius:6px;font:inherit;margin:3px;cursor:pointer}.on{background:#16435b;color:white}section,article{background:white;border-radius:9px;padding:18px;margin:12px 0;overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{white-space:nowrap;text-align:right;border-bottom:1px solid #e4eaed;padding:7px}th:first-child,td:first-child{text-align:left}.hi{background:#e7f6f1}strong{color:#007865}main{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{margin:0}span{color:#54697a;font-size:14px}svg{display:block;width:100%}text{font:12px sans-serif;fill:#3c5060}@media(max-width:770px){main{grid-template-columns:1fr}h1{font-size:22px}body{padding:12px}}</style>
+<strong>20 kg　/　10 m/s　/　双侧制动　/　v1.8</strong><h1>差动张力需要作用多久？</h1>
+<p>假设跨距 2.5 m、半径 0.10 m、单侧上限 4 N·m。等时间缩比试算，尚未代入实测制动器响应和钩索滑移。</p><nav id="nav"></nav>
+<section><h2>不同控制方式的效果</h2><div id="base"></div><span>恒转矩从挂索时刻下达 2.75 N·m 指令，初始实际制动力矩为零。“关闭差动”保留预测控制的实时平均转矩，给左右两侧相同指令。</span></section>
+<main id="plots"></main>
+<section><h2>作用时段与差动能力</h2><p>纵向制动全程有效，仅限制左右指令差。下表按纵速首次归零统计，横移和偏航角保留方向。</p><div id="exp"></div></section>
+<span>前 100 ms 峰值指左右两索中的较大张力。反向角为相对初始偏航方向的反向最大幅值。上图只连接已计算数据，不能据此断定物理极限。不同试验的指令限制没有预先告知预测器。实物旧记录为 8 m 间距。</span>
+<script>const D=__DATA__,FF=__OPEN__, $=id=>document.getElementById(id);
+let ic=[[.375,6],[.375,-6],[.25,4]];
+function tab(rows){return '<table><tr>'+['控制方式','末端横移 mm','最大 |y| mm','末端偏航 °','反向角 °','横向峰值 g','前 100 ms 峰值 N','距离 m','时间 s'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(([l,r])=>'<tr class="'+(l==='全程差动'?'hi':'')+'"><td>'+l+'</td>'+[r.y_m*1e3,r.peakAbsY_m*1e3,r.yaw_deg,r.reverse_deg,r.lat_g,r.hit100_kN*1e3,r.x_m,r.t_s].map((x,i)=>'<td>'+x.toFixed(i<2?1:i===4?3:2)+'</td>').join('')+'</tr>').join('')+'</table>'}
+function chart(title,xlabel,A,color){
+ let mx=Math.max(...A.map(z=>z[0])),my=Math.ceil(Math.max(...A.map(z=>z[1]))/100)*100||100;
+ let X=x=>51+x*397/mx,Y=y=>210-y*179/my;
+ let s='<article><h2>'+title+'</h2><span>纵轴为末端横移绝对值（mm）</span><svg viewBox="0 0 480 280">';
+ for(let i=0;i<5;i++){let y=my*i/4;s+='<path d="M51 '+Y(y)+'h397" stroke="#e0e7eb"/><text x="43" y="'+(Y(y)+4)+'" text-anchor="end">'+y+'</text>'}
+ s+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" points="'+A.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+ A.forEach(([x,y],i)=>{s+='<circle fill="'+color+'" cx="'+X(x)+'" cy="'+Y(y)+'" r="4"><title>'+x+' s，'+y.toFixed(1)+' mm</title></circle><text x="'+X(x)+'" y="'+(i===1&&x===.05?245:228)+'" text-anchor="middle">'+x+'</text>'});
+ return s+'<text x="244" y="269" text-anchor="middle">'+xlabel+'</text></svg></article>'}
+function show(i){
+ let [e,p]=ic[i];Array.from($('nav').children).forEach((b,j)=>b.className=j===i?'on':'');
+ let R=D.filter(r=>r.mass===20&&Math.abs(r.offset_m-e)<1e-6&&Math.abs(r.yaw0_deg-p)<1e-6&&r.tau===.03&&r.Jfactor===1);
+ let B=R.slice(0,4),p0=FF.find(r=>r.mode===1&&Math.abs(r.offset_m-e)<1e-6&&Math.abs(r.yaw0_deg-p)<1e-6),cls=B.map((r,j)=>[['恒转矩','前馈＋同目标张力 PID','关闭差动','全程差动'][j],r]);if(p0)cls.splice(1,0,['仅预设前馈',p0]);$('base').innerHTML=tab(cls);
+ let a=R.slice(4,10),b=R.slice(10,16);
+ $('plots').innerHTML=chart('推迟开启差动后持续至停','开始时刻（s）',[B[3],...a].map(r=>[r.on,Math.abs(r.y_m)*1000]),'#b55327')+chart('从挂索起只允许短时差动','关闭时刻（s）',[...b,B[3]].map(r=>[r.off===6?+r.t_s.toFixed(2):r.off,Math.abs(r.y_m)*1000]),'#007964');
+ $('exp').innerHTML=tab([['全程差动',B[3]],...a.map(r=>['延后 '+r.on+' s',r]),...b.map(r=>['仅前 '+r.off+' s',r]),...R.slice(16,18).map(r=>['保留 '+r.frac*100+'% 差动',r])])}
+ic.forEach(([e,p],i)=>{let b=document.createElement('button');b.textContent='偏心 '+e+' m　'+(p>0?'+':'')+p+'°';b.onclick=()=>show(i);$('nav').appendChild(b)});show(0)
+</script></html>

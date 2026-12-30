@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1 t 挂索速度对照</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;font:14px/1.55 "Microsoft Yahei",sans-serif;color:#142b43}main{max-width:1240px;margin:auto;padding:24px}header{border-top:5px solid #047d78}small{letter-spacing:2px;color:#00736b;font-weight:bold;display:block;margin-top:14px}h1{margin:5px 0;font-size:26px}p{margin:5px 0 14px;color:#536477}select,button{font:inherit;padding:7px 11px;background:white;border:1px solid #c8d3dc;color:inherit;border-radius:5px;cursor:pointer}button.on{color:white;background:#17334e}#bar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}section,article{background:white;border:1px solid #dde4e9;border-radius:8px;padding:12px}section{overflow:auto}#charts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:6px;border-bottom:1px solid #eee}th{color:#617387;font-size:13px}td:first-child,th:first-child{text-align:left}i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.ok{color:#007860}.bad{color:#b44226}svg{width:100%;display:block;font:12px Arial;overflow:visible}b{margin-left:8px}.note{margin:10px 2px;font-size:13px}#desc{font-weight:bold}article{min-width:0} @media(max-width:800px){main{padding:10px}#charts{grid-template-columns:1fr}}
+
+td:first-child{font-weight:bold} #desc{margin-bottom:8px} #charts article{padding-top:6px} select{font-weight:bold} .badge{color:#00756b}
+
+#keys{display:flex;gap:20px;margin-top:14px;flex-wrap:wrap}table{font-size:13px} #charts{gap:12px}td{padding:8px 5px}.warn{color:#a1351c;background:#fff3ec} .meta{background:#e8f2f2;padding:8px 12px;margin:12px 0;border-left:4px solid #17887e}h1{font-size:25px}svg{min-height:130px}
+</style><main>
+<header><small>SIMULINK　 /　 V1.13　 /　 1 000 kg</small><h1>挂索速度对首峰张力与拦停距离的影响</h1><p>按相对甲板的纵向挂索速度比较。张力限值 10 kN，行程 80 m，累计带载滑移 0.40 m。所有阈值均为试算条件。</p></header>
+<div id="bar"><select id="ic"><option value="1.5_6">偏心 1.5 m　+6°</option><option value="1.5_4">偏心 1.5 m　+4°</option><option value="1_6">偏心 1.0 m　+6°</option><option value="1_4">偏心 1.0 m　+4°</option><option value="0_0">居中　0°</option></select><button>缓冲优先 · 三档速度</button><button>50 m/s · 方案对比</button><button>60 m/s · 方案对比</button><button>40 m/s · 方案对比</button></div>
+<div class="meta" id="note"></div>
+<section><table><thead><tr><th>工况或方案</th><th>首峰 kN</th><th>初段 kN/s</th><th>后段 kN/s</th><th>全索 kN</th><th>行程 m</th><th>时间 s</th><th>滑移 m</th><th>末偏差 m</th><th>80 m 余速</th><th>超限项</th></tr></thead><tbody id="rows"></tbody></table></section>
+<div id="keys"></div><div id="charts"></div>
+<p class="note">首峰取挂索后前 100 ms 内较大侧钩端张力的最大值。上升率按各侧 10 ms 滑动窗口分别计算后取较大者。初段至 100 ms，后段为 100～500 ms。全索为左右八段中的全程最大张力。图中竖线和横线表示试算限值。</p>
+<p class="note">80 m 余速单位为 m/s，提前拦停记为 0。零制动只算至 100 ms，未参与整程评估。居中工况用等力矩方案对照。超过 80 m 的曲线为假设有足够放索长度的延伸计算。表格用完整步长统计，曲线抽样显示。</p></main>
+<script>
+const D=DATAHERE,E=k=>document.getElementById(k),B=[...document.querySelectorAll('button')],C=['#63798f','#007e77','#b95220'];let mode=0;
+B.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});E('ic').onchange=draw;
+function draw(){
+ B.forEach((b,i)=>b.className=i==mode?'on':'');
+ let key=E('ic').value,T=D[key],v=[0,50,60,40][mode],S=T[v],cent=key=='0_0';
+ let sets=mode?[[S.free,'零制动参照'],[S.buffer,'缓冲优先'],[cent?S.mean:S.old,cent?'等力矩':'旧位置优先']]:[40,50,60].map(n=>[T[n].buffer,n+' m/s']);
+ let f=T[60].buffer.a;
+ E('note').textContent=mode?'缓冲优先方案的首峰为 '+S.buffer.a[0].toFixed(2)+' kN。'+(S.buffer.a[5]>80?'到达 80 m 时仍有 '+S.buffer.a[10].toFixed(2)+' m/s 的纵向速度。':'首次纵速过零的位置为 '+S.buffer.a[5].toFixed(2)+' m。'):'50 m/s 时行程为 '+T[50].buffer.a[5].toFixed(2)+' m，首峰已超过 10 kN。60 m/s 时达到 80 m 后仍有 '+f[10].toFixed(2)+' m/s 余速。';
+ E('rows').innerHTML=sets.map(([r,n],i)=>'<tr><td><i style="background:'+C[i]+'"></i>'+n+'</td>'+[0,1,3,4,5,9,6,7,10].map(k=>'<td class="'+(((k==0||k==4)&&r.a[k]>10||k==5&&r.a[k]>80||k==6&&r.a[k]>.4||k==10&&r.a[k]>0)?'warn':'')+'">'+(!r.c.length&&k>1?'—':r.a[k].toFixed(k==6?3:k==1||k==3?1:2))+'</td>').join('')+'<td class="'+(r.status=='通过'?'ok':'bad')+'">'+(!r.c.length?'短时':r.status)+'</td></tr>').join('');
+ E('keys').innerHTML=sets.map(([r,n],i)=>'<span><i style="background:'+C[i]+'"></i>'+n+'</span>').join('');
+ E('charts').innerHTML=['钩侧较大张力 / kN','10 ms 滑动上升率 / (kN/s)','纵向速度 / (m/s)','横向偏差 / m'].map((title,j)=>{
+ let u=sets.map(([r])=>(j<2?r.z:r.c).filter(w=>j!==1||w[0]>=10).map(w=>[w[0],w[1+j%2]])),Y=u.flat().map(x=>x[1]);
+ let lo=Math.min(0,...Y),hi=Math.max(j==0?11:0.1,...Y),xmax=j<2?500:120,X=t=>54+449*t/xmax,F=t=>151-(t-lo)*137/(hi-lo);
+ let s='<article><b>'+title+'</b><svg viewBox="0 0 540 183">';
+ for(let i=0;i<=4;i++){let z=lo+(hi-lo)*i/4;s+='<path d="M54 '+F(z)+'H503" stroke="#e0e7ed"/><text x="48" y="'+(4+F(z))+'" text-anchor="end" fill="#627687">'+z.toFixed(hi-lo>100?0:hi-lo<1?2:1)+'</text>'}
+ for(let i=0;i<=xmax;i+=j<2?100:20)s+='<text x="'+X(i)+'" y="170" text-anchor="middle" fill="#5b6b79">'+i+(i==xmax?(j<2?' ms':' m'):'')+'</text>';
+ if(j==0)s+='<path d="M54 '+F(10)+'H503" stroke="#b14a45" stroke-dasharray="5 4"/>';
+ if(j>=2)s+='<path d="M'+X(80)+' 10V151" stroke="#b14a45" stroke-dasharray="5 4"/>';
+ u.forEach((p,i)=>{if(p.length)s+='<polyline fill="none" stroke="'+C[i]+'" stroke-width="'+(i==1?2.6:1.85)+'" points="'+p.map(a=>X(a[0]).toFixed(2)+','+F(a[1]).toFixed(2)).join(' ')+'"><title>'+sets[i][1]+'</title></polyline>'});return s+'</svg></article>'
+ }).join('')
+}draw()</script></html>
