@@ -1,18 +1,21 @@
 # 仿真教学
 
-**[开始学习](https://xishi9334.github.io/arresting-course/learn.html)**　共 60 步，支持课程搜索、图片放大、进度保存与自查。
+**[在线学习](https://xishi9334.github.io/arresting-course/learn.html)**　·　[按研究问题查结果](https://xishi9334.github.io/arresting-course/results.html)
 
-| 课程 | 内容 | 在线入口 |
+首次学习从 [learn.html](learn.html) 开始。查找已有工况和结果时，打开 [results.html](results.html)。[index.html](index.html) 保留各软件的原版目录。
+
+| 顺序 | 学习任务 | 重点练习 |
 |---|---|---|
-| Motion | 17 步，整机操作与工况复核 | [进入课程](https://xishi9334.github.io/arresting-course/learn.html#motion-1) |
-| Simulink | 17 步，张力控制、差动纠偏与仿真对照 | [进入课程](https://xishi9334.github.io/arresting-course/learn.html#simulink-1) · [参数敏感性](https://xishi9334.github.io/arresting-course/learn.html#simulink-17) |
-| Ansys Maxwell | 22 步，双盘制动器建模、求解与转矩查表 | [进入课程](https://xishi9334.github.io/arresting-course/learn.html#maxwell-1) · [三维查表](https://xishi9334.github.io/arresting-course/learn.html#maxwell-22) |
-| 联合复核 | 4 步，Amesim、Model Bus 与跨软件接口 | [进入课程](https://xishi9334.github.io/arresting-course/learn.html#lab-1) |
+| 01　Motion | 17 步，先认识整机与索路，再看试验 | [整机回放](https://xishi9334.github.io/arresting-course/learn.html#motion-1) |
+| 02　Simulink | 17 步，从单侧模型到双侧控制 | [参数敏感性](https://xishi9334.github.io/arresting-course/learn.html#simulink-17) |
+| 03　Maxwell | 22 步，几何、求解、结果复核 | [三维转矩查表](https://xishi9334.github.io/arresting-course/learn.html#maxwell-22) |
+| 04　联合复核 | 4 步，速度积分、台架、通信和接口 | [接口讨论](https://xishi9334.github.io/arresting-course/learn.html#lab-4) |
 
-## 离线阅读
+## 资料存放位置
 
-保留整个教学文件夹，双击 [learn.html](learn.html) 即可阅读。原版课程目录见 [index.html](index.html)。报告、曲线及数据在 [library](library/)。重新求解需另备相应软件与工程。
+- [motion](motion/) 保留整机教学页面。配图与试验表复用 [Motion 原目录](../motion/)。
+- [simulink](simulink/) 提供逐块教学入口。图片与脚本来自 [Course](../simulink/Course/)。仿真结果直接引用 [07 恒力矩](../simulink/07_一吨级恒力矩动力学/) 和 [08 控制研究](../simulink/08_一吨级拦阻控制/)。
+- [maxwell](maxwell/) 保存教学截图、材料数据和查表实验。无需访问 Ansys 工程。
+- [library](library/) 为报告和数据提供浏览器阅读、检索与翻页功能。原始数据由各软件目录维护。
 
-## 维护
-
-在本目录维护课程。公开站 arresting-course 仅托管网页发布副本。更新本目录后需同步发布副本。项目模型与私人资料保存在教学目录之外。
+离线使用请保留 simulation 内教学、motion、simulink、amesim 和 modelbus 的相对位置。公开站包含浏览器需要的独立资源，主仓库更新后需要重新发布。

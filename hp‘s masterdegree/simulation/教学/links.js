@@ -7,6 +7,7 @@ for(const a of document.links){
  if(path.endsWith('README.md')&&available.has(path.replace('README.md','read.html')))a.href=new URL(path.replace('README.md','read.html'),root)
  else if((!available.has(path)&&!/[.](jpg|png)$/i.test(path))||path==='local.html'){
  a.href=new URL('local.html',root);a.title='该资源在本地教学包中打开';a.removeAttribute('download');a.insertAdjacentHTML('beforeend','<small style="color:inherit">（本机）</small>')}
+ if(path.startsWith('motion/')&&(/\.(png|jpg)$/i.test(path)||available.has(path)&&/\.(txt|csv)$/i.test(path)))a.href=new URL('../motion/'+path.slice(7),root)
  a.dataset.checked='1'
 }}
 new MutationObserver(update).observe(document.body,{subtree:true,childList:true});update()

@@ -6,4 +6,7 @@
 <header><a href="#home"><b>拦阻系统 · 逐块实验室</b>　<span>SIMULINK / R2025b</span></a><div><a href="../index.html">课程首页</a>　<a href="../motion/START.html">Motion 教程 →</a></div></header>
 <main><aside><input id="q" placeholder="搜模块、参数或 SID" aria-label="搜索"><div id="hits"></div><hr><nav id="nav"></nav><hr><small id="count"></small></aside><article id="page"></article></main>
 <dialog id="zoom"><button onclick="zoom.close()">关闭 ×</button><img alt="原图" onclick="zoom.close()"></dialog>
-<script src="data.js"></script><script src="manual.js"></script><script src="app.js"></script></html>
+<script src="../../simulink/Course/data.js"></script><script src="../../simulink/Course/manual.js"></script><script>
+function resolveCoursePictures(o){for(const k in o){const v=o[k];if(typeof v==='string'&&v.startsWith('images/'))o[k]='../../simulink/Course/'+v;else if(v&&typeof v==='object')resolveCoursePictures(v)}}
+resolveCoursePictures([D,S,slides])
+</script><script src="../../simulink/Course/app.js"></script></html>
