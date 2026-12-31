@@ -2,9 +2,7 @@
 
 当前重点为 **1 t、50 和 60 m/s 挂索**。先看冲击缓冲，再评估差动张力对横向偏差和偏航的影响。
 
-**[仿真教学网页](仿真教学.html)**　共 60 步，依次学习 Motion、Simulink、Ansys Maxwell 和联合仿真。
-
-请下载或克隆后用浏览器打开本地的 `仿真教学.html`。请保留同级的 `教学网站`、`simulink`、`amesim` 和 `modelbus` 文件夹，以便查看配图、交互图表与试验数据。
+**[在线仿真教学](https://xishi9334.github.io/arresting-course/learn.html)**　[教学目录](教学/) · 60 步，包含整机动力学、控制、电磁建模与联合复核。离线阅读请保留整个教学目录，打开 [教学/learn.html](教学/learn.html)。
 
 ## 快速入口
 

@@ -4,6 +4,7 @@
 
 - [ANSYS · Maxwell 3D 与 AEDT Workflow MCP](hp%E2%80%98s%20masterdegree/simulation/ansys/) · 双盘电涡流制动器、24 V 查表与磁场导出
 
+- [仿真教学](hp%E2%80%98s%20masterdegree/simulation/教学/) · [直接在线学习](https://xishi9334.github.io/arresting-course/learn.html)
 - [调研](hp%E2%80%98s%20masterdegree/%E8%B0%83%E7%A0%94/) · 固定翼无人机短距着陆拦阻技术综述
 - [simulation](hp%E2%80%98s%20masterdegree/simulation/) · 仿真工程备份下载入口
 

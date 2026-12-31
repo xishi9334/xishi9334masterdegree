@@ -1,0 +1,15 @@
+﻿file,fatals,warnings,details
+132_LZS_D23/lzs_nastran_craig-bampton_solution_1.f06,0,2,
+132_LZS_D23/lzsnastran_craig-bampton_solution_2.f06,0,3,
+132_LZS_D23/nastran_craig-bampton_solution_3.f06,3,6,806: *** SYSTEM FATAL MESSAGE 3034 (LNNHERR) | 811: *** SYSTEM FATAL MESSAGE 7340 (LNNHERR) | 829: *** SYSTEM FATAL MESSAGE 7340 (LNNRIGL)
+Mlg/Lmlg/nastran_craig-bampton_solution_1.f06,0,3,
+Mlg/Lmlg/nastran_craig-bampton_solution_2.f06,0,3,
+supring/nastran_craig-bampton_solution_1.f06,0,5,
+supring/nastran_craig-bampton_solution_2.f06,4,6,5577: *** SYSTEM FATAL MESSAGE 7340 (LNNHERR) | 5580: *** SYSTEM FATAL MESSAGE 7340 (LNNHERR) | 5590: *** SYSTEM FATAL MESSAGE 7340 (LNNRIGL) | 5601: *** USER FATAL MESSAGE 4405 (PRTPRN)
+supring/nastran_craig-bampton_solution_3.f06,0,3,
+supring/nastran_craig-bampton_solution_4.f06,1,1,1: *** USER FATAL MESSAGE 3060 (PREFACE)
+supring/nastran_craig-bampton_solution_5.f06,0,1,
+supring/nastran_craig-bampton_solution_6.f06,0,3,
+supring/nastran_craig-bampton_solution_7.f06,3,6,3783: *** SYSTEM FATAL MESSAGE 7340 (LNNHERR) | 3786: *** SYSTEM FATAL MESSAGE 7340 (LNNHERR) | 3789: *** SYSTEM FATAL MESSAGE 3002 (READ)
+supring/nastran_craig-bampton_solution_8.f06,0,3,
+supring/nastran_craig-bampton_solution_9.f06,0,3,
