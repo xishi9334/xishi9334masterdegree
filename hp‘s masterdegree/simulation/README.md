@@ -1,5 +1,7 @@
 # 固定翼无人机拦阻仿真
 
+[联合仿真与研究阶段](联合仿真与研究阶段.md) · [参数统一复算](Simulink_Motion/MotionAligned/README.md) · [完整误差表](Simulink_Motion/MotionAligned/comparison.csv)
+
 当前重点为 **1 t、50 和 60 m/s 挂索**。先看冲击缓冲，再评估差动张力对横向偏差和偏航的影响。
 
 **[在线仿真教学](https://xishi9334.github.io/xishi9334masterdegree/learn.html)**　[教学目录](教学/) · 60 步，包含整机动力学、控制、电磁建模与联合复核。[结果与专题](教学/results.html) · 离线阅读请保留同级 motion、simulink、amesim 和 modelbus 目录，打开 [教学/learn.html](教学/learn.html)。

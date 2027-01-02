@@ -1,5 +1,7 @@
 # hp‘s masterdegree
 
+[联合仿真与研究阶段](hp%E2%80%98s%20masterdegree/simulation/联合仿真与研究阶段.md) · [Motion 与 Simulink 复算结果](hp%E2%80%98s%20masterdegree/simulation/Simulink_Motion/MotionAligned/README.md)
+
 研究资料与仿真工程备份。
 
 - [ANSYS · Maxwell 3D 与 AEDT Workflow MCP](hp%E2%80%98s%20masterdegree/simulation/ansys/) · 双盘电涡流制动器、24 V 查表与磁场导出
